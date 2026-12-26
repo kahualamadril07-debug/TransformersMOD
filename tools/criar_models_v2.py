@@ -752,6 +752,24 @@ def veh_optimus(B):
             B.box(f"Placa_Leito_{nm}_{i}", K, sx*12.4, yy, 13, 1.1, 8, 9, "azul", rotation=[0,0,sx*3], origin=(sx*12.2, yy, 13))
             B.box(f"Vent_Leito_{nm}_{i}", K, sx*13, yy, 13, 0.8, 2, 6, "escuro")
     B.box("Vinco_Capo", F, 0, 35.9, -38, 3, 1.2, 28, "vermelho_esc", rotation=[-2,0,0], origin=(0, 35.5, -38))
+    # --- v12 (modelo baixado sentinel_01): para-choque fatiado c/ luzes, emblema, respiros, faixas ---
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        B.box(f"Parachoque_Secao_{nm}", F, sx*10.5, 12, -60, 8, 7, 4, "cromado", rotation=[0,sx*6,0], origin=(sx*9, 12, -60))
+        B.box(f"Luz_Parachoque_{nm}", F, sx*10.5, 12, -62.5, 3.2, 3, 1, "farol")
+        for i in range(3):
+            B.box(f"Respiro_Capo_{nm}_{i}", F, sx*11.4, 31-i*2.2, -24, 1.1, 1.1, 9, "escuro")
+        for i, yy in enumerate((24,30,36)):
+            B.box(f"Faixa_Tanque_Ar_Veiculo_{nm}_{i}", K, sx*14.5, yy, -16, 5.4, 1.4, 7.4, "escuro")
+        B.box(f"Asa_Viseira_{nm}", K, sx*11.5, 51, -20, 5, 2.6, 6, "cromado", rotation=[0,sx*18,-8], origin=(sx*10, 51, -19))
+        B.box(f"Vidro_Espelho_{nm}", K, sx*14.5, 44, -19.8, 1.8, 8, 0.8, "cromado")
+        for i, yy in enumerate((24,36,48,60)):
+            B.box(f"Faixa_Chamine_Veiculo_{nm}_{i}", K, sx*15.5, yy, 16, 5, 1.8, 5, "escuro")
+        B.box(f"Pisada_Degrau_{nm}", C, sx*13, 9.8, -14, 6.5, 1, 9, "escuro")
+        B.box(f"Tampa_Tanque_{nm}", C, sx*13, 18, 0, 3, 1.6, 3, "escuro")
+    B.box("Divisor_Parachoque", F, 0, 12, -62.2, 1.2, 7, 0.8, "escuro")
+    B.box("Emblema_Grade", F, 0, 30.5, -59.4, 5, 2.2, 0.8, "vermelho", rotation=[-8,0,0], origin=(0, 30, -59))
+    B.box("Barra_Grade_Horizontal", F, 0, 24, -59.4, 17, 1.4, 0.8, "cromado")
     add_wheel(B, "Roda_Frontal_E", 14,8.5,-40, 8.5,5)
     add_wheel(B, "Roda_Frontal_D", -14,8.5,-40, 8.5,5)
     add_wheel(B, "Roda_Traseira1_E", 14,8.5,27, 8.5,7)

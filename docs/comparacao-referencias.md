@@ -240,3 +240,32 @@ Comparando viewer do Optimus vs viewer do Sideswipe do usuário lado a lado:
 5. Cabeça: crista menor e inclinada (−24°), asas do elmo menores/varridas.
 Resultado: 724 cubos, validador 0 erros, reconvertido. Prints do renderizador
 amostram o centro da face (textura nova só aparece completa no viewer/jogo).
+
+## Modelo 3D baixado comparado: sentinel_01 (GLB) vs nosso Optimus (2026-12-26)
+Baixado do GitHub `okechukwudaniel000-debug/OPTIMUS-PRIME` (visualizador Three.js;
+modelo em `public/model/sentinel_01/`, 5 partes .bin = 1 GLB de 37.750.000 bytes).
+Renderizado com renderizador próprio (parse do GLB + nós TRS + materiais/texturas):
+prints em `docs/previews/optimus-download-sentinel01.png` (iso/frente/lado/costas
+— o GLB está em **modo caminhão**, pose fixa, sem animações no arquivo).
+
+| | Baixado (sentinel_01) | Nosso Optimus v12 | Sideswipe (ref. usuário) |
+|---|---|---|---|
+| Peças | 542 meshes | 759 cubos | 1508 cubos + 64 meshes |
+| Triângulos | ~173.000 | ~4.554 | (cubos+malhas) |
+| Nós/grupos | 639 juntas | 28 grupos | 162 grupos |
+| Materiais/texturas | 17 mats, 23 texturas PBR | ~12 mats, 1 textura 1024×512 | 1 textura 1024×512 |
+| Modos | caminhão (pose fixa) | robô + caminhão | robô + carro |
+| Animações | nenhuma no arquivo (kinematics externo) | 8 | 42 |
+
+Construção deles: cilindros reais (rodas com calota/porcas, tanques redondos),
+barras da grade como geometria, viseira cromada com 5 luzes físicas, limpadores
+no para-brisa, espelhos em braço, degraus, faixas nas chaminés, emblemas.
+Proporção: capô ≈42% do comprimento total (8,84 m × 4,25 m × 2,88 m); o nosso é
+mais "super-deformed" (capô curto, cabine alta) pelo formato de mod Minecraft.
+
+Aplicado no nosso (v12, +35 cubos no caminhão): para-choque fatiado em seções
+com luzes + divisor central, emblema vermelho na grade, barra horizontal da
+grade, respiros/louvers laterais do capô, faixas nos tanques de ar e nas
+chaminés do caminhão, abas laterais da viseira, vidro dos espelhos, pisada
+escura dos degraus, tampa do tanque. (O GLB em si NÃO foi versionado — 38 MB
+de modelo de terceiro; fica só a folha de prints e este relatório.)
