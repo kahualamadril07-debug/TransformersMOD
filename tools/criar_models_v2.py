@@ -309,6 +309,10 @@ def robot_anims(B):
          "Ombro_E": [kf("rotation",0,ZERO3), kf("rotation",0.35,[95,0,-10]), kf("rotation",0.8,ZERO3)],
          "Antebraço_E": [kf("rotation",0,ZERO3), kf("rotation",0.35,[25,0,0]), kf("rotation",0.8,ZERO3)],
          "Ombro_D": [kf("rotation",0,ZERO3), kf("rotation",0.35,[-30,0,14]), kf("rotation",0.8,ZERO3)]}
+    if B.name == "optimus-prime":
+        # v15: lamina recolhida no antebraco; so o giro da mao no ataque a projeta
+        t["Mão_E"] = [kf("rotation",0,[10,0,0]), kf("rotation",0.35,[-78,0,0]), kf("rotation",0.8,[10,0,0])]
+        t["Mão_D"] = [kf("rotation",0,[8,0,0]), kf("rotation",0.35,[-52,0,0]), kf("rotation",0.8,[8,0,0])]
     anims.append(make_anim(B, "03_Ataque", 0.9, "once", t))
     return anims
 
@@ -1413,6 +1417,116 @@ def detail15_optimus(B, pm):
 
 _f15 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f15(B, pm), detail15_optimus(B, pm))
+
+def detail16_optimus(B, pm):
+    """v15 (pedido do usuario): canelas em camadas sem listras (recortes, pistao
+    recuado no vinco central), coxas com placas c/ volume + mecanismo lateral,
+    juntas redondas oitavadas c/ aro e parafuso, pes maiores c/ ponta separada,
+    costas afinadas c/ camadas escalonadas e escapamentos integrados, lamina
+    recolhida no antebraco na pose neutra (projeta so no 03_Ataque)."""
+    def drop(pred):
+        B.cubes = [c for c in B.cubes if not pred(c["name"])]
+        B.cubes_by_group = {}
+        for c in B.cubes: B.cubes_by_group.setdefault(c["group"], []).append(c)
+    def reset(name, cen, size):
+        for cc in B.cubes:
+            if cc["name"] == name:
+                cc["from"] = [r2(cen[i]-size[i]/2) for i in range(3)]
+                cc["to"] = [r2(cen[i]+size[i]/2) for i in range(3)]
+                cc["rotation"] = None
+                cc["origin"] = [r2(v) for v in cen]
+    def axle(group, cx, cy, cz, thick, dia, tag, so):
+        """eixo redondo (prisma oitavado) + aro + calota + parafuso central."""
+        B.box(f"Eixo_Redondo_{tag}", group, cx, cy, cz, thick, dia, dia, "escuro", rotation=[45,0,0], origin=(cx,cy,cz))
+        B.box(f"Eixo_Redondo45_{tag}", group, cx, cy, cz, thick, dia, dia, "escuro", origin=(cx,cy,cz))
+        xo = cx + so*(thick/2 + 0.8)
+        B.box(f"Aro_Eixo_{tag}", group, xo, cy, cz, 1.4, dia*0.8, dia*0.8, "prata", rotation=[45,0,0], origin=(xo,cy,cz))
+        B.box(f"Aro_Eixo45_{tag}", group, xo, cy, cz, 1.4, dia*0.8, dia*0.8, "prata", origin=(xo,cy,cz))
+        xc = xo + so*1.2
+        B.box(f"Calota_Eixo_{tag}", group, xc, cy, cz, 1.2, dia*0.52, dia*0.52, "cromado", rotation=[45,0,0], origin=(xc,cy,cz))
+        B.box(f"Calota_Eixo45_{tag}", group, xc, cy, cz, 1.2, dia*0.52, dia*0.52, "cromado", origin=(xc,cy,cz))
+        xs = xc + so*1.1
+        B.box(f"Parafuso_Eixo_{tag}", group, xs, cy, cz, 0.9, dia*0.26, dia*0.26, "escuro", rotation=[45,0,0], origin=(xs,cy,cz))
+        B.box(f"Parafuso_Eixo45_{tag}", group, xs, cy, cz, 0.9, dia*0.26, dia*0.26, "escuro", origin=(xs,cy,cz))
+
+    for sx, s in ((1,"E"),(-1,"D")):
+        # ---------- canelas: fora as 3 listras; carenagem em camadas c/ recortes ----------
+        drop(lambda n, s=s: n.startswith(f"Pistao_Canela_Frontal_{s}") or n == f"Vinco_Canela_{s}"
+             or n.startswith(f"Segmento_Canela_{s}_"))
+        B.box(f"Fundo_Camada_Canela_{s}", f"Canela_{s}", sx*9, 21, -10.3, 12.8, 23.5, 1.2, "escuro", rotation=[-3,0,0], origin=(sx*9,21,-9))
+        B.box(f"Pistao_Central_Canela_{s}", f"Canela_{s}", sx*9, 21, -10.9, 1.8, 19, 1.0, "cromado", rotation=[-3,0,0], origin=(sx*9,21,-10))
+        for k, (yy, hh) in enumerate(((26.8, 9.5), (15.2, 9.5))):
+            for j, off in enumerate((-3.6, 3.6)):
+                B.box(f"Carenagem_Canela_{s}_{k}_{j}", f"Canela_{s}", sx*9+off, yy, -11.5, 5.2, hh, 1.5, "azul",
+                      rotation=[-3,0,-off*1.8], origin=(sx*9+off, yy, -10.5))
+        # ---------- coxas: frente em placas c/ volume; lateral segmentada c/ mecanismo ----------
+        drop(lambda n, s=s: n == f"Placa_Coxa_Vermelha_{s}" or n.startswith(f"Segmento_Coxa_{s}_")
+             or n == f"Carenagem_Coxa_{s}" or n.startswith(f"Pistao_Coxa_Frontal_{s}"))
+        B.box(f"Placa_Coxa_Sup2_{s}", f"Quadril_{s}", sx*9, 51.5, -11.4, 12.4, 8.5, 1.8, "vermelho", rotation=[-13,0,0], origin=(sx*9,53,-10.5))
+        B.box(f"Placa_Coxa_Meio_{s}", f"Quadril_{s}", sx*9, 45.3, -10.9, 12.4, 4.2, 1.2, "escuro", origin=(sx*9,45.3,-10.5))
+        B.box(f"Pistao_Coxa_Meio_{s}", f"Quadril_{s}", sx*9, 45.3, -11.6, 2.0, 5.0, 0.9, "cromado", origin=(sx*9,45.3,-11))
+        B.box(f"Placa_Coxa_Inf2_{s}", f"Quadril_{s}", sx*9, 39.3, -11.4, 12.4, 8.0, 1.8, "vermelho", rotation=[11,0,0], origin=(sx*9,37.5,-10.5))
+        for j, off in enumerate((-5.9, 5.9)):
+            B.box(f"Chanfro_Coxa_{s}_{j}", f"Quadril_{s}", sx*9+off, 45, -11.0, 1.7, 17, 1.5, "azul", rotation=[0,0,-off*1.8], origin=(sx*9+off,45,-10.5))
+        drop(lambda n, s=s: n == f"Carenagem_Coxa_Externa_{s}" or n.startswith(f"Segmento_Coxa_Externa_{s}_"))
+        for j, zz in enumerate((-2.8, 2.8)):
+            B.box(f"Mecanismo_Coxa_{s}_{j}", f"Quadril_{s}", sx*16.4, 45.5, zz, 1.3, 16, 1.8, "cromado", rotation=[0,0,sx*3], origin=(sx*16,45.5,zz))
+        B.box(f"Bloco_Mecanismo_Coxa_{s}", f"Quadril_{s}", sx*16.2, 45.5, 0, 1.4, 7, 6.5, "escuro", rotation=[45,0,0], origin=(sx*16.2,45.5,0))
+        for k, (yy, hh) in enumerate(((52.5, 7.5), (45.5, 6.5), (38.5, 7.5))):
+            B.box(f"Placa_Coxa_Lat_{s}_{k}", f"Quadril_{s}", sx*17.4, yy, -0.5, 1.4, hh, 10.5,
+                  "vermelho_esc" if k == 1 else "vermelho",
+                  rotation=[0,0,sx*(4 if k != 1 else 0)], origin=(sx*16.8, yy, -0.5))
+        # ---------- pes maiores, ponta separada do calcanhar ----------
+        drop(lambda n, s=s: n in (f"Pe_{s}", f"Bico_Pe_{s}", f"Calcanhar_{s}", f"Dedo_Pe_Centro_{s}",
+                                  f"Plataforma_Dedos_{s}", f"Bloco_Calcanhar_{s}"))
+        B.box(f"Sola_Maior_{s}", f"Pé_{s}", sx*9, 1.1, -4.5, 13.5, 2.2, 27, "escuro", origin=(sx*9,1,-4))
+        B.box(f"Calcanhar_Maior_{s}", f"Pé_{s}", sx*9, 4.4, 6.2, 12.5, 5.2, 6.5, "azul_esc", rotation=[-7,0,0], origin=(sx*9,4,7))
+        B.box(f"Meio_Pe_{s}", f"Pé_{s}", sx*9, 4.8, -1.5, 12, 5.6, 10, pm["foot"], rotation=[3,0,0], origin=(sx*9,4,-3))
+        B.box(f"Dedos_Pe_{s}", f"Pé_{s}", sx*9, 3.9, -12.8, 13, 4.4, 7.5, "vermelho", rotation=[7,0,0], origin=(sx*9,3,-10))
+        B.box(f"Borda_Dedos_Pe_{s}", f"Pé_{s}", sx*9, 3.2, -16.8, 13, 3.4, 1.4, "cromado", rotation=[7,0,0], origin=(sx*9,3,-15))
+        B.box(f"Tira_Tornozelo_{s}", f"Pé_{s}", sx*9, 8.6, -5.5, 11, 2, 7.5, "escuro", rotation=[-16,0,0], origin=(sx*9,9,-6))
+        # ---------- juntas redondas (substituem os blocos quadrados) ----------
+        drop(lambda n, s=s: n in (f"Eixo_Ombro_{s}", f"Calota_Eixo_Ombro_{s}", f"Eixo_Cotovelo_{s}",
+                                  f"Calota_Eixo_Cotovelo_{s}", f"Disco_Cotovelo_{s}"))
+        axle(f"Ombro_{s}", sx*20.5, 90, 0, 7, 11, f"Ombro_{s}", sx)
+        axle(f"Ombro_{s}", sx*15, 70, 0, 12.5, 10.5, f"Cotovelo_{s}", sx)
+        drop(lambda n, s=s: n in (f"Disco_Joelho_{s}", f"Eixo_Joelho_Lateral_{s}", f"Calota_Eixo_Joelho_{s}"))
+        axle(f"Canela_{s}", sx*9, 33, 0, 12.5, 11, f"Joelho_{s}", sx)
+        drop(lambda n, s=s: n in (f"Anel_Tornozelo_{s}", f"Eixo_Tornozelo_{s}"))
+        axle(f"Pé_{s}", sx*11, 9, -2, 10, 8.5, f"Tornozelo_{s}", sx)
+        # ---------- lamina recolhida dentro do antebraco (pose neutra) ----------
+        reset(f"Lamina_Energon_{s}", (sx*15, 57.5, -1), (1.2, 23, 3.6))
+        reset(f"Ponta_Lamina_{s}", (sx*15, 70, -1), (1.0, 3.5, 2.8))
+    for sx, s in ((1,"E"),(-1,"D")):
+        drop(lambda n, s=s: n in (f"Eixo_Quadril_{s}", f"Calota_Eixo_Quadril_{s}"))
+        axle("Pelve", sx*16.5, 56, 0, 5, 9.5, f"Quadril_{s}", sx)
+    # ---------- costas: afinadas, escalonadas, escapamentos colados ao tronco ----------
+    drop(lambda n: n == "Placa_Costas")
+    B.box("Placa_Costas_Fina", "Costas", 0, 86, 9.4, 25, 24, 2.4, pm["chest2"], origin=(0,86,9))
+    for c in B.cubes:
+        if c["group"] != "Costas":
+            continue
+        nm = c["name"]; dx = 0.0; dz = -1.0
+        if nm.startswith(("Chamine_", "Boca_Chamine_", "Base_Chamine_", "Anel_Chamine_")):
+            dz = -2.0; dx = -1.8 if (c["from"][0] + c["to"][0]) > 0 else 1.8
+        elif nm.startswith(("Placa_Costas_Superior", "Placa_Costas_Inferior", "Ventilacao_Costas", "Segmento_Costas_")):
+            dz = -1.7
+        elif nm.startswith(("Turbina_Costas_", "Centro_Turbina_")):
+            dz = -1.5
+        for i, d in enumerate((dx, 0.0, dz)):
+            if d:
+                c["from"][i] = r2(c["from"][i]+d); c["to"][i] = r2(c["to"][i]+d)
+                if c["origin"]: c["origin"][i] = r2(c["origin"][i]+d)
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Camada_Costas_Sup_{s}", "Costas", sx*7, 97, 11.8, 11.5, 9, 1.4, pm["chest2"], rotation=[6,0,sx*5], origin=(sx*7,94,11))
+        B.box(f"Camada_Costas_Meio_{s}", "Costas", sx*7, 86, 10.9, 11.5, 8, 1.3, "azul_esc", rotation=[-4,0,-sx*4], origin=(sx*7,86,10.5))
+        B.box(f"Camada_Costas_Inf_{s}", "Costas", sx*7, 75.5, 10.6, 11.5, 8, 1.4, pm["chest2"], rotation=[-6,0,sx*4], origin=(sx*7,78,10.5))
+        for i, yy in enumerate((76, 88, 100)):
+            B.box(f"Suporte_Chamine_{s}_{i}", "Costas", sx*14.6, yy, 9.2, 6.5, 1.7, 3.2, "escuro", origin=(sx*13,yy,9))
+        B.box(f"Faixa_Chamine_{s}", "Costas", sx*14.7, 96, 9.0, 4.4, 2.2, 4.4, "escuro", origin=(sx*14.7,96,9.0))
+
+_f16 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f16(B, pm), detail16_optimus(B, pm))
 
 
 

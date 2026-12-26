@@ -314,3 +314,33 @@ Testes: validador 0 erros; conversor 28 bones/866 cubos/8 animações
 12_Retorno_Robo, 13_Modo_Veiculo, 14_Rodagem); conversão confere escala
 Modo_Robo 1→0.0001 @1,45s e Modo_Veiculo 0.0001→1 @1,75s; folha robô+veículo
 renderizada sem peças soltas. Resultado: **866 cubos**.
+
+## Rodada v15 — perfil e costas (2026-12-26)
+Comparativo antes/depois: `docs/previews/optimus-v15-comparacao.png`
+(frente/perfil/costas/3-4). Backup do v14 em `docs/backups/optimus-prime-v14.bbmodel`.
+1. **Canelas**: removidas as 3 listras verticais (Pistao_Canela_Frontal_*,
+   Vinco_Canela_*, Segmento_Canela_*). Nova carenagem em camadas: fundo grafite +
+   4 placas azuis (2 andares × 2 lados) com recorte horizontal e vinco central;
+   pistão cromado recuado visível no vinco/recorte.
+2. **Coxas**: removidas a grade plana frontal (Placa_Coxa_Vermelha/Segmento_Coxa_*
+   /Carenagem_Coxa/Pistao_Coxa_Frontal_*) → 3 placas vermelhas com volume
+   (superior/inferior anguladas, faixa grafite + pistão ao meio) + chanfros azuis.
+   Lateral: removida a chapa cinza única (Carenagem_Coxa_Externa/Segmento_*Externa)
+   → 3 placas menores com 2 pistões cromados + bloco de mecanismo aparente nos vão.
+3. **Juntas redondas**: blocos quadrados removidos (Disco_Cotovelo/Joelho,
+   Eixo_Ombro/Cotovelo/Joelho/Tornozelo/Quadril v14) → eixos oitavados
+   (2 cubos, 1 a 45°) com aro prata, calota cromada e parafuso central em
+   ombro, cotovelo, joelho, tornozelo e quadril — padrão do Sideswipe.
+4. **Pés**: removidos Pe/Bico/Calcanhar/Dedo_Pe_Centro/Plataforma/Bloco antigos →
+   sola maior (13,5×27), calcanhar maior separado, meio-pé e ponta (dedos) separada
+   com vão sobre a sola + borda cromada; tira do tornozelo.
+5. **Costas**: Placa_Costas fina (2,4), todas as placas recuadas em profundidade,
+   camadas escalonadas Sup/Meio/Inf em profundidades distintas; escapamentos
+   (Chamine/Boca/Base/Anéis) deslocados para dentro (−1,8 x) e para a frente
+   (−2,0 z) com 3 suportes por lado ligando ao tronco + faixa escura.
+6. **Lâmina**: Lamina_Energon_*/Ponta_* reposicionadas dentro do antebraço/punho
+   (recolhida na pose neutra/repouso/caminhada/conversão); 03_Ataque ganhou
+   keyframes de Mão_E/Mão_D que giram a mão e projetam a lâmina só no combate
+   (provado em render com as rotações do pico do ataque).
+Grupos/pivôs intactos (28 grupos); validador 0 erros; conversor 28 bones/908 cubos/
+8 animações (conversão e ataque conferidos). Resultado: **908 cubos**.
