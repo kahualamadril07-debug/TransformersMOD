@@ -182,3 +182,14 @@ mesmo jeito de modelagem. Resultado (só `modelos-blockbench/optimus-prime.bbmod
 - Observação: os prints amostram só o pixel central de cada face, por isso a
   textura parece chapada neles; o pintor já gera gradiente+ruído+arranhões+
   contorno de painel (visível no viewer/jogo). Validador 0 erros; reconvertido.
+
+## Rodada v8 — inspeção de perto no Optimus (2026-12-26)
+Zoom frente/peito (prints grandes + comparação com zoom do Sideswipe) achou:
+cabeça afundada atrás da barra do para-brisa, espadas penduradas como bengalas,
+pernas xadrez vermelho/azul regular demais, para-brisas chapados. Correções:
+- Espadas Energon projetadas pra frente a partir do punho (58°, como no ROTF).
+- Placa facial sobreposta + olhos maiores + queixo; gola cromada ligando
+  pescoço–torso; moldura do para-brisa fina e 1 unidade mais baixa.
+- Para-brisas com moldura vermelha (faixa inferior + colunas) e reflexo diagonal.
+- Pernas: vermelho vira acento raro (1 em 4/3) sobre azul-escuro; centro da
+  saia da pelve cromado. Optimus: **691 cubos**, validador 0 erros, reconvertido.

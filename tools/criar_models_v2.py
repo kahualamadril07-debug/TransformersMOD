@@ -527,8 +527,8 @@ def custom_optimus(B, pm):
     # espada(s) Energon — ROTF usa duas laminas
     for sx, s in ((1,"E"),(-1,"D")):
         B.box(f"Cabo_Espada_{s}", f"Mão_{s}", sx*15,43,-3, 3,6,3, "escuro", rotation=[10,0,0], origin=(sx*15,45,-3))
-        B.box(f"Lamina_Energon_{s}", f"Mão_{s}", sx*15,30,-11, 1.8,28,7, "energon", rotation=[30,0,0], origin=(sx*15,44,-4))
-        B.box(f"Ponta_Lamina_{s}", f"Mão_{s}", sx*15,15,-16, 1.6,7,5, "energon", rotation=[30,0,0], origin=(sx*15,44,-4))
+        B.box(f"Lamina_Energon_{s}", f"Mão_{s}", sx*15,37,-13, 1.8,20,7, "energon", rotation=[58,0,0], origin=(sx*15,44,-4))
+        B.box(f"Ponta_Lamina_{s}", f"Mão_{s}", sx*15,24,-13, 1.6,7,5, "energon", rotation=[58,0,0], origin=(sx*15,44,-4))
 
 # ---------------- BUMBLEBEE ----------------
 def custom_bumblebee(B, pm):
@@ -1096,7 +1096,7 @@ def detail5_optimus(B, pm):
         for i, yy in enumerate((78.5, 84.5, 90.5)):
             B.box(f"Capo_Segmentado_{s}_{i}", T, sx*12.3, yy, -12.4, 6.5, 5.2, 1.5,
                   "vermelho" if i % 2 == 0 else "vermelho_esc", rotation=[-6,0,-sx*4], origin=(sx*12.3, yy, -11.5))
-        B.box(f"Moldura_ParaBrisa_{s}", T, sx*7.5, 100.6, -12.2, 13.5, 1.8, 1.6, "cromado", rotation=[-8,0,0], origin=(sx*7.5, 99.5, -11))
+        B.box(f"Moldura_ParaBrisa_{s}", T, sx*7.5, 99.9, -12.2, 13.5, 1.2, 1.6, "cromado", rotation=[-8,0,0], origin=(sx*7.5, 99.5, -11))
     for i, xx in enumerate((-8,-4,0,4,8)):
         B.box(f"Barra_Grade_Vertical_{i}", T, xx, 83, -13.7, 1.7, 13, 0.9, "escuro")
     B.box("Divisor_ParaBrisa", T, 0, 96.5, -13.5, 1.5, 7.5, 1, "cromado", rotation=[-8,0,0], origin=(0, 95, -12))
@@ -1107,7 +1107,7 @@ def detail5_optimus(B, pm):
     # --- pelve segmentada ---
     for i, xx in enumerate((-8,0,8)):
         B.box(f"Saia_Pelve_Segmentada_{i}", "Pelve", xx, 57, -10.6, 7, 6, 1.6,
-              "azul_esc" if i != 1 else "vermelho_esc", rotation=[12,0,xx*0.6], origin=(xx, 60, -9.5))
+              "azul_esc" if i != 1 else "cromado", rotation=[12,0,xx*0.6], origin=(xx, 60, -9.5))
     B.box("Fivela_Cinto", "Pelve", 0, 61.5, -10.8, 5, 3.4, 1.2, "cromado", rotation=[10,0,0], origin=(0, 62, -10))
     # --- cabeca: elmo segmentado, abas, discos de orelha, vents da mandibula, antena em 2 segmentos ---
     for sx, s in ((1,"E"),(-1,"D")):
@@ -1142,11 +1142,11 @@ def detail5_optimus(B, pm):
         for i, yy in enumerate((14.5, 21, 27.5)):
             for j, off in enumerate((-3.3, 0, 3.3)):
                 B.box(f"Segmento_Canela_{s}_{i}_{j}", f"Canela_{s}", sx*9+off, yy, -10, 3.1, 5.6, 1.1,
-                      "vermelho" if (i+j) % 2 == 0 else "azul_esc", rotation=[-3,0,off*0.8], origin=(sx*9+off, yy, -9))
+                      "vermelho" if (i*2+j) % 4 == 0 else "azul_esc", rotation=[-3,0,off*0.8], origin=(sx*9+off, yy, -9))
         for i, yy in enumerate((39.5, 45, 50.5)):
             for j, off in enumerate((-3.4, 0, 3.4)):
                 B.box(f"Segmento_Coxa_{s}_{i}_{j}", f"Quadril_{s}", sx*9+off, yy, -10.4, 3.3, 5, 1.1,
-                      "vermelho_esc" if (i+j) % 2 == 0 else "azul", rotation=[3,0,off*0.7], origin=(sx*9+off, yy, -9.5))
+                      "vermelho_esc" if (i+j) % 3 == 0 else "azul_esc", rotation=[3,0,off*0.7], origin=(sx*9+off, yy, -9.5))
         B.box(f"Guarda_Roda_Superior_{s}", f"Canela_{s}", sx*15.6, 26, 3, 3, 2.2, 12, "vermelho", rotation=[0,0,sx*8], origin=(sx*15, 25, 3))
         B.box(f"Guarda_Roda_Frontal_{s}", f"Canela_{s}", sx*15.6, 18, -5.5, 3, 10, 2, "azul_esc", rotation=[10,0,0], origin=(sx*15.6, 18, -4))
         for j, off in enumerate((-3.4, 0, 3.4)):
@@ -1206,6 +1206,26 @@ def detail6_optimus(B, pm):
 
 _f6 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f6(B, pm), detail6_optimus(B, pm))
+
+def detail7_optimus(B, pm):
+    """v8 (zoom): cara legivel acima do peito, moldura/reflexo nos para-brisas, gola ligando pescoco-torso."""
+    T, H = "Tronco", "Cabeça"
+    # cara: placa facial sobreposta + olhos maiores + queixo
+    B.box("Placa_Facial_Sobreposta", H, 0, 103.5, -10.3, 9.5, 6.5, 1, "prata", rotation=[-6,0,0], origin=(0, 102, -9.5))
+    B.box("Queixo_Sobreposto", H, 0, 99.8, -9.6, 7, 2.4, 1, "escuro", rotation=[10,0,0], origin=(0, 101, -9))
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Olho_Sobreposto_{s}", H, sx*3.4, 106.8, -10.9, 3.8, 2.2, 0.8, "olhoA", rotation=[-6,0,0], origin=(sx*3.4, 106, -10))
+        B.box(f"Asa_Elmo_Sobreposta_{s}", H, sx*7.6, 108.5, -1, 1.8, 8, 10, "azul", rotation=[8,0,-sx*14], origin=(sx*7.2, 107, 0))
+        B.box(f"Gola_Pescoco_{s}", T, sx*5.5, 97.5, -6.5, 6, 3.5, 1.6, "cromado", rotation=[-22,0,-sx*12], origin=(sx*5.5, 99, -5.5))
+        # moldura dos para-brisas: faixa inferior vermelha + coluna externa + reflexo diagonal
+        B.box(f"Coluna_ParaBrisa_{s}", T, sx*14.6, 96.5, -13, 1.6, 7.5, 1, "vermelho", rotation=[-8,0,0], origin=(sx*14.6, 95, -12))
+        for j, off in enumerate((-3, 3)):
+            B.box(f"Reflexo_ParaBrisa_{s}_{j}", T, sx*7.5+off, 96.5, -13.6, 1.4, 6, 0.7, "cromado", rotation=[-8,0,18], origin=(sx*7.5+off, 96, -12.5))
+    B.box("Faixa_Inferior_ParaBrisa", T, 0, 92.6, -13.2, 29, 1.8, 1, "vermelho", rotation=[-8,0,0], origin=(0, 94, -12))
+
+_f7 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f7(B, pm), detail7_optimus(B, pm))
+
 
 
 # ---------------- configuracoes e main ----------------
