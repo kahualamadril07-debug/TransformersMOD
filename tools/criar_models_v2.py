@@ -105,7 +105,7 @@ def paint_cube(draw, img, rect, mat, seed):
     x, y, w, h = rect
     base, pat = mat
     rng = random.Random(seed)
-    def grad(top_f=1.22, bot_f=0.72):
+    def grad(top_f=1.12, bot_f=0.84):
         for j in range(h):
             t = j / max(1, h-1)
             f = top_f + (bot_f-top_f)*t
@@ -115,7 +115,14 @@ def paint_cube(draw, img, rect, mat, seed):
             nx, ny = x+rng.randrange(w), y+rng.randrange(h)
             draw.ellipse([nx, ny, nx+rmax, ny+rmax], fill=rng.choice(cols))
     def border():
-        draw.rectangle([x, y, x+w-1, y+h-1], outline=shade(base, 0.5))
+        draw.rectangle([x, y, x+w-1, y+h-1], outline=shade(base, 0.55))
+        if w >= 8 and h >= 8:
+            draw.rectangle([x+2, y+2, x+w-3, y+h-3], outline=shade(base, 0.78))
+            draw.line([(x+1, y+1), (x+w-2, y+1)], fill=shade(base, 1.28))
+            draw.line([(x+1, y+h-2), (x+w-2, y+h-2)], fill=shade(base, 0.62))
+        if w >= 16 and h >= 16 and rng.random() < 0.6:
+            for rx, ry in ((x+3,y+3),(x+w-4,y+3),(x+3,y+h-4),(x+w-4,y+h-4)):
+                draw.ellipse([rx-1, ry-1, rx+1, ry+1], fill=shade(base, 0.5))
     if pat == "grade":
         draw.rectangle([x, y, x+w-1, y+h-1], fill=(38,41,46))
         bw = max(2, w//7)
@@ -154,7 +161,7 @@ def paint_cube(draw, img, rect, mat, seed):
             t = j/max(1,h-1)
             f = 1.25 - 0.55*abs(t-0.35)*2
             draw.line([(x, y+j), (x+w-1, y+j)], fill=shade(base, f))
-        noise(w*h//30, [shade(base,0.85), shade(base,1.1)])
+        noise(w*h//80, [shade(base,0.9), shade(base,1.08)])
     elif pat == "pneu":
         draw.rectangle([x, y, x+w-1, y+h-1], fill=base)
         noise(w*h//12, [(38,39,42), (12,12,14), (52,54,58)])
@@ -166,8 +173,8 @@ def paint_cube(draw, img, rect, mat, seed):
         noise(w*h//20, [shade(base,0.7), shade(base,1.15)])
     else:  # metal padrao: gradiente + ruido + arranhoes
         grad()
-        noise(w*h//16, [shade(base,0.8), shade(base,1.12), shade(base,0.62)])
-        for _ in range(max(1, w//14)):
+        noise(w*h//90, [shade(base,0.9), shade(base,1.06)])
+        for _ in range(max(1, w//26)):
             sx0, sy0 = x+rng.randrange(w), y+rng.randrange(h)
             draw.line([(sx0, sy0), (sx0+rng.randrange(-6,7), sy0+rng.randrange(0,5))], fill=shade(base, 1.35))
     border()
@@ -500,9 +507,9 @@ def custom_optimus(B, pm):
     B.box("Placa_Facial", H, 0,101.5,-9.4, 8,4.5,1.2, "prata")
     B.box("Olho_E", H, 3.3,107,-9.5, 3.6,2.2,1.2, "olhoA")
     B.box("Olho_D", H, -3.3,107,-9.5, 3.6,2.2,1.2, "olhoA")
-    B.box("Crista_Elmo", H, 0,114.5,1, 2.6,9,12, "azul", rotation=[-16,0,0], origin=(0,110,0))
-    B.box("Asa_Elmo_E", H, 7.8,108,1, 2.2,10,11, "azul", rotation=[10,0,-16], origin=(7.2,107,0))
-    B.box("Asa_Elmo_D", H, -7.8,108,1, 2.2,10,11, "azul", rotation=[10,0,16], origin=(-7.2,107,0))
+    B.box("Crista_Elmo", H, 0,113.5,1, 2.2,7,11, "azul", rotation=[-24,0,0], origin=(0,110,0))
+    B.box("Asa_Elmo_E", H, 7.8,107.5,1, 2,8,9, "azul", rotation=[18,0,-16], origin=(7.2,107,0))
+    B.box("Asa_Elmo_D", H, -7.8,107.5,1, 2,8,9, "azul", rotation=[18,0,16], origin=(-7.2,107,0))
     B.box("Antena_E", H, 7.4,111,5.5, 1.2,7,1.2, "prata", rotation=[55,0,-20], origin=(6.8,107,3))
     B.box("Antena_D", H, -7.4,111,5.5, 1.2,7,1.2, "prata", rotation=[55,0,20], origin=(-6.8,107,3))
     C = "Costas"
@@ -952,7 +959,7 @@ def build_nemesis(B):
 
 # ---------------- posturas + detalhes extras (rodada v3) ----------------
 POSES = {
-    "optimus-prime": {"Ombro_E":[16,-28,12],"Ombro_D":[10,0,-11],"Antebraço_E":[58,0,0],"Antebraço_D":[30,0,0],
+    "optimus-prime": {"Ombro_E":[12,-16,10],"Ombro_D":[10,0,-11],"Antebraço_E":[38,0,0],"Antebraço_D":[30,0,0],
                       "Mão_E":[10,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,12],"Quadril_D":[0,0,-12],
                       "Canela_E":[0,0,-7],"Canela_D":[0,0,7],"Cabeça":[-2,6,0],"Tronco":[2,-6,0],"Pelve":[0,4,0]},
     "bumblebee": {"Ombro_E":[4,0,11],"Ombro_D":[4,0,-11],"Antebraço_E":[16,0,0],"Antebraço_D":[16,0,0],
@@ -1138,11 +1145,11 @@ def detail5_optimus(B, pm):
         for i, yy in enumerate((14.5, 21, 27.5)):
             for j, off in enumerate((-3.3, 0, 3.3)):
                 B.box(f"Segmento_Canela_{s}_{i}_{j}", f"Canela_{s}", sx*9+off, yy, -10, 3.1, 5.6, 1.1,
-                      "vermelho" if (i*2+j) % 4 == 0 else "azul_esc", rotation=[-3,0,off*0.8], origin=(sx*9+off, yy, -9))
+                      "vermelho" if j==2 and i!=1 else "azul_esc", rotation=[-3,0,off*0.8], origin=(sx*9+off, yy, -9))
         for i, yy in enumerate((39.5, 45, 50.5)):
             for j, off in enumerate((-3.4, 0, 3.4)):
                 B.box(f"Segmento_Coxa_{s}_{i}_{j}", f"Quadril_{s}", sx*9+off, yy, -10.4, 3.3, 5, 1.1,
-                      "vermelho_esc" if (i+j) % 3 == 0 else "azul_esc", rotation=[3,0,off*0.7], origin=(sx*9+off, yy, -9.5))
+                      "vermelho_esc" if j==0 else "azul_esc", rotation=[3,0,off*0.7], origin=(sx*9+off, yy, -9.5))
         B.box(f"Guarda_Roda_Superior_{s}", f"Canela_{s}", sx*15.6, 26, 3, 3, 2.2, 12, "vermelho", rotation=[0,0,sx*8], origin=(sx*15, 25, 3))
         B.box(f"Guarda_Roda_Frontal_{s}", f"Canela_{s}", sx*15.6, 18, -5.5, 3, 10, 2, "azul_esc", rotation=[10,0,0], origin=(sx*15.6, 18, -4))
         for j, off in enumerate((-3.4, 0, 3.4)):
@@ -1260,6 +1267,23 @@ def detail9_optimus(B, pm):
 
 _f9 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f9(B, pm), detail9_optimus(B, pm))
+
+def detail10_optimus(B, pm):
+    """v11 estilo referencia: fragmentos diagonais (slash plates) + laterais do pe escuras."""
+    T = "Tronco"
+    for sx, s in ((1,"E"),(-1,"D")):
+        # fragmentos diagonais varridos no peito (capô)
+        B.box(f"Fragmento_Peito_{s}", T, sx*11, 87, -13.1, 13, 4.5, 1.3, "vermelho_esc", rotation=[-8,0,-sx*26], origin=(sx*11, 89, -11.5))
+        # slashes diagonais escuros sobre canela/coxa (quebram o xadrez)
+        for i, yy in enumerate((17.5, 24.5)):
+            B.box(f"Slash_Canela_{s}_{i}", f"Canela_{s}", sx*9, yy, -11.1, 9, 2.4, 1, "escuro", rotation=[-3,0,sx*22], origin=(sx*9, yy, -10))
+        B.box(f"Slash_Coxa_{s}", f"Quadril_{s}", sx*9, 45, -11.2, 10, 2.6, 1, "escuro", rotation=[3,0,sx*18], origin=(sx*9, 45, -10))
+        # lateral externa do pe escura (some o bloco vermelho lateral)
+        B.box(f"Cobertura_Pe_Lateral_{s}", f"Pé_{s}", sx*15.1, 3.5, -4, 1.2, 5, 17, "azul_esc", rotation=[2,0,0], origin=(sx*14.5, 3.5, -4))
+
+_f10 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f10(B, pm), detail10_optimus(B, pm))
+
 
 
 

@@ -224,3 +224,19 @@ Inspeção de perto (frente/iso/cabeça grandes) e reconstrução dos pontos fei
 - Cores aprofundadas: vermelho (146,38,34), azul (32,62,138).
 - Stance mais aberto (±12°) com canelas a ∓7°.
 Resultado: 714 cubos, validador 0 erros, reconvertido.
+
+## Rodada v11 — "parece com o meu estilo artístico?" (resposta honesta: não parecia)
+Comparando viewer do Optimus vs viewer do Sideswipe do usuário lado a lado:
+1. **Textura** (o maior sinal do estilo dele): pintura limpa com gradiente suave,
+   linhas de painel e rebites vs meu ruído de areia. Pintor refeito: gradiente
+   1.12→0.84, ruído //16→//90 quase invisível, arranhões //14→//26, contorno
+   duplo de painel + brilho no topo + sombra embaixo + rebites nos cantos.
+2. **Placas**: fragmentos diagonais varridos (slash plates escuros em canela/coxa,
+   fragmentos no capô) quebrando os retângulos retos.
+3. **Pose**: de guarda de brinquedo para repouso natural (ombro E 12/-16/10,
+   cotovelo 38°) — braços soltos como no `01_Repouso` dele.
+4. **Paleta**: vermelho concentrado em acentos (coluna externa da canela);
+   resto azul-escuro/preto/prata contidos. Lateral do pé escura.
+5. Cabeça: crista menor e inclinada (−24°), asas do elmo menores/varridas.
+Resultado: 724 cubos, validador 0 erros, reconvertido. Prints do renderizador
+amostram o centro da face (textura nova só aparece completa no viewer/jogo).
