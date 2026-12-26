@@ -103,9 +103,11 @@ function buildBoneGeometry(elementsInBone, groupOrigin, texW, texH) {
       const rot = rotEuler(e.rotation);
       for (const [dir, fdesc] of Object.entries(faces)) {
         const face = (e.faces || {})[dir];
-        if (!face || !face.uv) continue;
+        let uvArr = face?.uv;
+        if (!uvArr) { const fu = (e.uv || {})[dir]; if (fu?.uv) uvArr = [fu.uv[0], fu.uv[1], fu.uv[0]+fu.uv[2], fu.uv[1]+fu.uv[3]]; }
+        if (!uvArr) continue;
         const n = new THREE.Vector3(...fdesc.n).applyEuler(rot).normalize();
-        const uvPx = faceUV(dir, face.uv);
+        const uvPx = faceUV(dir, uvArr);
         const idxs = fdesc.pts.map((p, j) => pushV(applyElemRot(p, e), n, uvPx[j]));
         idx.push(idxs[0], idxs[1], idxs[2], idxs[0], idxs[2], idxs[3]);
       }
@@ -197,6 +199,10 @@ function validateInBrowser(m, elementsByUuid, groups) {
       for (const f of Object.values(e.faces || {})) {
         const u = f.uv;
         if (u && (u[0] < 0 || u[1] < 0 || u[2] > W || u[3] > H)) oob++;
+      }
+      for (const f of Object.values(e.uv || {})) {
+        const u = f.uv;
+        if (u && (u[0] < 0 || u[1] < 0 || u[0]+u[2] > W || u[1]+u[3] > H)) oob++;
       }
     }
   }

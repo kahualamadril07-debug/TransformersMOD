@@ -88,9 +88,11 @@ def render_tile(items, tex, view, W=460, H=390, hide=None):
             cen = [sum(p[k] for p in wpts)/4 for k in range(3)]
             fn = norm(cross(vsub(wpts[1],wpts[0]), vsub(wpts[3],wpts[0])))
             if dot(fn, nw) < 0: fn = [-x for x in fn]
-            fuv = e.get("uv",{}).get(fname)
+            fuv = e.get("faces",{}).get(fname) or e.get("uv",{}).get(fname)
             if fuv and tex:
-                uu,vv = fuv["uv"][0]+fuv["uv"][2]/2, fuv["uv"][1]+fuv["uv"][3]/2
+                _uv = fuv["uv"]
+                if "faces" in e: uu,vv = (_uv[0]+_uv[2])/2, (_uv[1]+_uv[3])/2
+                else: uu,vv = _uv[0]+_uv[2]/2, _uv[1]+_uv[3]/2
                 px = tex.getpixel((max(0,min(tex.width-1,int(uu))), max(0,min(tex.height-1,int(vv)))))[:3]
             else:
                 px = (150,150,150)

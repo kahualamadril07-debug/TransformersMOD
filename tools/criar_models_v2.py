@@ -183,18 +183,19 @@ def save_model(B):
     elements = []
     for c in B.cubes:
         x, y, w, h = rects[c["uuid"]]
-        uv = {f: {"uv": [x, y, w, h], "texture": 0} for f in ("north","east","south","west","up","down")}
+        faces = {f: {"uv": [x, y, x+w, y+h], "texture": 0} for f in ("north","east","south","west","up","down")}
+        ctr = [r2((c["from"][i]+c["to"][i])/2) for i in range(3)]
         el = {"name": c["name"], "type": "cube", "from": c["from"], "to": c["to"],
-              "autouv": 0, "inflate": 0, "rescale": False, "uv": uv, "uuid": c["uuid"]}
-        if c["rotation"]:
-            el["rotation"] = c["rotation"]; el["origin"] = c["origin"]
+              "origin": c["origin"] or ctr, "rotation": c["rotation"] or [0,0,0],
+              "autouv": 0, "box_uv": False, "color": sum(ord(ch) for ch in c["mat"]) % 8,
+              "faces": faces, "uuid": c["uuid"]}
         elements.append(el)
     def outliner(gname):
         g = B.groups[gname]
         kids = [outliner(ch) for ch in g["children"]]
         kids += [c["uuid"] for c in B.cubes_by_group.get(gname, [])]
         return {"name": gname, "origin": g["origin"], "rotation": [0,0,0],
-                "uuid": g["uuid"], "export": True, "children": kids}
+                "uuid": g["uuid"], "export": True, "visibility": True, "isOpen": True, "children": kids}
     model = {
         "meta": {"format_version": "4.10", "model_format": "free", "box_uv": False},
         "name": B.title, "model_identifier": "", "parent": "",
@@ -215,15 +216,20 @@ def save_model(B):
     return path
 
 # ---------------- animacoes ----------------
+def _fmt(v):
+    r = round(float(v), 4)
+    if r == 0: return "0"
+    return f"{r:.4f}".rstrip("0")
+
 def kf(channel, t, v):
-    return {"channel": channel, "time": r2(t), "interpolation": "linear",
-            "data_points": [{"x": r2(v[0]), "y": r2(v[1]), "z": r2(v[2])}]}
+    return {"channel": channel, "time": r2(t), "interpolation": "linear", "uuid": uid(), "color": -1,
+            "data_points": [{"x": _fmt(v[0]), "y": _fmt(v[1]), "z": _fmt(v[2])}]}
 
 def make_anim(B, name, length, loop, tracks):
     animators = {}
     for gname, kfs in tracks.items():
-        animators[B.guuid(gname)] = {"name": gname, "keyframes": kfs}
-    return {"name": name, "loop": loop, "length": r2(length), "snapping": 60, "animators": animators}
+        animators[B.guuid(gname)] = {"name": gname, "type": "bone", "keyframes": kfs}
+    return {"name": name, "uuid": uid(), "loop": loop, "length": r2(length), "snapping": 60, "animators": animators}
 
 ZERO3 = [0,0,0]; HIDE = [0.0001,0.0001,0.0001]; SHOW = [1,1,1]
 
