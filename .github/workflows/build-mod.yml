@@ -43,13 +43,21 @@ jobs:
       - name: Compilar o mod
         run: ./gradlew build --stacktrace --no-daemon 2>&1 | tee build.log
 
+      - name: Listar jars gerados
+        if: always()
+        run: |
+          { echo "=== jars gerados ==="; find build -name "*.jar" -print; ls -la build/libs/ || true; } | tee -a build.log
+          find build -name "*.jar" >> "$GITHUB_STEP_SUMMARY" || true
+
       - name: Publicar o .jar do mod
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: transformersmod-jar
-          path: mod/build/libs/*.jar
-          if-no-files-found: warn
+          path: |
+            mod/build/libs/*.jar
+            mod/build/**/*.jar
+          if-no-files-found: error
 
       - name: Logar erro no resumo e no commit (debug)
         if: failure()
