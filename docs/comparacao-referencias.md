@@ -358,3 +358,17 @@ as camadas externas (Placa_Coxa/Superior/Inferior, Placa_Antebraco/Sulco,
 Aba_Ombreira) — removê-las deixaria carenagens flutuando. Renders frente/perfil/
 costas/3-4 conferidos: visual inalterado, sem buracos. 908 → **892 cubos**;
 validador 0 erros; conversor 28 bones/892 cubos/8 animações.
+
+## Rodada v17 — silhueta menos quadrada (2026-12-26)
+Comparativo v16×v17 (frente/3-4): `docs/previews/optimus-v17-silhueta.png`.
+Backup do v16 em `docs/backups/optimus-prime-v16.bbmodel`.
+- Massa do tronco estreitada: Peito_Principal 33→30, Abdomen 25→23 (cintura marcada).
+- Peito: chanfros diagonais a 40° nos cantos superiores; abas sob o peito a 26°
+  convergindo p/ a cintura (trapézio); blocos laterais do peito girados a 28°;
+  gola dupla angulada.
+- Ombro: queda lateral (placa superior −13°, aba externa −30°, porta −10° de inclinação).
+- Quadril: asa do quadril a −26° (larga em cima caindo p/ a cintura); face interna
+  da coxa inclinada afunilando p/ o joelho.
+- Antebraço afunilado no punho (chanfros interno/externo); canela com cunha maior
+  nas carenagens + afunilamento no tornozelo; ponta do pé aberta 7°.
+Grupos/pivôs/animações intactos; validador 0 erros; conversor conferido. **914 cubos**.

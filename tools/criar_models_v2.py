@@ -1549,6 +1549,72 @@ def detail17_optimus(B, pm):
 _f17 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f17(B, pm), detail17_optimus(B, pm))
 
+def detail18_optimus(B, pm):
+    """v17 silhueta (menos quadrado): chanfros diagonais nos cantos do peito,
+    cintura em trapezio (abas sob o peito + laterais da cintura anguladas), asas
+    do quadril, ombreiras com queda lateral, antebraco afunilado no punho,
+    coxa interna inclinada, canela com cunha maior + afunilamento no tornozelo,
+    ponta do pe aberta. So rotacoes/placas novas nos grupos existentes."""
+    T = "Tronco"
+    def setrot(name, rot):
+        for c in B.cubes:
+            if c["name"] == name:
+                c["rotation"] = [r2(v) for v in rot]
+    def setsize(name, size):
+        for c in B.cubes:
+            if c["name"] == name:
+                cen = [(c["from"][i]+c["to"][i])/2 for i in range(3)]
+                c["from"] = [r2(cen[i]-size[i]/2) for i in range(3)]
+                c["to"] = [r2(cen[i]+size[i]/2) for i in range(3)]
+    # massa do tronco mais estreita: peito 33->30, abdomen 25->23 (cintura marcada)
+    setsize("Peito_Principal", (30, 21, 18))
+    setsize("Abdomen", (23, 13, 16))
+    for sx, s in ((1,"E"),(-1,"D")):
+        # --- tronco: cantos do peito chanfrados + trapezio peito->cintura ---
+        B.box(f"Chanfro_Peito_Top_{s}", T, sx*15.8, 95, -10.8, 5.5, 11, 2, "azul_esc",
+              rotation=[-8, sx*18, -sx*32], origin=(sx*15, 92, -10))
+        B.box(f"Aba_Cintura_Peito_{s}", T, sx*12.8, 73.5, -9.6, 8.5, 9, 1.8, "vermelho_esc",
+              rotation=[-6, 0, sx*20], origin=(sx*13, 72, -9))
+        B.box(f"Lateral_Cintura_Angular_{s}", T, sx*12.2, 66.5, -5, 6.5, 8, 9, "azul_esc",
+              rotation=[0, 0, sx*22], origin=(sx*12, 68, -4))
+        B.box(f"Gola_Baixa_{s}", T, sx*8, 92.5, -6.5, 7, 4, 2.2, "escuro",
+              rotation=[-18, 0, -sx*22], origin=(sx*7, 94, -6))
+        setrot(f"Gola_{s}", [-20, 0, -sx*20])
+        setrot(f"Bloco_Lateral_Peito_{s}", [0, sx*28, 0])
+        # --- pelve: asa do quadril (larga em cima, cai p/ a cintura) ---
+        B.box(f"Asa_Quadril_{s}", "Pelve", sx*13.8, 61.5, -5, 7, 8, 2.2, "azul",
+              rotation=[8, 0, -sx*20], origin=(sx*12, 63, -4))
+        # --- ombro: queda lateral da ombreira ---
+        B.box(f"Aba_Ombreira_Slope_{s}", f"Ombro_{s}", sx*21.5, 95.5, 0, 2.2, 9, 13.5, "azul",
+              rotation=[0, 0, -sx*24], origin=(sx*20, 97, 0))
+        setrot(f"Placa_Ombreira_Vermelha_{s}", [0, 0, -sx*8])
+        setrot(f"Placa_Ombreira_{s}", [5, 0, -sx*6])
+        if any(c["name"] == f"Porta_Ombreira_Grande_{s}" for c in B.cubes):
+            setrot(f"Porta_Ombreira_Grande_{s}", [-7, 0, sx*10])
+        # --- antebraco afunilado no punho ---
+        B.box(f"Chanfro_Punho_Externo_{s}", f"Antebraço_{s}", sx*20.2, 53, -2, 1.8, 7, 8, "azul_esc",
+              rotation=[0, 0, sx*14], origin=(sx*19, 55, -2))
+        B.box(f"Chanfro_Punho_Interno_{s}", f"Antebraço_{s}", sx*10.4, 53, -2, 1.8, 7, 8, "azul_esc",
+              rotation=[0, 0, -sx*14], origin=(sx*11, 55, -2))
+        # --- coxa: face interna inclinada (afunila p/ o joelho) ---
+        B.box(f"Interior_Coxa_{s}", f"Quadril_{s}", sx*9-sx*5.6, 45, -9.8, 1.7, 17, 2.2, "azul_esc",
+              rotation=[0, 0, sx*9], origin=(sx*9-sx*5, 45, -9))
+        # --- canela: cunha maior nas carenagens + afunila no tornozelo ---
+        for c in B.cubes:
+            nm = c["name"]
+            if nm.startswith(f"Carenagem_Canela_{s}_"):
+                j = int(nm.rsplit("_", 1)[1]); off = -3.6 if j == 0 else 3.6
+                c["rotation"] = [-3, 0, r2(-sx*off*3.4)]
+        for j, off in enumerate((-3.2, 3.2)):
+            B.box(f"Chanfro_Tornozelo_Canela_{s}_{j}", f"Canela_{s}", sx*9+off, 11.8, -10.6, 4.6, 5.5, 1.4, "azul",
+                  rotation=[-8, 0, -sx*off*3.2], origin=(sx*9+off, 13, -10))
+        # --- pe: ponta levemente aberta p/ fora ---
+        setrot(f"Dedos_Pe_{s}", [7, sx*7, 0])
+        setrot(f"Borda_Dedos_Pe_{s}", [7, sx*7, 0])
+
+_f18 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f18(B, pm), detail18_optimus(B, pm))
+
 
 
 
