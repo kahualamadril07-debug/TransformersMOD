@@ -489,7 +489,7 @@ def add_wheel(B, name, cx, cy, cz, r, w):
 def custom_optimus(B, pm):
     T = "Tronco"
     B.box("Grade_Cromada", T, 0,83,-12, 21,14,2.5, "grade")
-    B.box("Moldura_Grade", T, 0,83,-11, 23,16,1.4, "cromado")
+    B.box("Moldura_Grade", T, 0,83,-11, 23,16,1.4, "escuro")
     B.box("Parabrisa_Esquerdo", T, 7.5,96.5,-12.2, 13,7,2, "janela", rotation=[-8,0,0], origin=(7.5,94,-10))
     B.box("Parabrisa_Direito", T, -7.5,96.5,-12.2, 13,7,2, "janela", rotation=[-8,0,0], origin=(-7.5,94,-10))
     B.box("Farol_Peito_E", T, 13.5,89.5,-11.8, 4,4,2, "farol")
@@ -712,6 +712,41 @@ def veh_optimus(B):
         B.box(f"Boca_Chamine_{nm}", K, sx*15.5,73,16, 6.5,5,6.5, "cromado")
         B.box(f"Base_Chamine_{nm}", K, sx*15.5,16,16, 6,10,6, "escuro")
         B.box(f"Buzina_Ar_{nm}", K, sx*6,54,-12, 2,2,10, "cromado")
+    # --- v6 filme: barras da grade, rebites, farois duplos, tanque de ar, aneis do tanque ---
+    for i, xx in enumerate((-7.2,-3.6,0,3.6,7.2)):
+        B.box(f"Barra_Grade_Veiculo_{i}", F, xx, 24, -59.4, 1.4, 15, 0.9, "escuro")
+    for i, xx in enumerate((-11,-8,-5,-2,2,5,8,11)):
+        B.box(f"Rebite_Parachoque_Veiculo_{i}", F, xx, 12, -61.8, 1.1, 1.1, 0.8, "escuro")
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        B.box(f"Farol_Duplo_{nm}", F, sx*12.8, 28, -57.5, 3.5, 4, 3, "farol")
+        B.box(f"Placa_Capo_Lateral_{nm}_1", F, sx*11.3, 27, -30, 1.2, 8, 12, "vermelho_esc")
+        B.box(f"Placa_Capo_Lateral_{nm}_2", F, sx*11.3, 27, -45, 1.2, 8, 12, "azul_esc", rotation=[0,sx*3,0], origin=(sx*11, 27, -44))
+        B.box(f"Tanque_Ar_{nm}", K, sx*14.5, 30, -16, 5, 18, 7, "cromado", rotation=[0,0,sx*3], origin=(sx*14, 30, -16))
+        B.box(f"Tampa_Tanque_Ar_{nm}", K, sx*14.5, 39.5, -16, 5.4, 1.8, 7.4, "escuro")
+        B.box(f"Base_Tanque_Ar_{nm}", K, sx*14.5, 20.5, -16, 5.4, 1.8, 7.4, "escuro")
+        B.box(f"Degrau_Superior_{nm}", C, sx*14, 14, -14, 6, 2, 10, "cromado")
+        B.box(f"Braco_Espelho_{nm}", K, sx*13.8, 48, -17, 3.4, 1, 1, "prata", rotation=[0,sx*18,0], origin=(sx*12.5, 48, -17))
+        for i, zz in enumerate((-10, 0, 10)):
+            B.box(f"Anel_Tanque_{nm}_{i}", C, sx*13, 13, zz, 6.7, 9.7, 1.6, "escuro")
+        for i, zz in enumerate((20, 34, 48)):
+            B.box(f"Segmento_Paralama_Traseiro_{nm}_{i}", C, sx*14, 26.5, zz, 8.4, 1.6, 12, "vermelho_esc", rotation=[-4,0,0], origin=(sx*14, 26, zz))
+        B.box(f"Placa_Lama_{nm}", C, sx*14, 9, 56.2, 5, 6, 0.8, "prata")
+    # --- v7 filme: capo segmentado com vinco central, paralama fatiado, porta/leito em placas ---
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        for i, zz in enumerate((-28,-38,-48)):
+            B.box(f"Placa_Capo_Topo_{nm}_{i}", F, sx*6, 35.6, zz, 9.5, 1.2, 8.5,
+                  "vermelho" if i%2==0 else "vermelho_esc", rotation=[-3,0,sx*2], origin=(sx*6, 35, zz))
+            B.box(f"Placa_Paralama_Frontal_{nm}_{i}", F, sx*13.5, 32.6, zz-2, 6.5, 1.2, 10, "vermelho_esc", rotation=[-5,0,0], origin=(sx*13.5, 32, zz-2))
+        for i, yy in enumerate((20,28,36)):
+            for j, zz in enumerate((-14,-8)):
+                B.box(f"Placa_Porta_{nm}_{i}_{j}", K, sx*13.2, yy, zz, 1.1, 7, 5,
+                      "vermelho_esc" if (i+j)%2==0 else "azul", rotation=[0,0,sx*5], origin=(sx*12.8, yy, zz))
+        for i, yy in enumerate((30,40,50)):
+            B.box(f"Placa_Leito_{nm}_{i}", K, sx*12.4, yy, 13, 1.1, 8, 9, "azul", rotation=[0,0,sx*3], origin=(sx*12.2, yy, 13))
+            B.box(f"Vent_Leito_{nm}_{i}", K, sx*13, yy, 13, 0.8, 2, 6, "escuro")
+    B.box("Vinco_Capo", F, 0, 35.9, -38, 3, 1.2, 28, "vermelho_esc", rotation=[-2,0,0], origin=(0, 35.5, -38))
     add_wheel(B, "Roda_Frontal_E", 14,8.5,-40, 8.5,5)
     add_wheel(B, "Roda_Frontal_D", -14,8.5,-40, 8.5,5)
     add_wheel(B, "Roda_Traseira1_E", 14,8.5,27, 8.5,7)
@@ -1052,6 +1087,126 @@ for _k, _g in {"optimus-prime": detail4_optimus, "bumblebee": detail4_bumblebee,
 for _k, _g in {"arca": ship_detail4_arca, "nemesis": ship_detail4_nemesis}.items():
     _f = SHIP_DETAILS[_k]
     SHIP_DETAILS[_k] = (lambda f, g: (lambda B: (f(B), g(B))))(_f, _g)
+
+# ---------------- Optimus v5: densidade estilo referencia (2026-12-26) ----------------
+def detail5_optimus(B, pm):
+    T, H, C = "Tronco", "Cabeça", "Costas"
+    # --- peito: capô segmentado ao redor da grade + barras 3D da grade + rebites do para-choque ---
+    for sx, s in ((1,"E"),(-1,"D")):
+        for i, yy in enumerate((78.5, 84.5, 90.5)):
+            B.box(f"Capo_Segmentado_{s}_{i}", T, sx*12.3, yy, -12.4, 6.5, 5.2, 1.5,
+                  "vermelho" if i % 2 == 0 else "vermelho_esc", rotation=[-6,0,-sx*4], origin=(sx*12.3, yy, -11.5))
+        B.box(f"Moldura_ParaBrisa_{s}", T, sx*7.5, 100.6, -12.2, 13.5, 1.8, 1.6, "cromado", rotation=[-8,0,0], origin=(sx*7.5, 99.5, -11))
+    for i, xx in enumerate((-8,-4,0,4,8)):
+        B.box(f"Barra_Grade_Vertical_{i}", T, xx, 83, -13.7, 1.7, 13, 0.9, "escuro")
+    B.box("Divisor_ParaBrisa", T, 0, 96.5, -13.5, 1.5, 7.5, 1, "cromado", rotation=[-8,0,0], origin=(0, 95, -12))
+    for i, xx in enumerate((-10,-7.5,-5,-2.5,0,2.5,5,7.5,10)):
+        B.box(f"Rebite_Parachoque_{i}", T, xx, 75, -12.9, 1.1, 1.1, 0.9, "escuro")
+    for i, xx in enumerate((-8,-4,0,4,8)):
+        B.box(f"Luz_Viseira_{i}", T, xx, 100.8, -11.6, 1.7, 1.7, 1.2, "farol")
+    # --- pelve segmentada ---
+    for i, xx in enumerate((-8,0,8)):
+        B.box(f"Saia_Pelve_Segmentada_{i}", "Pelve", xx, 57, -10.6, 7, 6, 1.6,
+              "azul_esc" if i != 1 else "vermelho_esc", rotation=[12,0,xx*0.6], origin=(xx, 60, -9.5))
+    B.box("Fivela_Cinto", "Pelve", 0, 61.5, -10.8, 5, 3.4, 1.2, "cromado", rotation=[10,0,0], origin=(0, 62, -10))
+    # --- cabeca: elmo segmentado, abas, discos de orelha, vents da mandibula, antena em 2 segmentos ---
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Placa_Elmo_Lateral_{s}", H, sx*7, 108, 2, 1.5, 7, 8, "azul", rotation=[8,0,-sx*10], origin=(sx*7, 107, 1))
+        B.box(f"Placa_Elmo_Topo_{s}", H, sx*3.6, 111.8, -2, 4.5, 2.4, 8, "azul", rotation=[-6,0,sx*8], origin=(sx*3.6, 110.5, -1))
+        B.box(f"Disco_Orelha_{s}", H, sx*7.3, 104, 1, 1.6, 4.2, 4.2, "prata", rotation=[0,0,sx*8], origin=(sx*7, 104, 1))
+        B.box(f"Sobrancelha_Prata_{s}", H, sx*3.3, 109.6, -9.7, 4.2, 1.7, 1.1, "prata", rotation=[-14,0,0], origin=(sx*3.3, 108.5, -9))
+        B.box(f"Antena_Segundo_{s}", H, sx*8.6, 114, 7, 1, 6, 1, "prata", rotation=[50,0,-sx*22], origin=(sx*7.5, 113, 6))
+        for j, xx in enumerate((-1,1)):
+            B.box(f"Vent_Mandibula_{s}_{j}", H, sx*2.6*j + sx*1.3, 99.6, -9.9, 1.4, 3, 0.8, "escuro", rotation=[12,0,0], origin=(sx*2.6*j + sx*1.3, 101, -9))
+    B.box("Placa_Elmo_Traseira", H, 0, 106, 6.2, 10, 9, 1.6, "azul", rotation=[10,0,0], origin=(0, 105, 5))
+    # --- bracos: ombreira/biceps/porta do antebraco segmentados em grade ---
+    for sx, s in ((1,"E"),(-1,"D")):
+        for i, yy in enumerate((88.5, 92.5, 96.5)):
+            for j, zz in enumerate((-4, 2)):
+                B.box(f"Segmento_Ombreira_{s}_{i}_{j}", f"Ombro_{s}", sx*23.3, yy, zz, 1.3, 3.4, 5,
+                      "vermelho" if (i+j) % 2 == 0 else "azul_esc", rotation=[0,0,sx*6], origin=(sx*22.5, yy, zz))
+        for i, yy in enumerate((74, 80, 86)):
+            for j, zz in enumerate((-2.5, 2.5)):
+                B.box(f"Segmento_Biceps_{s}_{i}_{j}", f"Ombro_{s}", sx*20.9, yy, zz, 1.2, 5, 4.2,
+                      "azul_esc" if (i+j) % 2 == 0 else "vermelho_esc", rotation=[0,sx*5,0], origin=(sx*20, yy, zz))
+        for i, yy in enumerate((54.5, 60, 65.5)):
+            for j, zz in enumerate((-3, 2)):
+                B.box(f"Segmento_Porta_{s}_{i}_{j}", f"Antebraço_{s}", sx*23.3, yy, zz, 1.1, 4.8, 4,
+                      "vermelho_esc" if (i+j) % 2 == 0 else "chamas", rotation=[0,0,sx*4], origin=(sx*22.5, yy, zz))
+        for i, yy in enumerate((54, 60, 66)):
+            for j, off in enumerate((-2.5, 2.5)):
+                B.box(f"Segmento_Antebraco_Frontal_{s}_{i}_{j}", f"Antebraço_{s}", sx*15+off, yy, -9.4, 4.2, 5.4, 1.1,
+                      "vermelho" if (i+j) % 2 == 0 else "vermelho_esc", rotation=[-4,0,off*1.2], origin=(sx*15+off, yy, -8.5))
+    # --- pernas: canela/coxa em grade de placas, guarda da roda, dedos do pe segmentados ---
+    for sx, s in ((1,"E"),(-1,"D")):
+        for i, yy in enumerate((14.5, 21, 27.5)):
+            for j, off in enumerate((-3.3, 0, 3.3)):
+                B.box(f"Segmento_Canela_{s}_{i}_{j}", f"Canela_{s}", sx*9+off, yy, -10, 3.1, 5.6, 1.1,
+                      "vermelho" if (i+j) % 2 == 0 else "azul_esc", rotation=[-3,0,off*0.8], origin=(sx*9+off, yy, -9))
+        for i, yy in enumerate((39.5, 45, 50.5)):
+            for j, off in enumerate((-3.4, 0, 3.4)):
+                B.box(f"Segmento_Coxa_{s}_{i}_{j}", f"Quadril_{s}", sx*9+off, yy, -10.4, 3.3, 5, 1.1,
+                      "vermelho_esc" if (i+j) % 2 == 0 else "azul", rotation=[3,0,off*0.7], origin=(sx*9+off, yy, -9.5))
+        B.box(f"Guarda_Roda_Superior_{s}", f"Canela_{s}", sx*15.6, 26, 3, 3, 2.2, 12, "vermelho", rotation=[0,0,sx*8], origin=(sx*15, 25, 3))
+        B.box(f"Guarda_Roda_Frontal_{s}", f"Canela_{s}", sx*15.6, 18, -5.5, 3, 10, 2, "azul_esc", rotation=[10,0,0], origin=(sx*15.6, 18, -4))
+        for j, off in enumerate((-3.4, 0, 3.4)):
+            B.box(f"Placa_Dedo_Pe_{s}_{j}", f"Pé_{s}", sx*9+off, 6.4, -11, 3, 1.2, 6, "vermelho_esc", rotation=[-12,0,0], origin=(sx*9+off, 6, -9))
+    # --- costas: aneis segmentados das chamines + tanques de ar cromados + placas em grade ---
+    for sx, s in ((1,"E"),(-1,"D")):
+        for i, yy in enumerate((80, 88, 96, 104)):
+            B.box(f"Anel_Chamine_Seg_{s}_{i}", C, sx*16.5, yy, 11, 5.5, 2, 5.5, "escuro", rotation=[0,sx*6,0], origin=(sx*16.5, yy, 11))
+        B.box(f"Tanque_Ar_{s}", C, sx*13, 84, 12.5, 6, 16, 6, "cromado", rotation=[0,0,sx*3], origin=(sx*13, 84, 12))
+        B.box(f"Tampa_Tanque_Ar_{s}", C, sx*13, 92.5, 12.5, 6.4, 2, 6.4, "escuro", rotation=[0,0,sx*3], origin=(sx*13, 92, 12.5))
+    for i, yy in enumerate((76, 84, 92)):
+        for j, xx in enumerate((-8, 0, 8)):
+            B.box(f"Placa_Mochila_{s if False else i}_{j}", C, xx, yy, 13.3, 6.5, 7, 1.4,
+                  "azul_esc" if (i+j) % 2 == 0 else "vermelho_esc", rotation=[5,0,(xx)*0.4], origin=(xx, yy, 12.5))
+    # --- cabos (cadeias de segmentos) pescoco/cintura/cotovelo/joelho ---
+    for sx, s in ((1,"E"),(-1,"D")):
+        for i, (yy, zz) in enumerate(((100,4),(101,5),(102,4))):
+            B.box(f"Cabo_Pescoco_Seg_{s}_{i}", H, sx*5.8, yy, zz, 1.7, 2.6, 1.7, "escuro", rotation=[0,0,sx*(i-1)*14], origin=(sx*5.8, yy, zz))
+        for i, yy in enumerate((67.5, 70.5, 73.5, 76.5)):
+            B.box(f"Cabo_Cintura_Seg_{s}_{i}", T, sx*14, yy, -3.5, 1.7, 2.8, 1.7, "escuro", rotation=[0,0,sx*12], origin=(sx*14, yy, -3.5))
+        for i, (yy, zz) in enumerate(((72.5,4.5),(71,5.5),(70,4.5))):
+            B.box(f"Cabo_Cotovelo_Seg_{s}_{i}", f"Ombro_{s}", sx*15, yy, zz, 1.6, 2.4, 1.6, "prata", rotation=[sx*(i-1)*10,0,0], origin=(sx*15, yy, zz))
+        for i, yy in enumerate((28, 30.5, 33)):
+            B.box(f"Cabo_Joelho_Seg_{s}_{i}", f"Canela_{s}", sx*9, yy, 8.6, 1.8, 2.6, 1.5, "escuro" if i % 2 else "prata", origin=(sx*9, yy, 8.6))
+
+_f5 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f5(B, pm), detail5_optimus(B, pm))
+
+def detail6_optimus(B, pm):
+    """v6: laterais segmentadas (coxa/canela externa), abdomen, dorso da mao, topo do pe."""
+    T, C = "Tronco", "Costas"
+    for sx, s in ((1,"E"),(-1,"D")):
+        for i, yy in enumerate((38,44,50)):
+            for j, zz in enumerate((-3,3)):
+                B.box(f"Segmento_Coxa_Externa_{s}_{i}_{j}", f"Quadril_{s}", sx*16.6, yy, zz, 1.2, 5, 5,
+                      "azul_esc" if (i+j)%2==0 else "vermelho_esc", rotation=[0,0,sx*5], origin=(sx*16, yy, zz))
+        B.box(f"Segmento_Canela_Externa_Superior_{s}", f"Canela_{s}", sx*15.7, 28.5, 3, 1.2, 5, 10, "azul_esc", rotation=[0,0,sx*6], origin=(sx*15, 28, 3))
+        B.box(f"Segmento_Canela_Externa_Inferior_{s}", f"Canela_{s}", sx*15.7, 8.5, 3, 1.2, 5, 10, "vermelho_esc", rotation=[0,0,sx*6], origin=(sx*15, 9, 3))
+        for j, off in enumerate((-3.5, 3.5)):
+            B.box(f"Segmento_Aba_Ombreira_{s}_{j}", f"Ombro_{s}", sx*15+off, 95, -10.3, 5.5, 5.5, 1.1,
+                  "vermelho" if j==0 else "vermelho_esc", rotation=[-18,0,off*1.2], origin=(sx*15+off, 98, -8.5))
+        B.box(f"Faixa_Lateral_Peito_{s}", T, sx*16.9, 83, -8, 1.6, 14, 6, "escuro", rotation=[0,sx*16,0], origin=(sx*16.5, 83, -6))
+        B.box(f"Placa_Baixa_Peito_{s}", T, sx*12.3, 74.5, -12.2, 6.5, 4.5, 1.4, "vermelho_esc", rotation=[-8,0,-sx*4], origin=(sx*12.3, 76, -11.5))
+        B.box(f"Placa_Dorso_Mao_{s}", f"Mão_{s}", sx*15, 50, -2, 8, 1.2, 8, pm["arm"], rotation=[-8,0,0], origin=(sx*15, 49, -1))
+        for j, off in enumerate((-3.3, 0, 3.3)):
+            B.box(f"Placa_Topo_Pe_{s}_{j}", f"Pé_{s}", sx*9+off, 6.4, -5.5, 3.1, 1.2, 7, "escuro", rotation=[-6,0,0], origin=(sx*9+off, 6, -4))
+        B.box(f"Placa_Calcanhar_Top_{s}", f"Pé_{s}", sx*9, 6.4, 5, 8, 1.2, 4, "escuro", rotation=[8,0,0], origin=(sx*9, 6, 4))
+    for i, yy in enumerate((68, 72.5)):
+        for j, xx in enumerate((-6, 0, 6)):
+            B.box(f"Segmento_Abdomen_{i}_{j}", T, xx, yy, -11.2, 4.6, 3.6, 1.1,
+                  "prata" if j==1 else "escuro", rotation=[-6,0,xx*0.8], origin=(xx, yy, -10.5))
+    B.box("Placa_Gola", T, 0, 95, -8.2, 10, 4, 1.6, "escuro", rotation=[-18,0,0], origin=(0, 97, -7))
+    for i, yy in enumerate((70, 75)):
+        for j, xx in enumerate((-7, 0, 7)):
+            B.box(f"Segmento_Costas_Baixas_{i}_{j}", C, xx, yy, 12.1, 6, 4.6, 1.3,
+                  "azul_esc" if (i+j)%2==0 else "vermelho_esc", rotation=[6,0,xx*0.5], origin=(xx, yy, 11.5))
+
+_f6 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f6(B, pm), detail6_optimus(B, pm))
+
 
 # ---------------- configuracoes e main ----------------
 OPT_MATS = {"vermelho": M((158,43,37)), "vermelho_esc": M((124,33,28)),

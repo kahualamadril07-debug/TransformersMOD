@@ -161,3 +161,24 @@ Y 78,1–89,5 (altura do tronco) com a correção de malhas já aplicada — ou 
 o modelo e o código estão certos; o que restava era **cache do navegador**
 (módulo/JSON antigos). Viewer agora usa `fetch(..., {cache:'no-store'})` +
 `viewer.js?v=4` + selo "viewer v4" no status pra confirmar a versão carregada.
+
+## Rodada v5–v7 — só Optimus, até o padrão das referências (2026-12-26)
+Pedido: um de cada vez, começando pelo Optimus; comparar com Sideswipe/Protoforma
+(prints em `docs/previews/Sideswipe-ref.png` / `Protoforma-ref.png`) e com o filme
+(Peterbilt 379 em `docs/referencias/optimus-caminhao-*.jpg`), sem parar até o
+mesmo jeito de modelagem. Resultado (só `modelos-blockbench/optimus-prime.bbmodel`):
+- **361 → 676 cubos**; rotacionados 43% → **60%** (refs: 77%/92% — técnica igual,
+  densidade próxima; resto é textura/proporção, ver abaixo).
+- Robô: capô fatiado ao redor da grade, **barras verticais 3D escuras na grade**
+  (moldura escura), rebites do para-choque, luzes do visor, ombreira/bíceps/porta
+  do antebraço em grade de placas, canela/coxa em grade xadrez vermelho/azul,
+  laterais externas segmentadas, guarda da roda, abdômen fatiado, mochila com
+  **tanques de ar cromados** + anéis nas chaminés, cabos em cadeia
+  (pescoço/cintura/cotovelo/joelho), elmo segmentado com antenas em 2 trechos.
+- Caminhão (filme): grade de barras, rebites no para-choque cromado, faróis
+  duplos, capô com placas no topo + vinco central, para-lamas fatiados,
+  tanque de ar cromado ao lado da cabine, anéis do tanque, porta e leito
+  dormitório em placas, degrau duplo, espelhos com braço.
+- Observação: os prints amostram só o pixel central de cada face, por isso a
+  textura parece chapada neles; o pintor já gera gradiente+ruído+arranhões+
+  contorno de painel (visível no viewer/jogo). Validador 0 erros; reconvertido.
