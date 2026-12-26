@@ -110,3 +110,24 @@ Quando o usuário escrever **"modelar"**, sempre:
 3. Refaçar **todos os erros** (modo robô, modo veículo, naves) e repetir até
    ficarem parecidos com os dos filmes.
 4. Revalidar (`validar_bbmodel.py`), reconverter pro mod e conferir de novo.
+
+## Rodada v3 — bug do viewer (malhas) + posturas/detalhes (2026-12-26)
+**Bug:** no viewer, o peitoral do Sideswipe aparecia no chão. Causa: os vértices de
+malha (mesh) do `.bbmodel` são **relativos à origem do elemento**, mas o viewer os
+tratava como absolutos e subtraía a origem do grupo outra vez (`Peitoral GT` caía
+~83 unidades). Corrigido em `viewer/viewer.js` (somar a origem do elemento antes da
+rotação). Cubos não são afetados; no jogo as malhas são ignoradas (limitação conhecida).
+
+**Modelos:** nova passada de densidade + postura nos 6 modelos do gerador
+(`tools/criar_models_v2.py`), nas prints multi-ângulo (`docs/previews/`):
+- Postura (rotação-base dos grupos + soma nos keyframes, como no Blockbench):
+  braços em "A", cotovelos dobrados, stance das pernas, cabeça inclinada;
+  Megatron corcundado (tronco −7°), Starscream ereto/arrogante, Bee compacta.
+- Detalhes estilo Sideswipe/Protoforma: discos de cotovelo/joelho, vents de
+  antebraço/ombreira, pistões de panturrilha/abdomen, polegar, turbinas e
+  segmentos nas costas, costura do peito; anéis de chaminé e barras da grade
+  (Optimus), espelhos/escapamentos (Bee), barbatanas do canhão (Megatron),
+  ventiladores das asas e pods de mísseis (Starscream); torres dorsais, fileiras
+  de janelas e anéis de motor nas naves.
+- Contagens v3: Optimus 249, Bumblebee 207, Megatron 233, Starscream 195 cubos;
+  Arca 51, Nemesis 58. Validador: 0 erros; reconvertidos pro mod.

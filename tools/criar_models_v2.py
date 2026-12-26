@@ -47,9 +47,10 @@ class Builder:
         self.cubes_by_group = {}
         self.wheels = []          # grupos de roda (p/ animacao Rodagem)
         self.anims = []
-    def group(self, name, parent=None, origin=(0,0,0)):
+    def group(self, name, parent=None, origin=(0,0,0), rotation=(0,0,0)):
         if name in self.groups: return self.groups[name]
         g = {"name": name, "uuid": uid(), "origin": [r2(v) for v in origin],
+             "rotation": [r2(v) for v in rotation],
              "parent": parent, "children": []}
         self.groups[name] = g
         if parent: self.groups[parent]["children"].append(name)
@@ -194,7 +195,7 @@ def save_model(B):
         g = B.groups[gname]
         kids = [outliner(ch) for ch in g["children"]]
         kids += [c["uuid"] for c in B.cubes_by_group.get(gname, [])]
-        return {"name": gname, "origin": g["origin"], "rotation": [0,0,0],
+        return {"name": gname, "origin": g["origin"], "rotation": g["rotation"],
                 "uuid": g["uuid"], "export": True, "visibility": True, "isOpen": True, "children": kids}
     model = {
         "meta": {"format_version": "4.10", "model_format": "free", "box_uv": False},
@@ -305,22 +306,26 @@ def robot_anims(B):
     return anims
 
 # ---------------- esqueleto do robo (padrao de modelagem das referencias) ----------------
-def build_robot(B, pm, custom):
-    """Robo canonico (frente = -Z, chao = y0, ~109 un de altura). pm = papeis de material."""
+def build_robot(B, pm, custom, pose=None):
+    """Robo canonico (frente = -Z, chao = y0, ~109 un de altura). pm = papeis de material.
+    pose = rotacoes-base dos grupos (postura inicial, somadas nos keyframes)."""
+    pose = pose or {}
+    def GR(name, parent, origin):
+        return B.group(name, parent, origin, rotation=pose.get(name, (0,0,0)))
     B.group("Master", None, (0,0,0))
     B.group("Modo_Robo", "Master", (0,0,0))
-    B.group("Pelve", "Modo_Robo", (0,60,0))
-    B.group("Tronco", "Modo_Robo", (0,64,0))
-    B.group("Cabeça", "Tronco", (0,96,0))
-    B.group("Costas", "Tronco", (0,86,9))
+    GR("Pelve", "Modo_Robo", (0,60,0))
+    GR("Tronco", "Modo_Robo", (0,64,0))
+    GR("Cabeça", "Tronco", (0,96,0))
+    GR("Costas", "Tronco", (0,86,9))
     sides = [(1, "E"), (-1, "D")]
     for sx, s in sides:
-        B.group(f"Ombro_{s}", "Tronco", (sx*15, 90, 0))
-        B.group(f"Antebraço_{s}", f"Ombro_{s}", (sx*15, 70, 0))
-        B.group(f"Mão_{s}", f"Antebraço_{s}", (sx*15, 50, 0))
-        B.group(f"Quadril_{s}", "Modo_Robo", (sx*9, 55, 0))
-        B.group(f"Canela_{s}", f"Quadril_{s}", (sx*9, 33, 0))
-        B.group(f"Pé_{s}", f"Canela_{s}", (sx*9, 7, 0))
+        GR(f"Ombro_{s}", "Tronco", (sx*15, 90, 0))
+        GR(f"Antebraço_{s}", f"Ombro_{s}", (sx*15, 70, 0))
+        GR(f"Mão_{s}", f"Antebraço_{s}", (sx*15, 50, 0))
+        GR(f"Quadril_{s}", "Modo_Robo", (sx*9, 55, 0))
+        GR(f"Canela_{s}", f"Quadril_{s}", (sx*9, 33, 0))
+        GR(f"Pé_{s}", f"Canela_{s}", (sx*9, 7, 0))
     # --- torso / pelve ---
     B.box("Pelve_Principal", "Pelve", 0,60,0, 27,11,16, "escuro")
     B.box("Placa_Pelve", "Pelve", 0,59,-9, 16,9,3, pm["leg_dark"])
@@ -383,6 +388,26 @@ def build_robot(B, pm, custom):
         B.box(f"Bico_Pe_{s}", g, sx*9,4,-11, 10,4,5, pm["leg_dark"], rotation=[12,0,0], origin=(sx*9,2,-9))
         B.box(f"Calcanhar_{s}", g, sx*9,3,6, 10,6,4, "escuro")
         B.box(f"Guarda_Tornozelo_{s}", g, sx*9,8,-6, 9,6,3, "endo")
+    # --- detalhes de densidade (estilo Sideswipe/Protoforma) ---
+    for sx, s in sides:
+        B.box(f"Disco_Cotovelo_{s}", f"Ombro_{s}", sx*15,70,0, 11,5,11, "prata")
+        B.box(f"Disco_Joelho_{s}", f"Canela_{s}", sx*9,33,0, 12,5,12, "prata")
+        for i in range(3):
+            B.box(f"Vent_Antebraco_{s}_{i}", f"Antebraço_{s}", sx*15,54+i*6,-8.2, 7,2.6,1.2, "escuro")
+        B.box(f"Pistao_Panturrilha_{s}", f"Canela_{s}", sx*9,20,8.2, 3.4,18,1.6, "prata")
+        B.box(f"Polegar_{s}", f"Mão_{s}", sx*15-sx*5.5,44,-3, 3,6,4, "escuro", rotation=[10,0,sx*18], origin=(sx*15,47,-2))
+        B.box(f"Dedo_Pe_Centro_{s}", f"Pé_{s}", sx*9,3.4,-13.5, 3.4,4.4,4, pm["foot"], rotation=[10,0,0], origin=(sx*9,5,-11))
+        for i in range(3):
+            B.box(f"Vent_Ombreira_{s}_{i}", f"Ombro_{s}", sx*15,100.2,-4+i*4, 8,1.2,2.4, "escuro")
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        B.box(f"Cabo_Pescoco_{nm}", "Cabeça", sx*5.5,99,3, 2,7,3, "endo", rotation=[12,0,-sx*8], origin=(sx*5.5,101,2))
+        B.box(f"Turbina_Costas_{nm}", "Costas", sx*8,80,13.5, 7,12,3, "escuro")
+        B.box(f"Centro_Turbina_{nm}", "Costas", sx*8,80,15.2, 3,6,1.2, "prata")
+        B.box(f"Pistao_Abdomen_{nm}", "Tronco", sx*7,70,-9.6, 2.2,11,1.6, "prata")
+    B.box("Costura_Peito_Centro", "Tronco", 0,86,-12.0, 1.6,11,1.2, "escuro")
+    for i, yy in enumerate((66,72,78)):
+        B.box(f"Segmento_Costas_{i}", "Costas", 0,yy,12.8, 12,2.2,1.4, "escuro")
     custom(B, pm)
 
 def wheel_on_limb(B, group, name, cx, cy, cz, r, w):
@@ -831,6 +856,87 @@ def build_nemesis(B):
         B.box(f"Faixa_Motor_{s}", g, sx*28,4.5,46, 13.5,2,13, "motorV")
         B.box(f"Brilho_Motor_{s}", g, sx*28,0,54.5, 10,8,2.5, "motorV")
 
+# ---------------- posturas + detalhes extras (rodada v3) ----------------
+POSES = {
+    "optimus-prime": {"Ombro_E":[3,0,8],"Ombro_D":[3,0,-8],"Antebraço_E":[11,0,0],"Antebraço_D":[11,0,0],
+                      "Mão_E":[6,0,0],"Mão_D":[6,0,0],"Quadril_E":[0,0,3],"Quadril_D":[0,0,-3],
+                      "Canela_E":[0,0,-3],"Canela_D":[0,0,3],"Cabeça":[-3,0,0],"Tronco":[1,0,0]},
+    "bumblebee": {"Ombro_E":[4,0,11],"Ombro_D":[4,0,-11],"Antebraço_E":[16,0,0],"Antebraço_D":[16,0,0],
+                  "Mão_E":[8,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,4.5],"Quadril_D":[0,0,-4.5],
+                  "Canela_E":[0,0,-4.5],"Canela_D":[0,0,4.5],"Cabeça":[-4,0,0],"Tronco":[2,0,0]},
+    "megatron": {"Ombro_E":[6,0,10],"Ombro_D":[6,0,-10],"Antebraço_E":[14,0,0],"Antebraço_D":[14,0,0],
+                 "Mão_E":[8,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,3],"Quadril_D":[0,0,-3],
+                 "Canela_E":[0,0,-3],"Canela_D":[0,0,3],"Cabeça":[5,0,0],"Tronco":[-7,0,0]},
+    "starscream": {"Ombro_E":[2,0,13],"Ombro_D":[2,0,-13],"Antebraço_E":[8,0,0],"Antebraço_D":[8,0,0],
+                   "Mão_E":[6,0,0],"Mão_D":[6,0,0],"Quadril_E":[0,0,4],"Quadril_D":[0,0,-4],
+                   "Canela_E":[0,0,-4],"Canela_D":[0,0,4],"Cabeça":[-5,0,0],"Tronco":[3,0,0]},
+}
+
+def detail_optimus(B, pm):
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        for i, yy in enumerate((78,92,104)):
+            B.box(f"Anel_Chamine_{nm}_{i}", "Costas", sx*16.5,yy,11, 5.6,2.2,5.6, "escuro")
+        B.box(f"Aba_Roda_{nm}", f"Canela_{nm}", sx*14.8,18,11, 4.5,12,1.6, "azul_esc")
+        B.box(f"Macaneta_Porta_{nm}", f"Antebraço_{nm}", sx*23.2,64,-3, 1.2,2,4, "prata")
+    for i, xx in enumerate((-6,0,6)):
+        B.box(f"Barra_Grade_{i}", "Tronco", xx,83,-13.6, 1.8,13,1.2, "cromado")
+    for i, xx in enumerate((-8,0,8)):
+        B.box(f"Luz_Topo_Peito_{i}", "Tronco", xx,97.8,-10.5, 3,1.6,1.6, "farol")
+
+def detail_bumblebee(B, pm):
+    for i, xx in enumerate((-6,0,6)):
+        B.box(f"Vent_Abdomen_{i}", "Tronco", xx,71.5,-10.6, 3.4,1.8,1.4, "escuro")
+    for sx, s in ((1,"E"),(-1,"D")):
+        hinge = (sx*7, 87, 10)
+        B.box(f"Espelho_Porta_{s}", "Costas", sx*13,94,17.5, 3.4,2.4,1.4, "preto", rotation=[0,-sx*30,sx*6], origin=hinge)
+        B.box(f"Escapamento_Panturrilha_{s}", f"Canela_{s}", sx*13.8,10,8, 2.6,10,3, "prata")
+
+def detail_megatron(B, pm):
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Pistao_Mandibula_{s}", "Cabeça", sx*7.5,102,-6, 2,6,3, "prata", rotation=[0,0,-sx*14], origin=(sx*7.5,104,-5))
+        B.box(f"Cano_Peito_{s}", "Tronco", sx*15.5,84,-6, 2.4,16,3, "prata")
+    for i, zz in enumerate((-24,-32,-40,-48)):
+        B.box(f"Aleta_Canhao_{i}", "Antebraço_E", 16,65.5,zz, 6,1.6,2.4, "cinza_esc")
+    for i, yy in enumerate((96,88,80)):
+        B.box(f"Segmento_Espinha_{i}", "Costas", 0,yy,13.5, 6,4,2, "cinza")
+
+def detail_starscream(B, pm):
+    for sx, s in ((1,"E"),(-1,"D")):
+        hinge = (sx*7, 90, 10)
+        B.box(f"Ventilador_Asa_{s}", "Costas", sx*13,93,14.5, 7,7,1.6, "escuro", rotation=[0,-sx*20,0], origin=hinge)
+        B.box(f"Centro_Ventilador_{s}", "Costas", sx*13,93,15.5, 3,3,1.2, "prata", rotation=[0,-sx*20,0], origin=hinge)
+        B.box(f"Pod_Missil_{s}", f"Quadril_{s}", sx*15.5,48,-2, 3.4,12,6, "cinza_esc")
+        B.box(f"Ponta_Pod_{s}", f"Quadril_{s}", sx*15.5,48,-6.5, 3.8,5,2, "vermelho")
+    B.box("Serra_Coroa_1", "Cabeça", 2.5,112,-1, 1.6,5,5, "cinza_claro", rotation=[20,0,-12], origin=(2.5,110,0))
+    B.box("Serra_Coroa_2", "Cabeça", -2.5,112,-1, 1.6,5,5, "cinza_claro", rotation=[20,0,12], origin=(-2.5,110,0))
+
+DETAILS = {"optimus-prime": detail_optimus, "bumblebee": detail_bumblebee,
+           "megatron": detail_megatron, "starscream": detail_starscream}
+
+def ship_detail_arca(B):
+    B.box("Torre_Dorsal", "Casco", 0,16.5,10, 9,3.5,10, "escuro")
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        B.box(f"Canhao_Dorsal_{nm}", "Casco", sx*3,18.5,4, 1.8,1.8,12, "prata")
+        B.box(f"Anel_Motor_{nm}", f"Motor_{nm}", sx*25,0,52.5, 12.5,10.5,1.5, "prata")
+        for i, zz in enumerate((-16,-8,0,6)):
+            B.box(f"Janela_Casco_{nm}_{i}", "Casco", sx*17.3,6,zz, 1.2,2.5,4, "motorA")
+    B.box("Sensor_Proa", "Casco", 0,4.5,-63, 4,2.5,2, "farol")
+
+def ship_detail_nemesis(B):
+    B.box("Torre_Dorsal", "Casco", 0,17,8, 10,4,11, "escuro")
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        B.box(f"Canhao_Dorsal_{nm}", "Casco", sx*3.2,19.5,2, 2,2,13, "cinza_esc")
+        B.box(f"Anel_Motor_{nm}", f"Motor_{nm}", sx*28,0,52.5, 13.5,11.5,1.5, "prata")
+        for i, zz in enumerate((-16,-8,0,6)):
+            B.box(f"Janela_Casco_{nm}_{i}", "Casco", sx*21.3,6,zz, 1.2,2.5,4, "motorV")
+        for i, zz in enumerate((-20,0,20)):
+            B.box(f"Espinho_Lateral_{nm}_{i}", "Casco", sx*24,8,zz, 3,6,4, "escuro", rotation=[0,0,-sx*24], origin=(sx*22,6,zz))
+
+SHIP_DETAILS = {"arca": ship_detail_arca, "nemesis": ship_detail_nemesis}
+
 # ---------------- configuracoes e main ----------------
 OPT_MATS = {"vermelho": M((158,43,37)), "vermelho_esc": M((124,33,28)),
             "azul": M((39,75,159)), "azul_esc": M((27,53,115)),
@@ -864,11 +970,22 @@ CHARS = [
 def main():
     for name, title, mats, pm, custom, veh, scale in CHARS:
         B = Builder(name, title, mats)
-        build_robot(B, pm, custom)
+        build_robot(B, pm, custom, POSES.get(name))
+        DETAILS[name](B, pm)
         B.group("Modo_Veiculo", "Master", (0,0,0))
         veh(B)
         B.scale_all(*scale)
         B.anims = robot_anims(B)
+        # rotacao-base (postura) somada aos keyframes de rotacao, como no Blockbench
+        for anim in B.anims:
+            for an in anim["animators"].values():
+                base = B.groups[an["name"]]["rotation"]
+                if not any(base): continue
+                for kf in an["keyframes"]:
+                    if kf["channel"] == "rotation":
+                        dp = kf["data_points"][0]
+                        for i, k in enumerate("xyz"):
+                            dp[k] = _fmt(float(dp[k]) + base[i])
         save_model(B)
     for name, title, mats, build in (
         ("arca", "A Arca | Autobot", {"casco": M((195,200,208)), "casco2": M((143,163,191)), "acento": M((179,49,42))}, build_arca),
@@ -876,6 +993,7 @@ def main():
     ):
         B = Builder(name, title, mats)
         build(B)
+        SHIP_DETAILS[name](B)
         B.scale_all(0.8, 0.8, 0.8)
         B.anims = ship_cruise_anim(B)
         save_model(B)

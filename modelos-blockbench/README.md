@@ -35,3 +35,8 @@ a forma da Protoforma; Só o estilo de modelagem/textura das referências):
 - starscream: 151 cubos, 20 grupos, 8 animações (cone nasal até a pelve, F-22)
 - arca: 37 cubos · nemesis: 39 cubos (1 animação `01_Cruzeiro` cada)
 Prints multi-ângulo em `docs/previews/`. Regenerar: `python3 tools/criar_models_v2.py`.
+
+## v3 — posturas + detalhes (2026-12-26)
+Mesmos 6 modelos com postura (braços em A, cotovelos dobrados, corcunda do Megatron)
+e detalhes extras estilo Sideswipe/Protoforma: optimus-prime 249 cubos, bumblebee 207,
+megatron 233, starscream 195, arca 51, nemesis 58. Prints em `docs/previews/`.

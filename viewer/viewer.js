@@ -83,7 +83,9 @@ function buildBoneGeometry(elementsInBone, groupOrigin, texW, texH) {
         const done = [];
         for (let k = 1; k < ids.length - 1; k++) {
           const tri = [ids[0], ids[k], ids[k + 1]];
-          const pts = tri.map(id => applyElemRot(verts[id] || [0, 0, 0], e));
+          // vertices de mesh no .bbmodel sao RELATIVOS a origem do elemento
+          const eo = e.origin || [0, 0, 0];
+          const pts = tri.map(id => { const v = verts[id] || [0, 0, 0]; return applyElemRot([v[0]+eo[0], v[1]+eo[1], v[2]+eo[2]], e); });
           const ab = pts[1].clone().sub(pts[0]);
           const ac = pts[2].clone().sub(pts[0]);
           const n = new THREE.Vector3().crossVectors(ab, ac).normalize();
