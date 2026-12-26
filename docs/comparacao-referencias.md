@@ -208,3 +208,19 @@ O que as figuras mostram e foi aplicado no Optimus (691 → **720 cubos**):
   guarda de queixo prateada.
 - Espada do braço levantado **recolhida dentro do antebraço** (170°), como nas
   figuras; a outra projetada pra frente (58°).
+
+## Rodada v10 — "tá horrível de feio": limpeza visual do Optimus (2026-12-26)
+Inspeção de perto (frente/iso/cabeça grandes) e reconstrução dos pontos feios:
+- Cabeça: removido o clutter de elmo das rodadas anteriores (placas sobrepostas,
+  antena genérica, crista duplicada, reflexos listrados do para-brisa); crista
+  central azul maior, asas do elmo varridas pra trás, antenas para trás.
+- Chaminés afinadas (3,6) com bocas menores (4,8) — não são mais blocos cinza
+  maiores que a cabeça.
+- Guarda do braço E refeita: ombro com giro Y −28° mostra a porta vermelha do
+  antebraço pra frente (sem o bloco preto no peito); espada E recolhida (180°).
+- Lâmina D fina (1,2×24×4) em vez da prancha branca.
+- Pés: cobertura azul-escura no topo + sola preta (fim do "pé de palhaço" vermelho).
+- Vinco cromado central na canela e faixa cromada sob a grade.
+- Cores aprofundadas: vermelho (146,38,34), azul (32,62,138).
+- Stance mais aberto (±12°) com canelas a ∓7°.
+Resultado: 714 cubos, validador 0 erros, reconvertido.

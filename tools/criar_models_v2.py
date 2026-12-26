@@ -458,7 +458,6 @@ def build_robot(B, pm, custom, pose=None):
         B.box(f"Gola_{s}", "Tronco", sx*6,94.5,-6.5, 7,4,2, "escuro", rotation=[-15,0,-sx*10], origin=(sx*6,96,-5))
         B.box(f"Saia_Pelve_{s}", "Pelve", sx*12.5,56,-5, 9,10,2, pm["leg_dark"], rotation=[10,0,sx*8], origin=(sx*12,60,-3))
         B.box(f"Barbatana_Coroa_{s}", "Cabeça", sx*5.5,112,0, 1.6,5,6, "escuro", rotation=[14,0,-sx*14], origin=(sx*5.5,110,0))
-        B.box(f"Antena_{s}", "Cabeça", sx*7.5,112,3, 0.9,8,0.9, "prata", rotation=[6,0,-sx*10], origin=(sx*7.5,108,3))
         B.box(f"Bochecha_{s}", "Cabeça", sx*6.2,102,-7.5, 4,6,1.6, pm["head"], rotation=[0,sx*-18,0], origin=(sx*6.2,102,-6))
         B.box(f"Pistao_Queixo_{s}", "Cabeça", sx*5,99.5,-5, 1.6,5,2, "prata", rotation=[10,0,-sx*12], origin=(sx*5,101,-4))
         B.box(f"Placa_Costas_Superior_{s}", "Costas", sx*7,92,12.9, 11,10,1.6, pm["chest2"], rotation=[8,0,sx*6], origin=(sx*7,88,12))
@@ -466,7 +465,6 @@ def build_robot(B, pm, custom, pose=None):
         B.box(f"Pistao_Espinha_{s}", "Costas", sx*3.5,86,13.6, 1.8,18,1.4, "prata")
         B.box(f"Barbatana_Costas_{s}", "Costas", sx*13,95,11, 2,8,5, "escuro", rotation=[0,0,-sx*20], origin=(sx*12,92,11))
     B.box("Placa_Peito_Central", "Tronco", 0,79.5,-11.2, 12,6,2, pm["chest"], rotation=[-8,0,0], origin=(0,82,-10))
-    B.box("Crista_Cabeca", "Cabeça", 0,113,-1, 1.8,6,7, pm["head"], rotation=[12,0,0], origin=(0,110,-1))
     B.box("Crista_Sobrancelha", "Cabeça", 0,109.8,-8.2, 5,2,1.6, "prata", rotation=[-10,0,0], origin=(0,108,-7))
     B.box("Placa_Pelve_Central", "Pelve", 0,56.5,-9.8, 8,6,2, "escuro", rotation=[10,0,0], origin=(0,59,-8))
     custom(B, pm)
@@ -502,16 +500,16 @@ def custom_optimus(B, pm):
     B.box("Placa_Facial", H, 0,101.5,-9.4, 8,4.5,1.2, "prata")
     B.box("Olho_E", H, 3.3,107,-9.5, 3.6,2.2,1.2, "olhoA")
     B.box("Olho_D", H, -3.3,107,-9.5, 3.6,2.2,1.2, "olhoA")
-    B.box("Crista_Elmo", H, 0,113.5,1, 2.4,7,11, "prata", rotation=[-12,0,0], origin=(0,110,0))
-    B.box("Asa_Elmo_E", H, 7.2,107,0, 2.6,9,10, "azul")
-    B.box("Asa_Elmo_D", H, -7.2,107,0, 2.6,9,10, "azul")
-    B.box("Antena_E", H, 6.8,110.5,4.5, 1.2,7,1.2, "prata", rotation=[40,0,-14], origin=(6.8,107,3))
-    B.box("Antena_D", H, -6.8,110.5,4.5, 1.2,7,1.2, "prata", rotation=[40,0,14], origin=(-6.8,107,3))
+    B.box("Crista_Elmo", H, 0,114.5,1, 2.6,9,12, "azul", rotation=[-16,0,0], origin=(0,110,0))
+    B.box("Asa_Elmo_E", H, 7.8,108,1, 2.2,10,11, "azul", rotation=[10,0,-16], origin=(7.2,107,0))
+    B.box("Asa_Elmo_D", H, -7.8,108,1, 2.2,10,11, "azul", rotation=[10,0,16], origin=(-7.2,107,0))
+    B.box("Antena_E", H, 7.4,111,5.5, 1.2,7,1.2, "prata", rotation=[55,0,-20], origin=(6.8,107,3))
+    B.box("Antena_D", H, -7.4,111,5.5, 1.2,7,1.2, "prata", rotation=[55,0,20], origin=(-6.8,107,3))
     C = "Costas"
     for sx in (1,-1):
         nm = "E" if sx > 0 else "D"
-        B.box(f"Chamine_{nm}", C, sx*16.5,88,11, 4.5,54,4.5, "cromado")
-        B.box(f"Boca_Chamine_{nm}", C, sx*16.5,113,11, 6.5,5,6.5, "cromado")
+        B.box(f"Chamine_{nm}", C, sx*16.5,88,11, 3.6,54,3.6, "cromado")
+        B.box(f"Boca_Chamine_{nm}", C, sx*16.5,112,11, 4.8,4,4.8, "cromado")
         B.box(f"Base_Chamine_{nm}", C, sx*16.5,74,10, 6,8,5, "escuro")
     for sx, s in ((1,"E"),(-1,"D")):
         B.box(f"Placa_Ombreira_Vermelha_{s}", f"Ombro_{s}", sx*15,98.8,0, 13,2,15, "vermelho")
@@ -527,8 +525,8 @@ def custom_optimus(B, pm):
     # espada(s) Energon — ROTF usa duas laminas
     for sx, s in ((1,"E"),(-1,"D")):
         B.box(f"Cabo_Espada_{s}", f"Mão_{s}", sx*15,43,-3, 3,6,3, "escuro", rotation=[10,0,0], origin=(sx*15,45,-3))
-        B.box(f"Lamina_Energon_{s}", f"Mão_{s}", sx*15,37,-13, 1.8,20,7, "energon", rotation=[58 if s=="D" else 170,0,0], origin=(sx*15,44,-4))
-        B.box(f"Ponta_Lamina_{s}", f"Mão_{s}", sx*15,24,-13, 1.6,7,5, "energon", rotation=[58 if s=="D" else 170,0,0], origin=(sx*15,44,-4))
+        B.box(f"Lamina_Energon_{s}", f"Mão_{s}", sx*15,36,-12, 1.2,24,4, "energon", rotation=[58 if s=="D" else 180,0,0], origin=(sx*15,44,-4))
+        B.box(f"Ponta_Lamina_{s}", f"Mão_{s}", sx*15,22,-12, 1,8,3, "energon", rotation=[58 if s=="D" else 180,0,0], origin=(sx*15,44,-4))
 
 # ---------------- BUMBLEBEE ----------------
 def custom_bumblebee(B, pm):
@@ -954,9 +952,9 @@ def build_nemesis(B):
 
 # ---------------- posturas + detalhes extras (rodada v3) ----------------
 POSES = {
-    "optimus-prime": {"Ombro_E":[18,0,13],"Ombro_D":[10,0,-11],"Antebraço_E":[82,0,0],"Antebraço_D":[30,0,0],
-                      "Mão_E":[10,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,10],"Quadril_D":[0,0,-10],
-                      "Canela_E":[0,0,-10],"Canela_D":[0,0,10],"Cabeça":[-2,6,0],"Tronco":[2,-6,0],"Pelve":[0,4,0]},
+    "optimus-prime": {"Ombro_E":[16,-28,12],"Ombro_D":[10,0,-11],"Antebraço_E":[58,0,0],"Antebraço_D":[30,0,0],
+                      "Mão_E":[10,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,12],"Quadril_D":[0,0,-12],
+                      "Canela_E":[0,0,-7],"Canela_D":[0,0,7],"Cabeça":[-2,6,0],"Tronco":[2,-6,0],"Pelve":[0,4,0]},
     "bumblebee": {"Ombro_E":[4,0,11],"Ombro_D":[4,0,-11],"Antebraço_E":[16,0,0],"Antebraço_D":[16,0,0],
                   "Mão_E":[8,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,4.5],"Quadril_D":[0,0,-4.5],
                   "Canela_E":[0,0,-4.5],"Canela_D":[0,0,4.5],"Cabeça":[-4,0,0],"Tronco":[2,0,0]},
@@ -1111,8 +1109,6 @@ def detail5_optimus(B, pm):
     B.box("Fivela_Cinto", "Pelve", 0, 61.5, -10.8, 5, 3.4, 1.2, "cromado", rotation=[10,0,0], origin=(0, 62, -10))
     # --- cabeca: elmo segmentado, abas, discos de orelha, vents da mandibula, antena em 2 segmentos ---
     for sx, s in ((1,"E"),(-1,"D")):
-        B.box(f"Placa_Elmo_Lateral_{s}", H, sx*7, 108, 2, 1.5, 7, 8, "azul", rotation=[8,0,-sx*10], origin=(sx*7, 107, 1))
-        B.box(f"Placa_Elmo_Topo_{s}", H, sx*3.6, 111.8, -2, 4.5, 2.4, 8, "azul", rotation=[-6,0,sx*8], origin=(sx*3.6, 110.5, -1))
         B.box(f"Disco_Orelha_{s}", H, sx*7.3, 104, 1, 1.6, 4.2, 4.2, "prata", rotation=[0,0,sx*8], origin=(sx*7, 104, 1))
         B.box(f"Sobrancelha_Prata_{s}", H, sx*3.3, 109.6, -9.7, 4.2, 1.7, 1.1, "prata", rotation=[-14,0,0], origin=(sx*3.3, 108.5, -9))
         B.box(f"Antena_Segundo_{s}", H, sx*8.6, 114, 7, 1, 6, 1, "prata", rotation=[50,0,-sx*22], origin=(sx*7.5, 113, 6))
@@ -1215,12 +1211,9 @@ def detail7_optimus(B, pm):
     B.box("Queixo_Sobreposto", H, 0, 99.8, -9.6, 7, 2.4, 1, "escuro", rotation=[10,0,0], origin=(0, 101, -9))
     for sx, s in ((1,"E"),(-1,"D")):
         B.box(f"Olho_Sobreposto_{s}", H, sx*3.4, 106.8, -10.9, 3.8, 2.2, 0.8, "olhoA", rotation=[-6,0,0], origin=(sx*3.4, 106, -10))
-        B.box(f"Asa_Elmo_Sobreposta_{s}", H, sx*7.6, 108.5, -1, 1.8, 8, 10, "azul", rotation=[8,0,-sx*14], origin=(sx*7.2, 107, 0))
         B.box(f"Gola_Pescoco_{s}", T, sx*5.5, 97.5, -6.5, 6, 3.5, 1.6, "cromado", rotation=[-22,0,-sx*12], origin=(sx*5.5, 99, -5.5))
         # moldura dos para-brisas: faixa inferior vermelha + coluna externa + reflexo diagonal
         B.box(f"Coluna_ParaBrisa_{s}", T, sx*14.6, 96.5, -13, 1.6, 7.5, 1, "vermelho", rotation=[-8,0,0], origin=(sx*14.6, 95, -12))
-        for j, off in enumerate((-3, 3)):
-            B.box(f"Reflexo_ParaBrisa_{s}_{j}", T, sx*7.5+off, 96.5, -13.6, 1.4, 6, 0.7, "cromado", rotation=[-8,0,18], origin=(sx*7.5+off, 96, -12.5))
     B.box("Faixa_Inferior_ParaBrisa", T, 0, 92.6, -13.2, 29, 1.8, 1, "vermelho", rotation=[-8,0,0], origin=(0, 94, -12))
 
 _f7 = DETAILS["optimus-prime"]
@@ -1257,12 +1250,24 @@ def detail8_optimus(B, pm):
 _f8 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f8(B, pm), detail8_optimus(B, pm))
 
+def detail9_optimus(B, pm):
+    """v10 (feio -> limpo): pes escuros sob medida, vinco cromado na canela e no peito."""
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Cobertura_Pe_{s}", f"Pé_{s}", sx*9, 6.5, -4, 10.5, 1.2, 17, "azul_esc", rotation=[3,0,0], origin=(sx*9, 6, -4))
+        B.box(f"Sola_Pe_{s}", f"Pé_{s}", sx*9, 0.9, -4, 11, 1.8, 20, "preto")
+        B.box(f"Vinco_Canela_{s}", f"Canela_{s}", sx*9, 21, -10.7, 2, 20, 1.1, "cromado", rotation=[-3,0,0], origin=(sx*9, 21, -9.5))
+    B.box("Vinco_Peito", "Tronco", 0, 72, -12.5, 3, 6, 1.2, "cromado", rotation=[-8,0,0], origin=(0, 74, -11.5))
+
+_f9 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f9(B, pm), detail9_optimus(B, pm))
+
+
 
 
 
 # ---------------- configuracoes e main ----------------
-OPT_MATS = {"vermelho": M((158,43,37)), "vermelho_esc": M((124,33,28)),
-            "azul": M((39,75,159)), "azul_esc": M((27,53,115)),
+OPT_MATS = {"vermelho": M((146,38,34)), "vermelho_esc": M((124,33,28)),
+            "azul": M((32,62,138)), "azul_esc": M((27,53,115)),
             "chamas": M((158,43,37), "chamas"), "ouro": M((196,158,52), "cromado")}
 BEE_MATS = {"amarelo": M((232,169,28)), "amarelo_esc": M((201,131,18)),
             "preto": M((29,31,34)), "listras": M((232,169,28), "listras")}
