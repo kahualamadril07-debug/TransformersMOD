@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "II",
+    "IC"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "transformersmod:energon_crystal"
+    }
+  },
+  "result": {
+    "id": "transformersmod:ion_blaster",
+    "count": 1
+  }
+}

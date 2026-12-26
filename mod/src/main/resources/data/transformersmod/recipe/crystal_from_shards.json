@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "transformersmod:energon_shard"
+    },
+    {
+      "item": "transformersmod:energon_shard"
+    },
+    {
+      "item": "transformersmod:energon_shard"
+    },
+    {
+      "item": "transformersmod:energon_shard"
+    }
+  ],
+  "result": {
+    "id": "transformersmod:energon_crystal",
+    "count": 1
+  }
+}

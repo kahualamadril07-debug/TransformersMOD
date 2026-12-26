@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "transformersmod:ore_energon",
+    "transformersmod:ore_energon_deepslate"
+  ],
+  "step": "underground_ores"
+}

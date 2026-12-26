@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "transformersmod:raw_energon"
+  },
+  "result": {
+    "id": "transformersmod:energon_shard"
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

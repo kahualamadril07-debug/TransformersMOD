@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C I",
+    "IAI",
+    "I C"
+  ],
+  "key": {
+    "C": {
+      "item": "transformersmod:energon_crystal"
+    },
+    "I": {
+      "item": "transformersmod:cybertronium_ingot"
+    },
+    "A": {
+      "item": "transformersmod:allspark"
+    }
+  },
+  "result": {
+    "id": "transformersmod:dimension_stabilizer",
+    "count": 1
+  }
+}

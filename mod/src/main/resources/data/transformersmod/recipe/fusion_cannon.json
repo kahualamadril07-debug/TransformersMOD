@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CC",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "item": "transformersmod:cybertronium_ingot"
+    },
+    "C": {
+      "item": "transformersmod:energon_crystal"
+    },
+    "B": {
+      "item": "transformersmod:ion_blaster"
+    }
+  },
+  "result": {
+    "id": "transformersmod:fusion_cannon",
+    "count": 1
+  }
+}

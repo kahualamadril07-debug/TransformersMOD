@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "transformersmod:allspark"
+    },
+    {
+      "item": "transformersmod:allspark"
+    },
+    {
+      "item": "transformersmod:allspark"
+    },
+    {
+      "item": "transformersmod:allspark"
+    },
+    {
+      "item": "transformersmod:allspark"
+    },
+    {
+      "item": "transformersmod:allspark"
+    },
+    {
+      "item": "transformersmod:allspark"
+    },
+    {
+      "item": "transformersmod:allspark"
+    },
+    {
+      "item": "transformersmod:allspark"
+    }
+  ],
+  "result": {
+    "id": "transformersmod:allspark_block",
+    "count": 1
+  }
+}

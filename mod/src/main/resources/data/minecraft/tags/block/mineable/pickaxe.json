@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "transformersmod:energon_ore",
+    "transformersmod:deepslate_energon_ore",
+    "transformersmod:energon_block",
+    "transformersmod:cybertron_metal",
+    "transformersmod:cybertron_ground",
+    "transformersmod:allspark_block"
+  ]
+}

@@ -48,7 +48,18 @@ def walk_outline(node, groups_by_uuid, elements_by_uuid, depth=0, lines=None):
 
 def analyse(path: Path):
     m = load_bbmodel(path)
-    groups = m.get("groups", [])
+    # formato 'free': grupos só existem dentro do outliner (sem array 'groups')
+    groups = m.get("groups") or []
+    if not groups:
+        def _collect(node):
+            if isinstance(node, dict):
+                groups.append(node)
+                for c in node.get("children", []):
+                    _collect(c)
+            elif isinstance(node, list):
+                for c in node:
+                    _collect(c)
+        _collect(m.get("outliner", []))
     elements = m.get("elements", [])
     textures = m.get("textures", [])
     animations = m.get("animations", [])
@@ -59,7 +70,7 @@ def analyse(path: Path):
     print(f"MODELO: {path.name}")
     print(f"{'='*70}")
     meta = m.get("meta", {})
-    print(f"Formato Blockbench : {m.get('model_format', '?')}  (meta.format_version={meta.get('format_version', '?')})")
+    print(f"Formato Blockbench : {m.get('model_format') or meta.get('model_format', '?')}  (meta.format_version={meta.get('format_version', '?')})")
     print(f"Nome salvo         : {m.get('name', '?')}")
     print(f"Resolução textura  : {m.get('resolution', {}).get('width', '?')}x{m.get('resolution', {}).get('height', '?')}")
     print(f"Java/GeckoLib?     : {meta.get('model_identifier', '') or m.get('model_identifier', '(não definido)')}")

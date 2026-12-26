@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "transformersmod"
+version = "1.0.0"
+displayName = "TransformersMOD"
+authors = "TransformersMOD Team"
+description = '''
+Transformers dos filmes do Michael Bay no Minecraft: transformação animada
+(robô <-> veículo), armas de íon e lâminas de Energon, naves espaciais,
+Energon e o planeta natal Cybertron.
+'''
+
+[[dependencies.transformersmod]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.transformersmod]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.transformersmod]]
+modId = "geckolib"
+type = "required"
+versionRange = "[4.7.0,)"
+ordering = "NONE"
+side = "BOTH"

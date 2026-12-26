@@ -1,4 +1,8 @@
-# 📥 Entrega dos 2 modelos de referência
+# 📥 Modelos de referência — RECEBIDOS ✅ (Sideswipe GT V12 + Protoforma Decepticon)
+
+> Os arquivos chegaram pela branch `main` e foram movidos para esta pasta.
+> Nada de modelo novo é gerado por código: novos personagens nascem aqui, no Blockbench.
+> Análise: `../docs/analise-modelos-referencia.md` · Erros: `../docs/ERROS_MODELOS.md`
 
 Coloque aqui **dentro desta pasta** os 2 modelos que devo estudar e copiar o jeito de construir.
 

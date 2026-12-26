@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "item": "transformersmod:energon_shard"
+    }
+  ],
+  "result": {
+    "id": "transformersmod:cybertron_ground",
+    "count": 2
+  }
+}

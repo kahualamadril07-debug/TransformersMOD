@@ -1,0 +1,14 @@
+# Java/build
+mod/build/
+mod/.gradle/
+mod/run/
+mod/.idea/
+mod/*.iml
+.gradle/
+build/
+out/
+# Python
+__pycache__/
+.venv/
+# OS
+.DS_Store

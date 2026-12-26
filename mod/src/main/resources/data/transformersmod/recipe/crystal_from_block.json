@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "transformersmod:energon_block"
+    }
+  ],
+  "result": {
+    "id": "transformersmod:transformersmod:energon_crystal",
+    "count": 9
+  }
+}
