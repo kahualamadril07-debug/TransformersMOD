@@ -25,3 +25,13 @@ Protoforma foram herdadas (2 por personagem) — ver `../docs/ERROS_MODELOS.md`.
 As animações de conversão são um v1: os segmentos do veículo já estão na pose
 final e aparecem via scale + dobra do robô copiada do seu `09_Conversao_GT`;
 refine as keyframes no Blockbench para uma transformação totalmente dobrada.
+
+## v2 — refeitos do zero (2026-12-26)
+Os 6 modelos acima foram refeitos do zero por `tools/criar_models_v2.py` (sem clonar
+a forma da Protoforma; Só o estilo de modelagem/textura das referências):
+- optimus-prime: 199 cubos, 28 grupos, 8 animações (Peterbilt 379 sem carreta)
+- bumblebee: 166 cubos, 27 grupos, 8 animações (Camaro fastback)
+- megatron: 188 cubos, 23 grupos, 8 animações (Fusion Cannon no braço direito)
+- starscream: 151 cubos, 20 grupos, 8 animações (cone nasal até a pelve, F-22)
+- arca: 37 cubos · nemesis: 39 cubos (1 animação `01_Cruzeiro` cada)
+Prints multi-ângulo em `docs/previews/`. Regenerar: `python3 tools/criar_models_v2.py`.

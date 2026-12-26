@@ -1,10 +1,9 @@
 {
- "3c786628-db5f-5b1f-b456-29767b3abb8d": "Nemesis_Master",
- "356bf916-84ca-564c-a316-19b7c440d88b": "Modo_Nave",
- "3ee3a13f-22b8-5374-9c32-3e97ad041251": "Casco",
- "17b67ba0-8dfe-553f-9e7a-8162ad8cbf99": "Ponte",
- "bcefd7c5-359a-564b-b096-340bf63bdc72": "Motor_E",
- "8d5d7c72-fb4e-5cc4-bda6-649a4da9e72f": "Motor_D",
- "53945c96-e565-5891-8e12-e720cf0acd8b": "Torres",
- "8ada52e4-d460-5b8f-911e-361e6a26f213": "Asas"
+ "0475434724114bcf90e41dd52678ca8e": "Master",
+ "f3b21cf1b5624be1a3060befaba2df63": "Modo_Nave",
+ "b76d205f595a476d81dd242ffd6ad05a": "Casco",
+ "8945fd47d2a44e47b39e6ae91002f50f": "Ponte",
+ "c49221092fd84e9ebd20b196da47bfb0": "Asas",
+ "19306e3eb6cc46fe8b6d6c39230f8953": "Motor_E",
+ "a03c3989795e4acc98e08ef7f4e4bffc": "Motor_D"
 }

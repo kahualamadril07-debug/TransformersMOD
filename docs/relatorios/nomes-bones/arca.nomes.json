@@ -1,10 +1,9 @@
 {
- "01048bec-e5ef-5a94-8467-6ae555349a8c": "Arca_Master",
- "a880ba93-53bc-5605-9002-8d6eedef3e2e": "Modo_Nave",
- "78af25c0-1a55-5b3d-9aa2-601611cf3397": "Casco",
- "ce1da8ef-c985-5178-a3e9-e5d05b74e23e": "Ponte",
- "a9e04409-ddd4-58c6-a10f-3a073ade701d": "Motor_E",
- "404b965b-080e-5209-9fd8-7acd083a0390": "Motor_D",
- "713a27a6-f87d-520b-ac2e-00b702992b20": "Torres",
- "e3176095-9db9-58be-83a3-8f9f2ff5581a": "Asas"
+ "aa885aadb24e440ebd4be7e86d69b480": "Master",
+ "4a93783dd5ce4268b03030962c17be4a": "Modo_Nave",
+ "dc1aa20fa6d7402e864d33d13e64bd08": "Casco",
+ "9aabcf88099048e5b212cd81038fbab7": "Ponte",
+ "9cc70a261c48451b8b9596365a7573a2": "Asas",
+ "5abb24a395a44e7e8e77df2064ebdf3d": "Motor_E",
+ "3c5eaff7538040d98a9e38a74ec18277": "Motor_D"
 }

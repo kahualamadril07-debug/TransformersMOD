@@ -73,3 +73,40 @@ e aplica o mesmo processo (comparar → listar erros → corrigir cubo a cubo).
 3. Ajustar cubos/proporções/acessórios em `tools/criar_models_blockbench.py`.
 4. Rodar `tools/validar_bbmodel.py` (pega cubo invertido, UV fora, mesh) e corrigir.
 5. Reconverter (`tools/bbmodel_para_geckolib.py`) e conferir no viewer 3D.
+
+## Rodada v2 — modelos refeitos do zero (2026-12-26)
+Após as prints do viewer, os 6 modelos criados por mim (Optimus, Bumblebee, Megatron,
+Starscream, Arca, Nemesis) foram **refeitos do zero** por `tools/criar_models_v2.py`:
+nada de clonar a forma da Protoforma. Os modelos do usuário (Sideswipe/Protoforma)
+foram usados só como **estilo de modelagem** (hierarquia `<Char>_Master →
+Modo_Robo/Modo_Veiculo`, juntas com pivot, camadas endo+blindagem, rotação nos cubos)
+e **estilo de textura** (1024×512 pintada por material, com a paleta do filme de cada
+personagem). Sideswipe e Protoforma não foram alterados.
+
+**Erros achados nas prints (várias direções) e corrigidos:**
+- Modo veículo aparecendo junto do robô na pose neutra → animações novas escondem
+  `Modo_Veiculo`/`Modo_Robo` com escala 0.0001 (como no Sideswipe); a conversão
+  (11/12) dobra os membros e alterna a visibilidade.
+- Textura "borrão" monocromática (recolorir por matiz) → textura pintada por material:
+  Optimus vermelho/azul/cromo com chamas, Bee amarelo/preto com listras, Megatron
+  cinza/prata com ferrugem pontual, Starscream bege/vermelho.
+- Optimus: peitorais tampavam o para-brisa do peito → peitorais baixaram, grade
+  cresceu e avançou, para-choque afinou; espadas Energon inclinadas pra frente.
+- Megatron: marrom demais → cinza/prata dominante, ferrugem só em detalhes.
+- Starscream: asas horizontais → erguidas em "V" atrás dos ombros (como no ROTF).
+- Rodas: cubo central menor (menos "quadrado").
+- Naves: Arca clara (faixa vermelha, janelas acesas, brilho dos motores) e Nemesis
+  angular roxa legível — antes eram "caixas pretas" no viewer.
+
+**Prints:** `docs/previews/<modelo>.png` (robô: iso/frente/lado/costas/cima;
+veículo: iso/frente/lado), geradas por `tools/render_preview.py` a partir dos
+`.bbmodel` — confira também no viewer 3D.
+
+## ⭐ Regra permanente — "modelar"
+Quando o usuário escrever **"modelar"**, sempre:
+1. Gerar prints de **várias direções** dos modelos (viewer e/ou
+   `tools/render_preview.py` → `docs/previews/`).
+2. Comparar direção por direção com **imagens dos filmes + modelos 3D de fãs**.
+3. Refaçar **todos os erros** (modo robô, modo veículo, naves) e repetir até
+   ficarem parecidos com os dos filmes.
+4. Revalidar (`validar_bbmodel.py`), reconverter pro mod e conferir de novo.
