@@ -261,6 +261,18 @@ NAME_MAP = {  # Sideswipe (GT) -> Protoforma (template)
 }
 
 
+def strip_antennas(m):
+    """Remove os cubos das Antena_E/D da Protoforma (traço Decepticon genérico,
+    errado para Optimus/Bumblebee/etc. — comparacao-referencias.md)."""
+    doomed = set()
+    for g in walk_groups(m["outliner"]):
+        if g.get("name") in ("Antena_E", "Antena_D"):
+            doomed.update(c for c in g.get("children", []) if isinstance(c, str))
+            g["children"] = []
+    if doomed:
+        m["elements"] = [e for e in m["elements"] if e.get("uuid") not in doomed]
+
+
 def build_character(cfg):
     static_counter = _counter
     m = copy.deepcopy(PROTO)
@@ -270,6 +282,7 @@ def build_character(cfg):
     char = find_group(m, "PROTOFORMA • DECEPTICON")
     char["name"] = cfg["char_group"]
     packer = PatchPacker(m)
+    strip_antennas(m)
 
     # acessórios de robô (coords da Protoforma; o scale vem depois)
     cfg["accessories"](m, packer)
@@ -410,10 +423,10 @@ def acc_optimus(m, pk):
     add_cube(m, "Endo_Torax", "Para-choque", [-7, 67, -11], [7, 72, -8], pk)
     add_cube(m, "Blindagem_Torax_E", "Placa frontal E", [4, 76, -11], [15, 88, -7], pk, rotation=[-6, 0, 0])
     add_cube(m, "Blindagem_Torax_D", "Placa frontal D", [-15, 76, -11], [-4, 88, -7], pk, rotation=[-6, 0, 0])
-    add_cube(m, "Costas_E", "Chaminé escape E", [11, 74, 5], [14, 100, 8], pk)
-    add_cube(m, "Costas_E", "Ponta chaminé E", [10.5, 100, 4.5], [14.5, 104, 8.5], pk)
+    add_cube(m, "Costas_E", "Chaminé escape E", [11, 74, 5], [14, 102, 8], pk)
+    add_cube(m, "Costas_E", "Ponta chaminé E", [10.5, 102, 4.5], [14.5, 108, 8.5], pk)
     add_cube(m, "Costas_D", "Chaminé escape D", [-14, 74, 5], [-11, 100, 8], pk)
-    add_cube(m, "Costas_D", "Ponta chaminé D", [-14.5, 100, 4.5], [-10.5, 104, 8.5], pk)
+    add_cube(m, "Costas_D", "Ponta chaminé D", [-14.5, 102, 4.5], [-10.5, 108, 8.5], pk)
     add_specs(m, "Ombro_E", wheel_cubes((24, 86, 0), 6, 3, pk), pk)
     add_specs(m, "Ombro_D", wheel_cubes((-24, 86, 0), 6, 3, pk), pk)
     add_specs(m, "Canela E", wheel_cubes((17, 26, 1), 6, 3.4, pk), pk)
@@ -421,6 +434,16 @@ def acc_optimus(m, pk):
     add_cube(m, "Cranio", "Crista central", [-1.5, 98, -2], [1.5, 103, 3], pk)
     add_cube(m, "Antebraço D", "Lâmina Energon (espada)", [-33, 40, -14], [-29, 56, -2], pk,
              origin=[-28.8, 53, -2.4], rotation=[38, 0, 0])
+    # --- correções da comparação com referências (docs/comparacao-referencias.md) ---
+    add_cube(m, "Antebraço E", "Lâmina Energon 2", [29, 40, -14], [33, 56, -2], pk,
+             origin=[28.8, 53, -2.4], rotation=[38, 0, 0])
+    add_cube(m, "Cranio", "Placa facial Prime", [-3, 89.5, -8.5], [3, 93.5, -6], pk)
+    add_cube(m, "Blindagem_Torax_E", "Para-brisa peito E", [-11, 86, -10], [-1, 91, -7], pk, rotation=[-6, 0, 0])
+    add_cube(m, "Blindagem_Torax_D", "Para-brisa peito D", [1, 86, -10], [11, 91, -7], pk, rotation=[-6, 0, 0])
+    add_cube(m, "Endo_Torax", "Farol peito E", [8, 71, -11], [12, 75, -8], pk)
+    add_cube(m, "Endo_Torax", "Farol peito D", [-12, 71, -11], [-8, 75, -8], pk)
+    add_cube(m, "Cranio", "Antena curta E", [4, 96, -1], [6, 102, 2], pk, origin=[4.4, 96, -1], rotation=[-18, 0, -22])
+    add_cube(m, "Cranio", "Antena curta D", [-6, 96, -1], [-4, 102, 2], pk, origin=[-4.4, 96, -1], rotation=[-18, 0, 22])
 
 
 def acc_bumblebee(m, pk):
@@ -434,6 +457,13 @@ def acc_bumblebee(m, pk):
     add_specs(m, "Canela D", wheel_cubes((-16, 25, 1), 5.5, 3.2, pk), pk)
     add_cube(m, "Antebraço E", "Canhão de pulso", [26, 48, -16], [30, 54, -3], pk)
     add_cube(m, "Cranio", "Crista tipo capacete", [-3, 99, -3], [3, 103, 2], pk)
+    add_cube(m, "Cranio", "Chifrinho E", [3, 97, -1], [5.5, 103, 2], pk, origin=[4.4, 98, -1], rotation=[-32, 0, -18])
+    add_cube(m, "Cranio", "Chifrinho D", [-5.5, 97, -1], [-3, 103, 2], pk, origin=[-4.4, 98, -1], rotation=[-32, 0, 18])
+    add_cube(m, "Cranio", "Máscara de batalha", [-2.5, 89.5, -8], [2.5, 93.5, -6], pk)
+    add_cube(m, "Endo_Torax", "Farol peito E", [6, 79, -12], [9.5, 82, -9], pk, rotation=[-10, 0, 0])
+    add_cube(m, "Endo_Torax", "Farol peito D", [-9.5, 79, -12], [-6, 82, -9], pk, rotation=[-10, 0, 0])
+    add_cube(m, "Endo_Torax", "Listra capô E", [3.2, 77, -12.4], [4.7, 87, -9.2], pk, rotation=[-10, 0, 0])
+    add_cube(m, "Endo_Torax", "Listra capô D", [-4.7, 77, -12.4], [-3.2, 87, -9.2], pk, rotation=[-10, 0, 0])
 
 
 def acc_megatron(m, pk):
@@ -442,11 +472,25 @@ def acc_megatron(m, pk):
     add_cube(m, "Costas_D", "Asa D", [-26, 72, 2], [-4, 76, 14], pk, origin=[-15, 74, 8], rotation=[0, 24, 0])
     add_cube(m, "Ombro_E", "Espinho ombro E", [19, 88, -2], [23, 99, 2], pk, origin=[21, 90, 0], rotation=[0, 0, -32])
     add_cube(m, "Ombro_D", "Espinho ombro D", [-23, 88, -2], [-19, 99, 2], pk, origin=[-21, 90, 0], rotation=[0, 0, 32])
-    # Fusion Cannon no braço direito (canos ao longo de -Z, partindo da mão)
-    add_cube(m, "Antebraço D", "Fusion Cannon cano", [-32, 47, -26], [-27, 55, -2], pk)
-    add_cube(m, "Antebraço D", "Fusion Cannon bobina 1", [-33, 46, -12], [-26, 56, -9], pk)
-    add_cube(m, "Antebraço D", "Fusion Cannon bobina 2", [-33, 46, -20], [-26, 56, -17], pk)
-    add_cube(m, "Antebraço D", "Fusion Cannon boca", [-33.5, 47.5, -30], [-25.5, 54.5, -26], pk)
+    # Fusion Cannon no braço DIREITO do Megatron (lado +X = "E" na Protoforma;
+    # correção: na comparação/fanart o canhão é o braço direito dele, enorme e segmentado)
+    add_cube(m, "Antebraço E", "Fusion Cannon cano", [26, 45, -40], [31, 54, -2], pk)
+    add_cube(m, "Antebraço E", "Fusion Cannon bobina 1", [25, 44, -12], [32, 56, -9], pk)
+    add_cube(m, "Antebraço E", "Fusion Cannon bobina 2", [25, 44, -20], [32, 56, -17], pk)
+    add_cube(m, "Antebraço E", "Fusion Cannon bobina 3", [25, 44, -28], [32, 56, -25], pk)
+    add_cube(m, "Antebraço E", "Fusion Cannon bobina 4", [25.5, 44.5, -36], [31.5, 55.5, -33], pk)
+    add_cube(m, "Antebraço E", "Fusion Cannon boca", [24.5, 46, -45], [32.5, 54, -40], pk)
+    # 3 lâminas angulares no ombro/costas esquerdo (lado D), como na fanart
+    add_cube(m, "Costas_D", "Lâmina ombro 1", [-18, 82, 4], [-8, 98, 8], pk, origin=[-13, 88, 6], rotation=[0, -12, 24])
+    add_cube(m, "Costas_D", "Lâmina ombro 2", [-22, 80, 5], [-10, 92, 9], pk, origin=[-16, 84, 7], rotation=[0, -16, 18])
+    add_cube(m, "Costas_D", "Lâmina ombro 3", [-14, 84, 3], [-6, 104, 7], pk, origin=[-10, 92, 5], rotation=[0, -8, 30])
+    # garras nos pés (3 dedos por pé, como na referência)
+    add_cube(m, "Pé E", "Garra central E", [12.5, 0.5, -10], [15.5, 4, -4], pk)
+    add_cube(m, "Pé E", "Garra E lat", [17, 0.5, -9], [19.5, 4, -4.5], pk, origin=[18, 2, -6], rotation=[0, -22, 0])
+    add_cube(m, "Pé E", "Garra E med", [9, 0.5, -9], [11.5, 4, -4.5], pk, origin=[10, 2, -6], rotation=[0, 22, 0])
+    add_cube(m, "Pé D", "Garra central D", [-15.5, 0.5, -10], [-12.5, 4, -4], pk)
+    add_cube(m, "Pé D", "Garra D lat", [-19.5, 0.5, -9], [-17, 4, -4.5], pk, origin=[-18, 2, -6], rotation=[0, 22, 0])
+    add_cube(m, "Pé D", "Garra D med", [-11.5, 0.5, -9], [-9, 4, -4.5], pk, origin=[-10, 2, -6], rotation=[0, -22, 0])
     for i, dx in enumerate([-4, 0, 4]):
         add_cube(m, "Cranio", f"Espinho coroa {i}", [dx - 1, 99, -2], [dx + 1, 105, 1], pk,
                  origin=[dx, 99, 0], rotation=[0, 0, dx * 3])
@@ -465,30 +509,38 @@ def acc_starscream(m, pk):
     add_cube(m, "Antebraço E", "Null-Ray E", [26, 48, -15], [30, 54, -3], pk)
     add_cube(m, "Antebraço D", "Null-Ray D", [-30, 48, -15], [-26, 54, -3], pk)
     add_cube(m, "Cranio", "Moicano", [-1, 99, -3], [1, 104, 2], pk)
+    add_cube(m, "Endo_Torax", "Cone nasal até a pelve", [-2, 60, -15], [2, 72, -10], pk,
+             origin=[0, 66, -12], rotation=[10, 0, 0])
+    add_cube(m, "Endo_Torax", "Ponta do cone", [-1, 55, -13], [1, 61, -10], pk, origin=[0, 58, -11], rotation=[14, 0, 0])
 
 
 # ================= MODOS VEÍCULO (pose final, grupos sob o Master) =================
 def veh_optimus(pk):
     segs = [
         ("Frente_Caminhao", [0, 20, -47], [
-            B("Capô", [-11, 15, -58], [11, 30, -34]), B("Grelha", [-10, 11, -60], [10, 26, -57]),
-            B("Para-choque", [-12, 6, -61], [12, 12, -58]),
-            B("Farol E", [6, 20, -61], [10, 25, -58]), B("Farol D", [-10, 20, -61], [-6, 25, -58])]),
+            B("Capô longo", [-11, 14, -64], [11, 29, -34]), B("Grelha cromada", [-10, 10, -66], [10, 26, -63]),
+            B("Para-choque cromado", [-13, 5, -67], [13, 13, -64]),
+            B("Farol E", [7, 19, -66], [11, 24, -63]), B("Farol D", [-11, 19, -66], [-7, 24, -63])]),
         ("Cabine_Caminhao", [0, 30, -20], [
             B("Cabine", [-12, 12, -32], [12, 42, -8]), B("Teto cabine", [-12, 42, -30], [12, 47, -12]),
             B("Para-brisa", [-10, 34, -34], [10, 42, -29], rot=[-18, 0, 0]),
+            B("Viseira do parabrisa", [-12, 43, -34], [12, 45, -28], rot=[-8, 0, 0]),
+            B("Luz marcador 1", [-8, 45.5, -33], [-6.5, 47, -31.5]), B("Luz marcador 2", [-3, 45.5, -33], [-1.5, 47, -31.5]),
+            B("Luz marcador 3", [-0.75, 45.5, -33], [0.75, 47, -31.5]), B("Luz marcador 4", [1.5, 45.5, -33], [3, 47, -31.5]),
+            B("Luz marcador 5", [6.5, 45.5, -33], [8, 47, -31.5]),
             B("Tanque E", [12, 10, -22], [16, 20, -4]), B("Tanque D", [-16, 10, -22], [-12, 20, -4]),
-            B("Escape vertical E", [11, 18, -5], [14, 54, -2]), B("Escape vertical D", [-14, 18, -5], [-11, 54, -2]),
+            B("Escape vertical E", [11, 18, -5], [14, 58, -2]), B("Escape vertical D", [-14, 18, -5], [-11, 58, -2]),
             B("Degrau E", [12, 8, -14], [15, 11, -8]), B("Degrau D", [-15, 8, -14], [-12, 11, -8])]),
         ("Chassi_Caminhao", [0, 13, 0], [
             B("Chassi longo", [-9, 10, -56], [9, 16, 62]), B("Caixa transmissão", [-6, 6, -20], [6, 12, 4])]),
-        ("Carreta", [0, 30, 32], [
-            B("Baú da carreta", [-13, 15, 4], [13, 46, 60]), B("Porta traseira", [-12, 16, 60], [12, 45, 62]),
-            B("Trilho superior E", [13, 44, 6], [14, 46, 58]), B("Trilho superior D", [-14, 44, 6], [-13, 46, 58])]),
+        ("QuintaRoda", [0, 20, 6], [
+            B("Prato da quinta roda", [-8, 18, -2], [8, 21, 12]),
+            B("Para-lama E", [11, 16, -12], [15, 27, 14]), B("Para-lama D", [-15, 16, -12], [-11, 27, 14]),
+            B("Traseira do cavalo", [-11, 14, 6], [11, 30, 14])]),
     ]
     for label, c in [("Frente_E", (13, 6, -38)), ("Frente_D", (-13, 6, -38)),
                      ("Traseira_E", (13, 6, -6)), ("Traseira_D", (-13, 6, -6)),
-                     ("Carreta_E", (13, 6, 34)), ("Carreta_D", (-13, 6, 34))]:
+                     ("Traseira2_E", (13, 6, 8)), ("Traseira2_D", (-13, 6, 8))]:
         segs.append((f"Roda_{label}", list(c), wheel_cubes(c, 6, 3, pk)))
     return segs
 
@@ -501,11 +553,12 @@ def veh_bumblebee(pk):
             B("Para-choque Camaro", [-11, 6, -54], [11, 11, -50]),
             B("Farol E", [6, 16, -54], [10, 20, -51]), B("Farol D", [-10, 16, -54], [-6, 20, -51])]),
         ("Cabine_Camaro", [0, 26, -16], [
-            B("Cabine Camaro", [-11, 12, -32], [11, 32, -4]), B("Teto Camaro", [-10, 30, -26], [10, 35, -8]),
+            B("Cabine Camaro", [-11, 12, -32], [11, 30, -4]), B("Teto Camaro", [-10, 28, -26], [10, 33, -8]),
             B("Para-brisa Camaro", [-9, 28, -34], [9, 35, -28], rot=[-24, 0, 0]),
             B("Janela traseira", [-9, 26, -6], [9, 32, -1], rot=[18, 0, 0])]),
         ("Cauda_Camaro", [0, 18, 16], [
             B("Deck traseiro", [-11, 12, -2], [11, 24, 32]),
+            B("Deck fastback inclinado", [-10, 23, 0], [10, 26, 26], rot=[13, 0, 0]),
             B("Aerofólio", [-12, 28, 28], [12, 31, 34], rot=[12, 0, 0]),
             B("Suporte aerofólio E", [8, 24, 28], [10, 29, 31]), B("Suporte aerofólio D", [-10, 24, 28], [-8, 29, 31]),
             B("Lanterna traseira", [-10, 18, 32], [10, 23, 34])]),
@@ -524,7 +577,8 @@ def veh_megatron(pk):
         ("Fuselagem_Megatron", [0, 23, -5], [
             B("Fuselagem", [-6, 16, -52], [6, 30, 38]), B("Bico do jato", [-3, 19, -68], [3, 27, -50]),
             B("Espinha dorsal", [-3, 30, -20], [3, 35, 30]),
-            B("Entrada E", [6, 14, -30], [10, 24, -6]), B("Entrada D", [-10, 14, -30], [-6, 24, -6])]),
+            B("Entrada E", [6, 14, -30], [10, 24, -6]), B("Entrada D", [-10, 14, -30], [-6, 24, -6]),
+            B("Lagarta E", [6, 5, -34], [11, 15, 34]), B("Lagarta D", [-11, 5, -34], [-6, 15, 34])]),
         ("Asa_Megatron_E", [18, 23, 4], [
             B("Asa E", [5, 21, -14], [32, 24, 20], rot=[0, -20, 0], org=[18, 22, 3]),
             B("Míssil asa E", [30, 20, 16], [33, 23, 30], rot=[0, -20, 0])]),

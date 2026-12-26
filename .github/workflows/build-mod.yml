@@ -38,7 +38,7 @@ jobs:
           /tmp/gradle-8.8/bin/gradle --version
 
       - name: Gerar Gradle wrapper
-        run: gradle wrapper --gradle-version 8.8 --distribution-type bin
+        run: gradle wrapper --gradle-version 8.8 --distribution-type bin 2>&1 | tee wrapper.log
 
       - name: Compilar o mod
         run: ./gradlew build --stacktrace --no-daemon 2>&1 | tee build.log
@@ -57,8 +57,11 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            let log = '(sem build.log — a falha foi antes do build; ver os steps acima)';
-            try { log = fs.readFileSync('mod/build.log', 'utf8'); } catch (e) {}
+            let log = '';
+            for (const f of ['mod/wrapper.log', 'mod/build.log']) {
+              try { log += '\n### ' + f + '\n' + fs.readFileSync(f, 'utf8'); } catch (e) {}
+            }
+            if (!log) log = '(sem logs — ver os steps acima)';
             const tail = log.split('\n').slice(-160).join('\n').slice(-12000);
             core.summary.addHeading('❌ Build falhou').addCodeBlock(tail, '').write();
             await github.rest.repos.createCommitComment({

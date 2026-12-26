@@ -9,18 +9,19 @@ armas de Energon, dimensão **Cybertron**, minérios e itens.
 > Veja `../docs/BLOCKBENCH_GUIA.md` para criar os próximos no mesmo padrão.
 
 ## Como compilar e jogar
-Pré-requisitos: **JDK 21** + Gradle 8.8+ (ou IntelliJ com JDK 21).
+**Pelo GitHub (recomendado):** todo push nesta branch dispara o workflow
+**Build TransformersMOD** (`.github/workflows/build-mod.yml`) — ele compila
+com JDK 21 + Gradle 8.8 e publica o `.jar` como artifact
+`transformersmod-jar` na página do run (Actions → run → Artifacts).
+Se falhar, o log do erro fica comentado no commit do push.
+
+Local: JDK 21 + Gradle 8.8+ (ou IntelliJ com JDK 21).
 ```bash
 cd mod
 gradle wrapper --gradle-version 8.8   # só na 1ª vez (gera o gradlew)
 ./gradlew runClient                   # jogo de testes
 ./gradlew build                       # .jar em build/libs/
 ```
-> O ambiente onde este projeto foi montado não tem acesso aos repositórios
-> Maven do NeoForge/Minecraft, então o primeiro `build` rode na sua máquina
-> (internet normal). Versões pinadas em `gradle.properties`
-> (`neoforge 21.1.203`, `geckolib 4.7.5`, `moddev 2.0.77-beta`) — se um
-> artefato não resolver, ajuste para a versão vigente desses repos.
 
 ## Conteúdo
 **Entidades (modelos do Blockbench)**
@@ -30,6 +31,14 @@ gradle wrapper --gradle-version 8.8   # só na 1ª vez (gera o gradlew)
 - **Protoforma Decepticon** (`protoforma.bbmodel`): template de robô — idle,
   caminhada, corrida, pulo, 3 ataques. **Sem modo veículo ainda** (âncoras
   vazias no modelo; ver `../docs/ERROS_MODELOS.md`).
+- **Optimus Prime, Bumblebee, Megatron, Starscream** (`../modelos-blockbench/*.bbmodel`):
+  robôs no padrão da Protoforma com acessórios próprios (chaminés do Optimus,
+  portas-asa do Bee, Fusion Cannon do Megatron, asas/nariz do Starscream) e
+  **modo veículo em segmentos GT** (caminhão+carreta, Camaro, jatos) com
+  animações `11_Conversao_Veiculo`/`12_Retorno_Robo`/`13_Modo_Veiculo`/`14_Rodagem`.
+  Shift+clique transforma; monte no modo veículo para dirigir.
+- **🚀 A Arca e 🛸 Nemesis** (`../modelos-blockbench/arca|nemesis.bbmodel`):
+  naves capitais — clique direito monta, voo segue para onde você olhar.
 
 **Como usar os Transformers**
 - **Shift + botão direito** no Transformer → transformar (animado).
@@ -55,9 +64,9 @@ no Blockbench... *(no editor de dados)* a partir do overworld.json vanilla.
    aparecem no viewer 3D, mas o Minecraft (só cubos) as ignora — no jogo
    faltam peitoral GT/ópticas esculpidas/máscara e as lentes. Corrigir
    remodelando essas peças como cubos no Blockbench.
-2. **Naves espaciais** (Arca/Nemesis/Seekers): ainda **não modeladas** —
-   por regra do projeto, nascem no Blockbench (guia em `../docs/BLOCKBENCH_GUIA.md`),
-   não por código. O teleporte para Cybertron já funciona.
+2. **Naves**: A Arca e a Nemesis já existem como modelos Blockbench em
+   `../modelos-blockbench/` (v1: casco/ponte/motores/torres) e como entidades
+   voadoras montáveis. Seekers individuais virão dos modelos de jato.
 3. Dirigir = andar para onde o jogador olha (sem física de carro completa).
 4. Step de geração de terreno de Cybertron: validar com `/reload` te log
    na primeira execução; em caso de erro de codec na dimensão, o item

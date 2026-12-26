@@ -12,14 +12,14 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.*;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
 
 /**
  * Nave espacial (A Arca / Nemesis) — modelos Blockbench em modelos-blockbench/.
  * Voa sem gravidade; monte com botão direito e olhe para onde quer ir.
  */
 public abstract class SpaceshipEntity extends PathfinderMob implements GeoEntity {
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     protected SpaceshipEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);

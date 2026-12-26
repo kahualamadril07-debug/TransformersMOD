@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.*;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
 
 /**
  * Base de todos os Transformers jogáveis do mod.
@@ -38,7 +38,7 @@ public abstract class TransformerEntity extends PathfinderMob implements GeoEnti
     protected static final EntityDataAccessor<Boolean> TRANSFORMING =
             SynchedEntityData.defineId(TransformerEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     protected int transformStage = 0;      // 0 = nenhuma, 1 = animação principal, 2 = pose final do veículo
     protected int transformTimer = 0;
     protected int transformCooldown = 0;

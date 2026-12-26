@@ -4,22 +4,13 @@ import com.transformersmod.TransformersMod;
 import com.transformersmod.entity.NemesisEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.DefaultEntityGeoModel;
+import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
+/** Renderer GeckoLib 4.7.x — caminhos padrão geo/entity/nemesis.geo.json etc. */
 public class NemesisRenderer extends GeoEntityRenderer<NemesisEntity> {
     public NemesisRenderer(EntityRendererProvider.Context context) {
-        super(context, new DefaultEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(
-                TransformersMod.MODID, "nemesis")) {
-            @Override public ResourceLocation getModelLocation(NemesisEntity animatable) {
-                return ResourceLocation.fromNamespaceAndPath(TransformersMod.MODID, "geo/entity/nemesis.geo.json");
-            }
-            @Override public ResourceLocation getTextureLocation(NemesisEntity animatable) {
-                return ResourceLocation.fromNamespaceAndPath(TransformersMod.MODID, "textures/entity/nemesis.png");
-            }
-            @Override public ResourceLocation getAnimationResourceLocation(NemesisEntity animatable) {
-                return ResourceLocation.fromNamespaceAndPath(TransformersMod.MODID, "animations/entity/nemesis.animation.json");
-            }
-        });
+        super(context, new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(
+                TransformersMod.MODID, "nemesis")));
     }
 }

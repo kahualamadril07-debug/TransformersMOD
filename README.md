@@ -4,7 +4,11 @@ Mod de Minecraft (1.21.1 + NeoForge) dos Transformers dos filmes do **Michael Ba
 transformação animada, armas, Energon, Cybertron e naves — modelos feitos no
 **Blockbench** (nunca gerados por código), viewer 3D de `.bbmodel` e mod jogável.
 
-## Status: mod estruturado + analisado a partir dos seus 2 modelos ✅
+## Status: modelos novos criados + mod com 8 personagens/naves ✅
+Novos modelos Blockbench em `modelos-blockbench/` (Optimus, Bumblebee, Megatron,
+Starscream, A Arca 🚀, Nemesis 🛸) no mesmo padrão dos seus modelos — já viraram
+entidades jogáveis no mod e aparecem no viewer. Compilação automática pelo
+**GitHub Actions** a cada push (ver aba Actions → artifact `transformersmod-jar`).
 - **Sideswipe GT V12** (Corvette, 42 animações: pode dirigir!) e **Protoforma
   Decepticon** (template, 10 animações) — análise completa em
   [`docs/analise-modelos-referencia.md`](docs/analise-modelos-referencia.md).
@@ -26,6 +30,8 @@ cd mod && gradle wrapper --gradle-version 8.8 && ./gradlew runClient
 ## Estrutura
 ```
 modelos-referencia/   # seus .bbmodel do Blockbench (fonte da verdade)
+modelos-blockbench/   # novos modelos no mesmo padrão (Optimus, Bee, Megatron, Screamer, Arca, Nemesis)
+.github/workflows/    # CI: compila o mod no GitHub e publica o .jar
 tools/                # validar_bbmodel.py · bbmodel_para_geckolib.py (conversor)
 docs/                 # análise, erros, guia Blockbench, relatórios
 viewer/               # viewer 3D web de .bbmodel
