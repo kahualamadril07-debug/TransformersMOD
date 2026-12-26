@@ -344,3 +344,17 @@ Comparativo antes/depois: `docs/previews/optimus-v15-comparacao.png`
    (provado em render com as rotações do pico do ataque).
 Grupos/pivôs intactos (28 grupos); validador 0 erros; conversor 28 bones/908 cubos/
 8 animações (conversão e ataque conferidos). Resultado: **908 cubos**.
+
+## Rodada v16 — limpeza de peças internas (2026-12-26)
+Usuário: "parece que não muda e tem um monte de peça dentro uma das outras".
+Verificado: servidor do viewer serve o arquivo atual do disco (contagem confere);
+orientado Ctrl+Shift+R. Limpeza interna (detail17): removidas 16 camadas
+superseded escondidas sob as carenagens novas — Chamas_Canela_* (estava coplanar
+com Fundo_Canela = z-fighting), Frente_Canela_Larga_*, Sulco_Canela_*,
+Guarda_Canela_Superior/Inferior_*, Placa_Canela_*, Sulco_Coxa_*, Pistao_Coxa_*.
+Ventilacao_Costas recuada 0,5: sai do plano da Camada_Costas_Meio (z-fighting) e
+encosta na Placa_Costas_Fina. Mantidas de propósito as placas-ponte que sustentam
+as camadas externas (Placa_Coxa/Superior/Inferior, Placa_Antebraco/Sulco,
+Aba_Ombreira) — removê-las deixaria carenagens flutuando. Renders frente/perfil/
+costas/3-4 conferidos: visual inalterado, sem buracos. 908 → **892 cubos**;
+validador 0 erros; conversor 28 bones/892 cubos/8 animações.

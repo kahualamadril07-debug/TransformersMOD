@@ -1528,6 +1528,27 @@ def detail16_optimus(B, pm):
 _f16 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f16(B, pm), detail16_optimus(B, pm))
 
+def detail17_optimus(B, pm):
+    """v16 limpeza: remove camadas internas superseded (escondidas sob as novas
+    carenagens das rodadas v13-v15) e corrige z-fighting (Chamas_Canela x
+    Fundo_Canela coplanares; Ventilacao_Costas x Camada_Costas_Meio coplanares).
+    Mantem as placas-ponte que sustentam as camadas externas (nao sao sobras)."""
+    dropnames = set()
+    for s in ("E", "D"):
+        dropnames |= {f"Chamas_Canela_{s}", f"Frente_Canela_Larga_{s}", f"Sulco_Canela_{s}",
+                      f"Guarda_Canela_Superior_{s}", f"Guarda_Canela_Inferior_{s}", f"Placa_Canela_{s}",
+                      f"Sulco_Coxa_{s}", f"Pistao_Coxa_{s}"}
+    B.cubes = [c for c in B.cubes if c["name"] not in dropnames]
+    B.cubes_by_group = {}
+    for c in B.cubes: B.cubes_by_group.setdefault(c["group"], []).append(c)
+    for c in B.cubes:
+        if c["name"] == "Ventilacao_Costas":
+            c["from"][2] = r2(c["from"][2]-0.5); c["to"][2] = r2(c["to"][2]-0.5)
+            if c["origin"]: c["origin"][2] = r2(c["origin"][2]-0.5)
+
+_f17 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f17(B, pm), detail17_optimus(B, pm))
+
 
 
 
