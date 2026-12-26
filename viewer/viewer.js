@@ -372,13 +372,13 @@ async function loadFromUrl(url, label) {
     statusEl.innerHTML = `❌ Erro ao carregar ${label}: ${err.message}. Sirva o repositório (python3 -m http.server) ou abra o arquivo manualmente.`;
   }
 }
-$('btn-side').addEventListener('click', () => setActive('btn-side', '../modelos-referencia/Sideswipe-GT-V12.bbmodel', 'Sideswipe GT V12'));
-$('btn-proto').addEventListener('click', () => setActive('btn-proto', '../modelos-referencia/protoforma.bbmodel', 'Protoforma Decepticon'));
-function setActive(id, url, label) {
-  $('btn-side').classList.toggle('active', id === 'btn-side');
-  $('btn-proto').classList.toggle('active', id === 'btn-proto');
-  loadFromUrl(url, label);
-}
+document.querySelectorAll('.model-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    loadFromUrl(btn.dataset.url, btn.dataset.label);
+  });
+});
 $('file').addEventListener('change', async e => {
   const f = e.target.files[0];
   if (!f) return;

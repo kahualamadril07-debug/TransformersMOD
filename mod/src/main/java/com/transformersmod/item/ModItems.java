@@ -65,6 +65,19 @@ public class ModItems {
     public static final DeferredItem<Item> PROTOFORM_EGG = register("protoform_spawn_egg",
             () -> new SpawnEggItem(ModEntities.PROTOFORM.get(), 0x3a3f4a, 0x7a1010, p()));
 
+    public static final DeferredItem<Item> OPTIMUS_EGG = register("optimus_spawn_egg",
+            () -> new SpawnEggItem(ModEntities.OPTIMUS.get(), 0x2440a0, 0xb02020, p()));
+    public static final DeferredItem<Item> BUMBLEBEE_EGG = register("bumblebee_spawn_egg",
+            () -> new SpawnEggItem(ModEntities.BUMBLEBEE.get(), 0xe8a812, 0x181818, p()));
+    public static final DeferredItem<Item> MEGATRON_EGG = register("megatron_spawn_egg",
+            () -> new SpawnEggItem(ModEntities.MEGATRON.get(), 0x5a5f6e, 0x8a1010, p()));
+    public static final DeferredItem<Item> STARSCREAM_EGG = register("starscream_spawn_egg",
+            () -> new SpawnEggItem(ModEntities.STARSCREAM.get(), 0x9aa2b0, 0xa01818, p()));
+    public static final DeferredItem<Item> ARCA_EGG = register("arca_spawn_egg",
+            () -> new SpawnEggItem(ModEntities.ARCA.get(), 0x8a93a8, 0x2a4a9a, p()));
+    public static final DeferredItem<Item> NEMESIS_EGG = register("nemesis_spawn_egg",
+            () -> new SpawnEggItem(ModEntities.NEMESIS.get(), 0x3c3f4c, 0x6e1a5a, p()));
+
     public static final var MAIN_TAB = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("creativetab.transformersmod.main"))
             .icon(() -> new ItemStack(ALLSPARK.get()))
@@ -77,6 +90,12 @@ public class ModItems {
                 output.accept(TRANSFORMER_CORE.get());
                 output.accept(SIDESWIPE_EGG.get());
                 output.accept(PROTOFORM_EGG.get());
+                output.accept(OPTIMUS_EGG.get());
+                output.accept(BUMBLEBEE_EGG.get());
+                output.accept(MEGATRON_EGG.get());
+                output.accept(STARSCREAM_EGG.get());
+                output.accept(ARCA_EGG.get());
+                output.accept(NEMESIS_EGG.get());
                 output.accept(DIMENSION_STABILIZER.get());
                 output.accept(ENERGON_SHARD.get());
                 output.accept(RAW_ENERGON.get());

@@ -25,5 +25,17 @@
   "message.transformersmod.transform_cooldown": "🔄 Transformação recarregando... (AllSpark = instantâneo)",
   "message.transformersmod.to_cybertron": "Welcome to Cybertron!",
   "message.transformersmod.to_overworld": "Back to Earth.",
-  "message.transformersmod.dimension_missing": "❌ Dimensão Cybertron não encontrada."
+  "message.transformersmod.dimension_missing": "❌ Dimensão Cybertron não encontrada.",
+  "item.transformersmod.optimus_spawn_egg": "Optimus Prime Spawn Egg",
+  "item.transformersmod.bumblebee_spawn_egg": "Bumblebee Spawn Egg",
+  "item.transformersmod.megatron_spawn_egg": "Megatron Spawn Egg",
+  "item.transformersmod.starscream_spawn_egg": "Starscream Spawn Egg",
+  "item.transformersmod.arca_spawn_egg": "The Ark Spawn Egg",
+  "item.transformersmod.nemesis_spawn_egg": "Nemesis Spawn Egg",
+  "entity.transformersmod.optimus": "Optimus Prime",
+  "entity.transformersmod.bumblebee": "Bumblebee",
+  "entity.transformersmod.megatron": "Megatron",
+  "entity.transformersmod.starscream": "Starscream",
+  "entity.transformersmod.arca": "The Ark",
+  "entity.transformersmod.nemesis": "Nemesis"
 }

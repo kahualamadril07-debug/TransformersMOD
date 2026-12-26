@@ -1,5 +1,6 @@
-# Compila o TransformersMOD no GitHub (o ambiente de desenvolvimento não tem
-# acesso aos repositórios Maven do NeoForge/Minecraft — o Actions tem).
+# Compila o TransformersMOD no GitHub (runners têm acesso ao Maven do
+# NeoForge/Minecraft). Em caso de falha, o log vai para o resumo do job
+# E para um comentário no commit (debug — remover quando o build passar).
 name: Build TransformersMOD
 
 on:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -29,15 +30,18 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Configurar Gradle 8.8
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.8"
-
-      - name: Gerar wrapper e compilar o mod
+      - name: Instalar Gradle 8.8
         run: |
-          gradle wrapper --gradle-version 8.8 --distribution-type bin
-          ./gradlew build --stacktrace --no-daemon
+          curl -fsSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.8-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-8.8/bin" >> "$GITHUB_PATH"
+          /tmp/gradle-8.8/bin/gradle --version
+
+      - name: Gerar Gradle wrapper
+        run: gradle wrapper --gradle-version 8.8 --distribution-type bin
+
+      - name: Compilar o mod
+        run: ./gradlew build --stacktrace --no-daemon 2>&1 | tee build.log
 
       - name: Publicar o .jar do mod
         if: always()
@@ -46,3 +50,19 @@ jobs:
           name: transformersmod-jar
           path: mod/build/libs/*.jar
           if-no-files-found: warn
+
+      - name: Logar erro no resumo e no commit (debug)
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let log = '(sem build.log — a falha foi antes do build; ver os steps acima)';
+            try { log = fs.readFileSync('mod/build.log', 'utf8'); } catch (e) {}
+            const tail = log.split('\n').slice(-160).join('\n').slice(-12000);
+            core.summary.addHeading('❌ Build falhou').addCodeBlock(tail, '').write();
+            await github.rest.repos.createCommitComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              commit_sha: context.sha,
+              body: '## ❌ Build falhou — log do Gradle (debug automático)\n\n```\n' + tail + '\n```'
+            });

@@ -1,0 +1,1 @@
+{"format_version": "1.8.0", "animations": {"01_Cruzeiro": {"animation_length": 2.0, "loop": true, "bones": {"Modo_Nave": {"position": {"0.0": [0.0, 0.0, 0.0], "1.0": [0.0, 2.0, 0.0], "2.0": [0.0, 0.0, 0.0]}, "rotation": {"0.0": [0.0, 0.0, 0.0], "1.0": [1.2, 0.0, 0.6], "2.0": [0.0, 0.0, 0.0]}}}}}}
