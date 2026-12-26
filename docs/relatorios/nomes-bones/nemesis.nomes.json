@@ -1,9 +1,9 @@
 {
- "42d83a71eb8446ca8f32b8f23590f4e9": "Master",
- "6041c2114923455999bb44015674d569": "Modo_Nave",
- "4d41abfa107f4fd886dba5c291eaf19b": "Casco",
- "0f6dd3a8996e493594481243bcb1ff6b": "Ponte",
- "5fd886ba550942468e62ea88d9d783e0": "Asas",
- "79c84888bac04e83a1cf965e6cef770f": "Motor_E",
- "41721a52f37943258ca54f2bfd3589c3": "Motor_D"
+ "41237864f5514363bf1ef9cf627763f9": "Master",
+ "e31b4e1956184c4e96f27512ac410454": "Modo_Nave",
+ "dd98a7267b8a4cd5b5605dbb92f3eb00": "Casco",
+ "463378aa7aa048cca24982f2489e9ad6": "Ponte",
+ "4d63011a9e9d42e186223bbc2249d071": "Asas",
+ "986b363080de4b3d9a2e89816d044259": "Motor_E",
+ "e1f257c0c9be4d4fa99db6cc62c32bd1": "Motor_D"
 }

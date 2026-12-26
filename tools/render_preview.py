@@ -42,7 +42,9 @@ def corners(frm,to):
             (x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)]
 
 def collect(model):
-    """Retorna lista de (pontos_mundo[8], elemento, conjunto_de_grupos_ancestrais)."""
+    """Retorna lista de (pontos_mundo, elemento, ancestrais, tipo).
+    Cubo: pontos = 8 cantos. Malha: pontos = lista de (triangulo, uv_centro);
+    vertices de malha sao RELATIVOS a origem do elemento (somar e.origin)."""
     elems = {e["uuid"]: e for e in model["elements"]}
     out = []
     def walk(node, M, ancestors):
@@ -50,7 +52,22 @@ def collect(model):
             e = elems.get(node)
             if e and e.get("type") == "cube":
                 Me = mat_mul(M, pivot_mat(e.get("origin") or [0,0,0], e.get("rotation") or [0,0,0]))
-                out.append(([mat_pt(Me,p) for p in corners(e["from"], e["to"])], e, ancestors))
+                out.append(([mat_pt(Me,p) for p in corners(e["from"], e["to"])], e, ancestors, "cube"))
+            elif e and e.get("type") == "mesh":
+                Me = mat_mul(M, pivot_mat(e.get("origin") or [0,0,0], e.get("rotation") or [0,0,0]))
+                eo = e.get("origin") or [0,0,0]
+                verts = e.get("vertices") or {}
+                tris = []
+                for face in (e.get("faces") or {}).values():
+                    ids = face.get("vertices") or []
+                    pts = [mat_pt(Me, vadd(verts[i], eo)) for i in ids if i in verts]
+                    if len(pts) < 3: continue
+                    fuv = face.get("uv") or {}
+                    uvs = [fuv[i] for i in ids if i in fuv]
+                    uv = (sum(u[0] for u in uvs)/len(uvs), sum(u[1] for u in uvs)/len(uvs)) if uvs else (0,0)
+                    for k in range(1, len(pts)-1):
+                        tris.append(([pts[0], pts[k], pts[k+1]], uv))
+                if tris: out.append((tris, e, ancestors, "mesh"))
             return
         Mg = mat_mul(M, pivot_mat(node.get("origin") or [0,0,0], node.get("rotation") or [0,0,0]))
         anc = ancestors | {node.get("name","")}
@@ -75,12 +92,27 @@ def make_views():
         "cima":    ([1,0,0],[0,0,-1],[0,1,0]),
     }
 
-def render_tile(items, tex, view, W=460, H=390, hide=None):
+def render_tile(items, tex, view, W=460, H=390, hide=None, only=None):
     r, u, cam = view
     faces = []
     pts_all = []
-    for pts, e, anc in items:
+    for pts, e, anc, kind in items:
         if hide and hide in anc: continue
+        if only and only not in anc: continue
+        if kind == "mesh":
+            for wpts, (uu, vv) in pts:
+                pts_all.extend(wpts)
+                cen = [sum(p[k] for p in wpts)/3 for k in range(3)]
+                fn = norm(cross(vsub(wpts[1],wpts[0]), vsub(wpts[2],wpts[0])))
+                if tex:
+                    px = tex.getpixel((max(0,min(tex.width-1,int(uu))), max(0,min(tex.height-1,int(vv)))))[:3]
+                else:
+                    px = (150,150,150)
+                L = norm([0.45,0.75,0.55])
+                sh = 0.40 + 0.62*max(0.0, dot(fn,L))
+                col = tuple(max(0,min(255,int(c*sh))) for c in px)
+                faces.append((dot(cen,cam), wpts, col))
+            continue
         cs = corners_pts = pts
         pts_all.extend(cs)
         for fname,(idxs,nw) in FACES.items():
@@ -126,15 +158,25 @@ def main():
             tex = Image.open(io.BytesIO(base64.b64decode(s.split(",",1)[1]))).convert("RGB")
     items = collect(model)
     views = make_views()
-    has_vehicle = any("Modo_Veiculo" in anc for _,_,anc in items)
+    allnames = set()
+    for _pts,_e,anc,*_r in items: allnames |= set(anc)
+    has_vehicle = "Modo_Veiculo" in allnames
+    # tiles: (rotulo, view, hide, only)
+    def T(label, vn, hide=None, only=None): return (label, vn, hide, only)
     if has_vehicle:
-        tiles = [("ROBO iso","iso","Modo_Veiculo"), ("ROBO frente","frente","Modo_Veiculo"),
-                 ("ROBO lado","lado_E","Modo_Veiculo"), ("ROBO costas","costas","Modo_Veiculo"),
-                 ("ROBO cima","cima","Modo_Veiculo"), ("VEICULO iso","iso","Modo_Robo"),
-                 ("VEICULO frente","frente","Modo_Robo"), ("VEICULO lado","lado_E","Modo_Robo")]
+        tiles = [T("ROBO iso","iso","Modo_Veiculo"), T("ROBO frente","frente","Modo_Veiculo"),
+                 T("ROBO lado","lado_E","Modo_Veiculo"), T("ROBO costas","costas","Modo_Veiculo"),
+                 T("ROBO cima","cima","Modo_Veiculo"), T("VEICULO iso","iso","Modo_Robo"),
+                 T("VEICULO frente","frente","Modo_Robo"), T("VEICULO lado","lado_E","Modo_Robo")]
+        cols = 4
+    elif "Modo_Robo" in allnames and len(allnames) > 8:
+        # referencia (Sideswipe/Protoforma): veiculo = irmaos do Modo_Robo
+        tiles = [T("ROBO iso","iso",None,"Modo_Robo"), T("ROBO frente","frente",None,"Modo_Robo"),
+                 T("ROBO lado","lado_E",None,"Modo_Robo"), T("ROBO costas","costas",None,"Modo_Robo"),
+                 T("ROBO cima","cima",None,"Modo_Robo"), T("RESTO iso","iso",None,None)]
         cols = 4
     else:
-        tiles = [("iso","iso",None),("frente","frente",None),("lado","lado_E",None),("cima","cima",None)]
+        tiles = [T("iso","iso"), T("frente","frente"), T("lado","lado_E"), T("cima","cima")]
         cols = 4
     TW, TH, LH = 460, 390, 26
     rows = (len(tiles)+cols-1)//cols
@@ -142,8 +184,8 @@ def main():
     draw = ImageDraw.Draw(sheet)
     try: font = ImageFont.load_default(size=17)
     except TypeError: font = ImageFont.load_default()
-    for i,(label,vname,hide) in enumerate(tiles):
-        tile = render_tile(items, tex, views[vname], TW, TH, hide)
+    for i,(label,vname,hide,only) in enumerate(tiles):
+        tile = render_tile(items, tex, views[vname], TW, TH, hide, only)
         cx, cy = (i%cols)*TW, (i//cols)*(TH+LH)
         sheet.paste(tile,(cx,cy+LH))
         draw.text((cx+10,cy+4), f"{model.get('name','')} - {label}", fill=(160,200,255), font=font)

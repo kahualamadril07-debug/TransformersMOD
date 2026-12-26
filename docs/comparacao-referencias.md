@@ -131,3 +131,33 @@ rotação). Cubos não são afetados; no jogo as malhas são ignoradas (limitaç
   de janelas e anéis de motor nas naves.
 - Contagens v3: Optimus 249, Bumblebee 207, Megatron 233, Starscream 195 cubos;
   Arca 51, Nemesis 58. Validador: 0 erros; reconvertidos pro mod.
+
+## Rodada v4 — comparação quantitativa com as referências (2026-12-26)
+Prints das referências COM malhas em `docs/previews/Sideswipe-ref.png` e
+`Protoforma-ref.png` (renderizador agora desenha meshes — antes só cubos).
+
+| Modelo | cubos | % rotacionados | profundidade |
+|---|---|---|---|
+| Sideswipe (ref) | 1508 + 64 meshes | 77% | 8 |
+| Protoforma (ref) | 672 + 2 meshes | 92% | 8 |
+| Optimus v3 → v4 | 249 → **361** | 14% → **43%** | 6 |
+| Bumblebee v3 → v4 | 207 → **319** | 21% → **52%** | 6 |
+| Megatron v3 → v4 | 233 → **344** | 26% → **52%** | 6 |
+| Starscream v3 → v4 | 195 → **305** | 30% → **57%** | 6 |
+| Arca / Nemesis v4 | 59 / 67 | — | 3 |
+
+O que faltava (visto nas prints das refs) e foi adicionado nos 4 robôs:
+placas segmentadas e **inclinadas** em peito/coxas/canelas/antebraços/bíceps
+(com sulcos escuros entre elas), ombreira em 3 abas inclinadas, dedos em
+2 segmentos terminando em garra prateada, polegar em garra, garras nos pés,
+esporão de calcanhar, pistões de tornozelo/panturrilha/coxa/bíceps/cotovelo/
+espinha/queixo, costelas do abdomen, gola, saia de pelve, barbatanas de coroa,
+antenas, bochechas, placas segmentadas nas costas. Naves: placas de casco
+inclinadas, mastros, placas de proa. Validador: 0 erros; reconvertidos.
+
+**Sideswipe no viewer:** a simulação numérica da matemática do viewer (cadeia
+GT_Master→…→Carroceria D + `01_Repouso` @0s) coloca o `Peitoral GT • D` em
+Y 78,1–89,5 (altura do tronco) com a correção de malhas já aplicada — ou seja,
+o modelo e o código estão certos; o que restava era **cache do navegador**
+(módulo/JSON antigos). Viewer agora usa `fetch(..., {cache:'no-store'})` +
+`viewer.js?v=4` + selo "viewer v4" no status pra confirmar a versão carregada.

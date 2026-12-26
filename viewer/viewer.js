@@ -3,6 +3,7 @@
 // textura embutida (data URI) ou externa e animações por bone.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const VIEWER_VERSION = 'v4'; // subir a cada correcao (index.html usa ?v= igual)
 
 const viewEl = document.getElementById('view');
 const statusEl = document.getElementById('status');
@@ -286,7 +287,7 @@ async function buildModel(m, modelUrl, label) {
     `<br>📐 Caixa: ${box.max.x.toFixed(0)}×${box.max.y.toFixed(0)}×${box.max.z.toFixed(0)} un (${((box.max.y - box.min.y) / 16).toFixed(1)} blocos de altura)`;
   $('checks').innerHTML = validateInBrowser(m, elementsByUuid, allGroups);
   buildTree(m.outliner || []);
-  statusEl.textContent = `✅ ${label} carregado — ${$('anim').selectedOptions[0]?.textContent || ''}`;
+  statusEl.textContent = `✅ ${label} carregado — ${$('anim').selectedOptions[0]?.textContent || ''} · viewer ${VIEWER_VERSION}`;
 }
 
 function buildTree(outliner) {
@@ -372,7 +373,7 @@ $('spin').addEventListener('change', e => { controls.autoRotate = e.target.check
 async function loadFromUrl(url, label) {
   statusEl.textContent = `⏳ Carregando ${label}…`;
   try {
-    const r = await fetch(url);
+    const r = await fetch(url, { cache: 'no-store' }); // sem cache: modelo atualizado aparece na hora
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const m = await r.json();
     await buildModel(m, url, label);

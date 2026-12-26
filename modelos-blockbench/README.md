@@ -40,3 +40,9 @@ Prints multi-ângulo em `docs/previews/`. Regenerar: `python3 tools/criar_models
 Mesmos 6 modelos com postura (braços em A, cotovelos dobrados, corcunda do Megatron)
 e detalhes extras estilo Sideswipe/Protoforma: optimus-prime 249 cubos, bumblebee 207,
 megatron 233, starscream 195, arca 51, nemesis 58. Prints em `docs/previews/`.
+
+## v4 — comparação com Sideswipe/Protoforma (2026-12-26)
+Placas segmentadas inclinadas por todo o corpo, dedos/garras articulados,
+pistões e barbatanas estilo referência: optimus-prime 361 cubos (43% rotacionados),
+bumblebee 319 (52%), megatron 344 (52%), starscream 305 (57%), arca 59, nemesis 67.
+Prints das referências (com malhas) em `docs/previews/Sideswipe-ref.png` / `Protoforma-ref.png`.

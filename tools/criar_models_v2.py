@@ -328,7 +328,7 @@ def build_robot(B, pm, custom, pose=None):
         GR(f"Pé_{s}", f"Canela_{s}", (sx*9, 7, 0))
     # --- torso / pelve ---
     B.box("Pelve_Principal", "Pelve", 0,60,0, 27,11,16, "escuro")
-    B.box("Placa_Pelve", "Pelve", 0,59,-9, 16,9,3, pm["leg_dark"])
+    B.box("Placa_Pelve", "Pelve", 0,59,-9, 16,9,3, pm["leg_dark"], rotation=[8,0,0], origin=(0,63,-8))
     B.box("Cinto", "Pelve", 0,65,0, 25,3,17, pm["chest2"])
     B.box("Traseira_Pelve", "Pelve", 0,60,8.5, 20,9,2, "escuro")
     for sx, s in sides:
@@ -337,7 +337,7 @@ def build_robot(B, pm, custom, pose=None):
     for i, yy in enumerate((67.5, 71.5, 75.5)):
         B.box(f"Placa_Abdomen_{i}", "Tronco", 0,yy,-9, 18,2.8,2.5, pm["leg_dark"])
     B.box("Peito_Principal", "Tronco", 0,86,-1, 33,21,18, pm["chest"])
-    B.box("Borda_Peito", "Tronco", 0,96,-1, 30,3,16, pm["chest2"])
+    B.box("Borda_Peito", "Tronco", 0,96,-1, 30,3,16, pm["chest2"], rotation=[4,0,0], origin=(0,95,0))
     B.box("Admissao_Peito", "Tronco", 0,77.5,-9.5, 20,4,2, "escuro")
     for sx, s in sides:
         B.box(f"Peitoral_{s}", "Tronco", sx*8.5,86,-10.5, 15,10,2.5, pm["chest2"],
@@ -356,14 +356,14 @@ def build_robot(B, pm, custom, pose=None):
     # --- bracos e pernas ---
     for sx, s in sides:
         g = f"Ombro_{s}"
-        B.box(f"Ombreira_{s}", g, sx*15,92,0, 14,11,16, pm["pauldron"])
-        B.box(f"Placa_Ombreira_{s}", g, sx*15,98.5,0, 12,2.5,14, pm["chest2"])
+        B.box(f"Ombreira_{s}", g, sx*15,92,0, 14,11,16, pm["pauldron"], rotation=[0,0,sx*3], origin=(sx*15,94,0))
+        B.box(f"Placa_Ombreira_{s}", g, sx*15,98.5,0, 12,2.5,14, pm["chest2"], rotation=[5,0,sx*4], origin=(sx*15,97,0))
         B.box(f"Braco_{s}", g, sx*15,80,0, 9,20,10, "endo")
-        B.box(f"Placa_Braco_{s}", g, sx*19,80,0, 3,17,10, pm["arm"])
+        B.box(f"Placa_Braco_{s}", g, sx*19,80,0, 3,17,10, pm["arm"], rotation=[0,0,sx*4], origin=(sx*19,80,0))
         B.box(f"Placa_Braco_Frontal_{s}", g, sx*15,80,-6, 8,16,2.5, pm["arm_dark"])
         g = f"Antebraço_{s}"
         B.box(f"Antebraco_Principal_{s}", g, sx*15,60,0, 10,20,11, pm["arm_dark"])
-        B.box(f"Placa_Antebraco_{s}", g, sx*15,60,-6.5, 10,18,2.5, pm["arm"])
+        B.box(f"Placa_Antebraco_{s}", g, sx*15,60,-6.5, 10,18,2.5, pm["arm"], rotation=[-4,0,0], origin=(sx*15,60,-5))
         B.box(f"Placa_Antebraco_Externa_{s}", g, sx*20.5,60,0, 3,18,10, pm["arm"])
         B.box(f"Miolo_Antebraco_{s}", g, sx*12,60,3, 4,16,6, "endo")
         g = f"Mão_{s}"
@@ -374,14 +374,14 @@ def build_robot(B, pm, custom, pose=None):
                   rotation=[18,0,0], origin=(sx*15+off,43,-3))
         g = f"Quadril_{s}"
         B.box(f"Coxa_{s}", g, sx*9,44,0, 11,22,12, "endo")
-        B.box(f"Placa_Coxa_{s}", g, sx*9,45,-7.5, 12,18,3, pm["leg"])
-        B.box(f"Placa_Coxa_Externa_{s}", g, sx*14.5,44,0, 3.5,20,10, pm["leg_dark"])
+        B.box(f"Placa_Coxa_{s}", g, sx*9,45,-7.5, 12,18,3, pm["leg"], rotation=[3,0,0], origin=(sx*9,45,-6))
+        B.box(f"Placa_Coxa_Externa_{s}", g, sx*14.5,44,0, 3.5,20,10, pm["leg_dark"], rotation=[0,0,sx*3], origin=(sx*14.5,44,0))
         B.box(f"Junta_Quadril_{s}", g, sx*9,54,0, 12,7,12, "escuro")
         g = f"Canela_{s}"
         B.box(f"Canela_Principal_{s}", g, sx*9,20,0, 10,26,11, "endo")
-        B.box(f"Placa_Canela_{s}", g, sx*9,21,-7, 11,22,3, pm["leg"])
+        B.box(f"Placa_Canela_{s}", g, sx*9,21,-7, 11,22,3, pm["leg"], rotation=[-3,0,0], origin=(sx*9,21,-6))
         B.box(f"Placa_Canela_Externa_{s}", g, sx*13.5,20,0, 3,20,9, pm["leg_dark"])
-        B.box(f"Panturrilha_{s}", g, sx*9,22,6.5, 9,18,2.5, "escuro")
+        B.box(f"Panturrilha_{s}", g, sx*9,22,6.5, 9,18,2.5, "escuro", rotation=[5,0,0], origin=(sx*9,22,5))
         B.box(f"Borda_Canela_{s}", g, sx*9,32,-2, 11,3,13, pm["leg_dark"])
         g = f"Pé_{s}"
         B.box(f"Pe_{s}", g, sx*9,3,-3, 11,6,20, pm["foot"])
@@ -408,6 +408,67 @@ def build_robot(B, pm, custom, pose=None):
     B.box("Costura_Peito_Centro", "Tronco", 0,86,-12.0, 1.6,11,1.2, "escuro")
     for i, yy in enumerate((66,72,78)):
         B.box(f"Segmento_Costas_{i}", "Costas", 0,yy,12.8, 12,2.2,1.4, "escuro")
+    # --- v4: densidade estilo referencia (placas segmentadas inclinadas,
+    # dedos articulados em garra, pistoes, endoesqueleto aparente) ---
+    for sx, s in sides:
+        # maos: placa dos nos dos dedos + dedos em 2 segmentos/garra + polegar em garra
+        B.box(f"Placa_Nos_Dedos_{s}", f"Mão_{s}", sx*15,44,-6.2, 8.5,3,1.8, pm["arm"], rotation=[-14,0,0], origin=(sx*15,45,-5))
+        for i, off in enumerate((-3.2, 0, 3.2)):
+            B.box(f"Dedo_Articulado_{s}_{i}", f"Mão_{s}", sx*15+off,38.5,-5.5, 2.4,5,3.2, "escuro", rotation=[28,0,0], origin=(sx*15+off,41,-4))
+            B.box(f"Garra_Dedo_{s}_{i}", f"Mão_{s}", sx*15+off,35.8,-7.5, 2,4,2.6, "prata", rotation=[45,0,0], origin=(sx*15+off,38,-6))
+        B.box(f"Polegar_Garra_{s}", f"Mão_{s}", sx*15-sx*6.5,41,-5, 2.6,5,3, "prata", rotation=[20,0,sx*30], origin=(sx*15-sx*5,44,-3))
+        # pes: garras (3) + esporao do calcanhar + pistoes do tornozelo
+        for i, off in enumerate((-3.4, 0, 3.4)):
+            B.box(f"Garra_Pe_{s}_{i}", f"Pé_{s}", sx*9+off,2.6,-15.5, 2.6,3,3.6, "escuro", rotation=[28,0,0], origin=(sx*9+off,4,-13.5))
+        B.box(f"Esporão_Calcanhar_{s}", f"Pé_{s}", sx*9,4.5,9.5, 5,5,3, pm["leg_dark"], rotation=[22,0,0], origin=(sx*9,6,7))
+        for j, off in enumerate((-4, 4)):
+            B.box(f"Pistao_Tornozelo_{s}_{j}", f"Pé_{s}", sx*9+off,9,2.5, 1.8,7,1.8, "prata", rotation=[10,0,0], origin=(sx*9+off,12,1.5))
+        # canelas: guarda frontal em 2 placas inclinadas + sulco + barbatana externa + pistoes + espigao do joelho
+        B.box(f"Guarda_Canela_Superior_{s}", f"Canela_{s}", sx*9,26.5,-8.6, 10,10,1.6, pm["leg"], rotation=[-8,0,0], origin=(sx*9,31,-7))
+        B.box(f"Guarda_Canela_Inferior_{s}", f"Canela_{s}", sx*9,15.5,-8.6, 10,11,1.6, pm["leg"], rotation=[6,0,0], origin=(sx*9,10,-7))
+        B.box(f"Sulco_Canela_{s}", f"Canela_{s}", sx*9,21,-8.9, 10,1.4,0.9, "escuro")
+        B.box(f"Barbatana_Canela_Externa_{s}", f"Canela_{s}", sx*15.4,20,2, 1.6,16,6, pm["leg_dark"], rotation=[0,0,sx*10], origin=(sx*14.2,20,2))
+        for j, off in enumerate((-3, 3)):
+            B.box(f"Pistao_Panturrilha2_{s}_{j}", f"Canela_{s}", sx*9+off,19,8.8, 1.8,14,1.4, "prata", rotation=[6,0,0], origin=(sx*9+off,25,7.5))
+        B.box(f"Espigao_Joelho_{s}", f"Canela_{s}", sx*9,34.5,-6.5, 3,6,3, "prata", rotation=[-22,0,0], origin=(sx*9,32,-5))
+        # coxas: placas frontais segmentadas + sulco + pistao externo
+        B.box(f"Placa_Coxa_Superior_{s}", f"Quadril_{s}", sx*9,49.5,-9.7, 11,8,1.6, pm["leg"], rotation=[-6,0,0], origin=(sx*9,53,-8.5))
+        B.box(f"Placa_Coxa_Inferior_{s}", f"Quadril_{s}", sx*9,40,-9.7, 11,9,1.6, pm["leg"], rotation=[5,0,0], origin=(sx*9,36,-8.5))
+        B.box(f"Sulco_Coxa_{s}", f"Quadril_{s}", sx*9,44.8,-10, 11,1.2,0.9, "escuro")
+        B.box(f"Pistao_Coxa_{s}", f"Quadril_{s}", sx*16,44,3, 1.8,16,2, "prata", rotation=[0,0,sx*6], origin=(sx*14.8,44,3))
+        # ombreira em camadas (abas inclinadas) + biceps segmentado + pistao
+        B.box(f"Aba_Ombreira_Frontal_{s}", f"Ombro_{s}", sx*15,95.5,-9.2, 13,7,1.8, pm["chest2"], rotation=[-18,0,0], origin=(sx*15,98,-8))
+        B.box(f"Aba_Ombreira_Externa_{s}", f"Ombro_{s}", sx*23,92,0, 1.8,9,13, pm["pauldron"], rotation=[0,0,sx*-14], origin=(sx*22,95,0))
+        B.box(f"Aba_Ombreira_Traseira_{s}", f"Ombro_{s}", sx*15,95.5,9.2, 13,7,1.8, pm["chest2"], rotation=[18,0,0], origin=(sx*15,98,8))
+        B.box(f"Biceps_Superior_{s}", f"Ombro_{s}", sx*15,85,-7.9, 7.5,7,1.4, pm["arm"], rotation=[-6,0,0], origin=(sx*15,88,-6.5))
+        B.box(f"Biceps_Inferior_{s}", f"Ombro_{s}", sx*15,75,-7.9, 7.5,7,1.4, pm["arm"], rotation=[6,0,0], origin=(sx*15,72,-6.5))
+        B.box(f"Pistao_Biceps_{s}", f"Ombro_{s}", sx*21.3,80,4, 1.6,14,1.6, "prata", rotation=[0,0,sx*5], origin=(sx*20,80,4))
+        # antebraco: placas frontais segmentadas + sulco + lamina externa + pistao do cotovelo
+        B.box(f"Placa_Antebraco_Superior_{s}", f"Antebraço_{s}", sx*15,65,-8.4, 9,8,1.5, pm["arm"], rotation=[-7,0,0], origin=(sx*15,69,-7))
+        B.box(f"Placa_Antebraco_Inferior_{s}", f"Antebraço_{s}", sx*15,55,-8.4, 9,8,1.5, pm["arm"], rotation=[7,0,0], origin=(sx*15,51,-7))
+        B.box(f"Sulco_Antebraco_{s}", f"Antebraço_{s}", sx*15,60,-8.6, 9,1.2,0.9, "escuro")
+        B.box(f"Lamina_Antebraco_{s}", f"Antebraço_{s}", sx*22.9,60,1, 1.5,15,7, "prata", rotation=[0,0,sx*8], origin=(sx*21.8,60,1))
+        B.box(f"Pistao_Cotovelo_{s}", f"Ombro_{s}", sx*15,73.5,-6.5, 2,7,1.4, "prata", rotation=[10,0,0], origin=(sx*15,70,-5))
+    # torso / pelve / cabeca / costas v4
+    for sx, s in sides:
+        B.box(f"Placa_Peito_Superior_{s}", "Tronco", sx*8,92,-10.9, 14,8,2, pm["chest2"], rotation=[-12,0,-sx*6], origin=(sx*8,88,-10))
+        B.box(f"Vent_Lateral_Peito_{s}", "Tronco", sx*15.8,88,-6, 2,9,6, "escuro", rotation=[0,sx*18,0], origin=(sx*16,88,-4))
+        B.box(f"Costela_{s}_Superior", "Tronco", sx*11,72,-7, 3,5,6, "endo", rotation=[0,0,sx*12], origin=(sx*11,70,-5))
+        B.box(f"Costela_{s}_Inferior", "Tronco", sx*11,67,-7, 3,5,6, "endo", rotation=[0,0,sx*12], origin=(sx*11,65,-5))
+        B.box(f"Gola_{s}", "Tronco", sx*6,94.5,-6.5, 7,4,2, "escuro", rotation=[-15,0,-sx*10], origin=(sx*6,96,-5))
+        B.box(f"Saia_Pelve_{s}", "Pelve", sx*12.5,56,-5, 9,10,2, pm["leg_dark"], rotation=[10,0,sx*8], origin=(sx*12,60,-3))
+        B.box(f"Barbatana_Coroa_{s}", "Cabeça", sx*5.5,112,0, 1.6,5,6, "escuro", rotation=[14,0,-sx*14], origin=(sx*5.5,110,0))
+        B.box(f"Antena_{s}", "Cabeça", sx*7.5,112,3, 0.9,8,0.9, "prata", rotation=[6,0,-sx*10], origin=(sx*7.5,108,3))
+        B.box(f"Bochecha_{s}", "Cabeça", sx*6.2,102,-7.5, 4,6,1.6, pm["head"], rotation=[0,sx*-18,0], origin=(sx*6.2,102,-6))
+        B.box(f"Pistao_Queixo_{s}", "Cabeça", sx*5,99.5,-5, 1.6,5,2, "prata", rotation=[10,0,-sx*12], origin=(sx*5,101,-4))
+        B.box(f"Placa_Costas_Superior_{s}", "Costas", sx*7,92,12.9, 11,10,1.6, pm["chest2"], rotation=[8,0,sx*6], origin=(sx*7,88,12))
+        B.box(f"Placa_Costas_Inferior_{s}", "Costas", sx*7,77,12.9, 11,9,1.6, pm["chest2"], rotation=[-8,0,-sx*6], origin=(sx*7,81,12))
+        B.box(f"Pistao_Espinha_{s}", "Costas", sx*3.5,86,13.6, 1.8,18,1.4, "prata")
+        B.box(f"Barbatana_Costas_{s}", "Costas", sx*13,95,11, 2,8,5, "escuro", rotation=[0,0,-sx*20], origin=(sx*12,92,11))
+    B.box("Placa_Peito_Central", "Tronco", 0,79.5,-11.2, 12,6,2, pm["chest"], rotation=[-8,0,0], origin=(0,82,-10))
+    B.box("Crista_Cabeca", "Cabeça", 0,113,-1, 1.8,6,7, pm["head"], rotation=[12,0,0], origin=(0,110,-1))
+    B.box("Crista_Sobrancelha", "Cabeça", 0,109.8,-8.2, 5,2,1.6, "prata", rotation=[-10,0,0], origin=(0,108,-7))
+    B.box("Placa_Pelve_Central", "Pelve", 0,56.5,-9.8, 8,6,2, "escuro", rotation=[10,0,0], origin=(0,59,-8))
     custom(B, pm)
 
 def wheel_on_limb(B, group, name, cx, cy, cz, r, w):
@@ -936,6 +997,61 @@ def ship_detail_nemesis(B):
             B.box(f"Espinho_Lateral_{nm}_{i}", "Casco", sx*24,8,zz, 3,6,4, "escuro", rotation=[0,0,-sx*24], origin=(sx*22,6,zz))
 
 SHIP_DETAILS = {"arca": ship_detail_arca, "nemesis": ship_detail_nemesis}
+
+# ---------------- detalhes v4 por personagem/nave ----------------
+def detail4_optimus(B, pm):
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Asa_Grade_{s}", "Tronco", sx*13.5,83,-12.8, 5,13,1.6, "cromado", rotation=[0,sx*24,0], origin=(sx*12,83,-11))
+        B.box(f"Tanque_Costas_{s}", "Costas", sx*14.5,72,10.5, 5,14,5, "prata", rotation=[0,0,sx*4], origin=(sx*14.5,72,10))
+        B.box(f"Ponta_Chamine_{s}", "Costas", sx*16.5,112.5,11, 5,3,5, "escuro", rotation=[0,0,sx*10], origin=(sx*16.5,111,11))
+        B.box(f"Para_lama_{s}", f"Canela_{s}", sx*14.8,26,10.5, 4.5,10,1.6, "azul_esc", rotation=[10,0,sx*6], origin=(sx*14.8,30,11))
+
+def detail4_bumblebee(B, pm):
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Capo_Ombreira_{s}", f"Ombro_{s}", sx*15,97.5,-6, 12,3,8, pm["chest"], rotation=[-20,0,0], origin=(sx*15,99,-4))
+        B.box(f"Farol_Peito_{s}", "Tronco", sx*13,90,-11.5, 4,3,1.5, "farol", rotation=[-8,0,sx*6], origin=(sx*13,89,-10))
+        B.box(f"Porta_Externa_{s}", f"Antebraço_{s}", sx*21,62,-3, 2,14,9, pm["arm"], rotation=[0,sx*10,0], origin=(sx*20,62,-2))
+        B.box(f"Entrada_Ar_Coxa_{s}", f"Quadril_{s}", sx*9,50,-10.5, 8,5,1.4, "escuro", rotation=[-5,0,0], origin=(sx*9,52,-9.5))
+
+def detail4_megatron(B, pm):
+    B.box("Freio_Boca_Canhao", "Antebraço_E", 16,65.5,-56, 7,5,4, "escuro")
+    B.box("Passo_Canhao", "Antebraço_E", 16,65.5,-50, 5,4,6, "cinza_esc")
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Espigao_Ombro_{s}", f"Ombro_{s}", sx*15,102,4, 2,7,2, "prata", rotation=[18,0,-sx*15], origin=(sx*15,99,4))
+        B.box(f"Lamina_Espinha_{s}", "Costas", sx*4,97,13, 1.6,7,5, "cinza", rotation=[15,0,-sx*10], origin=(sx*4,94,12.5))
+    B.box("Corona_Central", "Cabeça", 0,113.5,-2, 2.5,6,4, "cinza", rotation=[18,0,0], origin=(0,111,-1))
+
+def detail4_starscream(B, pm):
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Admissao_Coxa_{s}", f"Quadril_{s}", sx*13.5,50,-3, 6,12,8, "cinza_esc", rotation=[8,0,0], origin=(sx*13.5,55,-2))
+        B.box(f"Canhao_Nulo_{s}", f"Antebraço_{s}", sx*15,52,-6, 3,3,12, "prata")
+        B.box(f"Cauda_Canela_{s}", f"Canela_{s}", sx*9,14,9.5, 8,10,1.6, "vermelho", rotation=[18,0,0], origin=(sx*9,18,8.5))
+
+def ship_detail4_arca(B):
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        B.box(f"Placa_Casco_{nm}_1", "Casco", sx*17.5,10,-20, 2,5,16, "escuro", rotation=[0,sx*8,0], origin=(sx*16.5,10,-18))
+        B.box(f"Placa_Casco_{nm}_2", "Casco", sx*17.5,10,18, 2,5,16, "escuro", rotation=[0,-sx*8,0], origin=(sx*16.5,10,16))
+        B.box(f"Mastro_{nm}", "Casco", sx*10,20,-30, 1.2,9,1.2, "prata", rotation=[10,0,-sx*8], origin=(sx*10,16,-30))
+    B.box("Placa_Proa", "Casco", 0,8,-58, 14,6,2, "prata", rotation=[-18,0,0], origin=(0,10,-56))
+    B.box("Guarda_Motor_Central", "Casco", 0,6,54, 10,8,2, "escuro", rotation=[6,0,0], origin=(0,10,52))
+
+def ship_detail4_nemesis(B):
+    for sx in (1,-1):
+        nm = "E" if sx>0 else "D"
+        B.box(f"Placa_Casco_{nm}_1", "Casco", sx*21.5,10,-18, 2,6,18, "escuro", rotation=[0,sx*8,0], origin=(sx*20.5,10,-16))
+        B.box(f"Placa_Casco_{nm}_2", "Casco", sx*21.5,10,20, 2,6,18, "escuro", rotation=[0,-sx*8,0], origin=(sx*20.5,10,18))
+        B.box(f"Mastro_{nm}", "Casco", sx*12,22,-28, 1.4,10,1.4, "cinza_esc", rotation=[10,0,-sx*10], origin=(sx*12,18,-28))
+        B.box(f"Espinho_Proa_{nm}", "Casco", sx*14,4,-56, 3,7,5, "cinza_esc", rotation=[-15,0,-sx*12], origin=(sx*14,6,-54))
+    B.box("Placa_Proa", "Casco", 0,9,-58, 16,7,2, "cinza_esc", rotation=[-18,0,0], origin=(0,11,-56))
+
+for _k, _g in {"optimus-prime": detail4_optimus, "bumblebee": detail4_bumblebee,
+               "megatron": detail4_megatron, "starscream": detail4_starscream}.items():
+    _f = DETAILS[_k]
+    DETAILS[_k] = (lambda f, g: (lambda B, pm: (f(B, pm), g(B, pm))))(_f, _g)
+for _k, _g in {"arca": ship_detail4_arca, "nemesis": ship_detail4_nemesis}.items():
+    _f = SHIP_DETAILS[_k]
+    SHIP_DETAILS[_k] = (lambda f, g: (lambda B: (f(B), g(B))))(_f, _g)
 
 # ---------------- configuracoes e main ----------------
 OPT_MATS = {"vermelho": M((158,43,37)), "vermelho_esc": M((124,33,28)),
