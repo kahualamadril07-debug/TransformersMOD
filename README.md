@@ -8,7 +8,7 @@ transformação animada, armas, Energon, Cybertron e naves — modelos feitos no
 Novos modelos Blockbench em `modelos-blockbench/` (Optimus, Bumblebee, Megatron,
 Starscream, A Arca 🚀, Nemesis 🛸) no mesmo padrão dos seus modelos — já viraram
 entidades jogáveis no mod e aparecem no viewer. Compilação automática pelo
-**GitHub Actions** a cada push (ver aba Actions → artifact `transformersmod-jar`).
+**GitHub Actions** a cada push — ✅ build verde, artifact `transformersmod-jar` (62,8 MB) na aba Actions.
 - **Sideswipe GT V12** (Corvette, 42 animações: pode dirigir!) e **Protoforma
   Decepticon** (template, 10 animações) — análise completa em
   [`docs/analise-modelos-referencia.md`](docs/analise-modelos-referencia.md).

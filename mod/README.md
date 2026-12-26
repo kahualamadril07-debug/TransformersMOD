@@ -14,6 +14,10 @@ armas de Energon, dimensão **Cybertron**, minérios e itens.
 com JDK 21 + Gradle 8.8 e publica o `.jar` como artifact
 `transformersmod-jar` na página do run (Actions → run → Artifacts).
 Se falhar, o log do erro fica comentado no commit do push.
+✅ **Build verde confirmado** (run 51998118993, ~3min30) — artifact
+`transformersmod-jar` de 62,8 MB publicado. Para jogar: Actions → run →
+Artifacts → baixar → jogar o `.jar` na pasta `mods` do NeoForge 1.21.1
+(com GeckoLib 4.7.x instalado).
 
 Local: JDK 21 + Gradle 8.8+ (ou IntelliJ com JDK 21).
 ```bash
