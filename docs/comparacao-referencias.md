@@ -269,3 +269,22 @@ grade, respiros/louvers laterais do capô, faixas nos tanques de ar e nas
 chaminés do caminhão, abas laterais da viseira, vidro dos espelhos, pisada
 escura dos degraus, tampa do tanque. (O GLB em si NÃO foi versionado — 38 MB
 de modelo de terceiro; fica só a folha de prints e este relatório.)
+
+## Rodada v13 — crítica priorizada do usuário (2026-12-26)
+1. **Portas dos ombros**: abaixadas (y95,5→94,5 / porta grande 93→91,5), ângulo
+   −18°→−8° e −14°→−6° (aba externa sx*23→22,2), pose com Z 13/−11→7/−8 —
+   não passam mais do topo da cabeça nem abrem para os lados.
+2. **Pernas/cintura maciças**: carenagem cromada frontal na coxa (13×20) + lateral
+   (22 de altura), frente larga da canela (12,5) + envolturas laterais, panturrilha
+   larga (11×20), fechamento lateral da pelve e laterais da cintura — sem vãos.
+3. **Cor/contraste**: blocos grandes azul (laterais do peito/canela), vermelho
+   (peito/portas) e cromado (carenagens/grille); grafite escuro nas juntas,
+   anéis de joelho e fundos de contorno; branco/prata só na lataria.
+4. **Contornos**: fundos escuros maiores atrás das placas grandes (halo grafite
+   em porta do ombro, carenagem da coxa, frente da canela) + contorno da textura
+   0,42/0,70 (antes 0,55/0,78).
+5. **Densidade de UV padronizada**: rect mínimo 6px→3px e escada de ppu fina
+   (2,4→0,8 em 7 passos) — faces pequenas não ganham mais 5–10× pixels/unidade.
+6. **Rodas mantidas** (canela/antebraço, estilo Sideswipe ROTF) com garfos
+   reforçados (2 hastes + calota cromada por roda) e suportes laterais de tornozelo.
+Resultado: 802 cubos, validador 0 erros, reconvertido.

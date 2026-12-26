@@ -81,12 +81,12 @@ class Builder:
 
 # ---------------- UV pack + pintura da textura ----------------
 def pack_uvs(cubes, W=1024, H=512):
-    for ppu in (2.0, 1.6, 1.3, 1.0, 0.8):
+    for ppu in (2.4, 2.0, 1.7, 1.4, 1.15, 0.95, 0.8):
         rects = {}; shelf_y = shelf_x = shelf_h = 0; ok = True
         items = []
         for c in cubes:
             dx = c["to"][0]-c["from"][0]; dy = c["to"][1]-c["from"][1]; dz = c["to"][2]-c["from"][2]
-            w = max(6, round(max(dx, dz)*ppu)); h = max(6, round(max(dy, min(dx, dz))*ppu))
+            w = max(3, round(max(dx, dz)*ppu)); h = max(3, round(max(dy, min(dx, dz))*ppu))
             items.append((c, w, h))
         items.sort(key=lambda t: -t[2])
         for c, w, h in items:
@@ -115,9 +115,9 @@ def paint_cube(draw, img, rect, mat, seed):
             nx, ny = x+rng.randrange(w), y+rng.randrange(h)
             draw.ellipse([nx, ny, nx+rmax, ny+rmax], fill=rng.choice(cols))
     def border():
-        draw.rectangle([x, y, x+w-1, y+h-1], outline=shade(base, 0.55))
+        draw.rectangle([x, y, x+w-1, y+h-1], outline=shade(base, 0.42))
         if w >= 8 and h >= 8:
-            draw.rectangle([x+2, y+2, x+w-3, y+h-3], outline=shade(base, 0.78))
+            draw.rectangle([x+2, y+2, x+w-3, y+h-3], outline=shade(base, 0.7))
             draw.line([(x+1, y+1), (x+w-2, y+1)], fill=shade(base, 1.28))
             draw.line([(x+1, y+h-2), (x+w-2, y+h-2)], fill=shade(base, 0.62))
         if w >= 16 and h >= 16 and rng.random() < 0.6:
@@ -444,8 +444,8 @@ def build_robot(B, pm, custom, pose=None):
         B.box(f"Sulco_Coxa_{s}", f"Quadril_{s}", sx*9,44.8,-10, 11,1.2,0.9, "escuro")
         B.box(f"Pistao_Coxa_{s}", f"Quadril_{s}", sx*16,44,3, 1.8,16,2, "prata", rotation=[0,0,sx*6], origin=(sx*14.8,44,3))
         # ombreira em camadas (abas inclinadas) + biceps segmentado + pistao
-        B.box(f"Aba_Ombreira_Frontal_{s}", f"Ombro_{s}", sx*15,95.5,-9.2, 13,7,1.8, pm["chest2"], rotation=[-18,0,0], origin=(sx*15,98,-8))
-        B.box(f"Aba_Ombreira_Externa_{s}", f"Ombro_{s}", sx*23,92,0, 1.8,9,13, pm["pauldron"], rotation=[0,0,sx*-14], origin=(sx*22,95,0))
+        B.box(f"Aba_Ombreira_Frontal_{s}", f"Ombro_{s}", sx*15,94.5,-8.4, 13,7,1.8, pm["chest2"], rotation=[-8,0,0], origin=(sx*15,97,-7.5))
+        B.box(f"Aba_Ombreira_Externa_{s}", f"Ombro_{s}", sx*22.2,92,0, 1.8,9,13, pm["pauldron"], rotation=[0,0,sx*-6], origin=(sx*21.5,95,0))
         B.box(f"Aba_Ombreira_Traseira_{s}", f"Ombro_{s}", sx*15,95.5,9.2, 13,7,1.8, pm["chest2"], rotation=[18,0,0], origin=(sx*15,98,8))
         B.box(f"Biceps_Superior_{s}", f"Ombro_{s}", sx*15,85,-7.9, 7.5,7,1.4, pm["arm"], rotation=[-6,0,0], origin=(sx*15,88,-6.5))
         B.box(f"Biceps_Inferior_{s}", f"Ombro_{s}", sx*15,75,-7.9, 7.5,7,1.4, pm["arm"], rotation=[6,0,0], origin=(sx*15,72,-6.5))
@@ -977,7 +977,7 @@ def build_nemesis(B):
 
 # ---------------- posturas + detalhes extras (rodada v3) ----------------
 POSES = {
-    "optimus-prime": {"Ombro_E":[12,-16,10],"Ombro_D":[10,0,-11],"Antebraço_E":[38,0,0],"Antebraço_D":[30,0,0],
+    "optimus-prime": {"Ombro_E":[12,-16,7],"Ombro_D":[10,0,-8],"Antebraço_E":[38,0,0],"Antebraço_D":[30,0,0],
                       "Mão_E":[10,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,12],"Quadril_D":[0,0,-12],
                       "Canela_E":[0,0,-7],"Canela_D":[0,0,7],"Cabeça":[-2,6,0],"Tronco":[2,-6,0],"Pelve":[0,4,0]},
     "bumblebee": {"Ombro_E":[4,0,11],"Ombro_D":[4,0,-11],"Antebraço_E":[16,0,0],"Antebraço_D":[16,0,0],
@@ -1166,7 +1166,7 @@ def detail5_optimus(B, pm):
                       "vermelho" if j==2 and i!=1 else "azul_esc", rotation=[-3,0,off*0.8], origin=(sx*9+off, yy, -9))
         for i, yy in enumerate((39.5, 45, 50.5)):
             for j, off in enumerate((-3.4, 0, 3.4)):
-                B.box(f"Segmento_Coxa_{s}_{i}_{j}", f"Quadril_{s}", sx*9+off, yy, -10.4, 3.3, 5, 1.1,
+                B.box(f"Segmento_Coxa_{s}_{i}_{j}", f"Quadril_{s}", sx*9+off, yy, -11.5, 3.3, 5, 1.1,
                       "vermelho_esc" if j==0 else "azul_esc", rotation=[3,0,off*0.7], origin=(sx*9+off, yy, -9.5))
         B.box(f"Guarda_Roda_Superior_{s}", f"Canela_{s}", sx*15.6, 26, 3, 3, 2.2, 12, "vermelho", rotation=[0,0,sx*8], origin=(sx*15, 25, 3))
         B.box(f"Guarda_Roda_Frontal_{s}", f"Canela_{s}", sx*15.6, 18, -5.5, 3, 10, 2, "azul_esc", rotation=[10,0,0], origin=(sx*15.6, 18, -4))
@@ -1259,7 +1259,7 @@ def detail8_optimus(B, pm):
         # janela em losango no canto superior do peito
         B.box(f"Janela_Losango_{s}", T, sx*11, 97.5, -12.9, 5, 5, 1.2, "janela", rotation=[-14,0,sx*32], origin=(sx*11, 97, -12))
         # porta do caminhão maior na frente da ombreira
-        B.box(f"Porta_Ombreira_Grande_{s}", f"Ombro_{s}", sx*15, 93, -11.2, 13, 10, 2, "vermelho", rotation=[-14,0,sx*5], origin=(sx*15, 96, -9))
+        B.box(f"Porta_Ombreira_Grande_{s}", f"Ombro_{s}", sx*15, 91.5, -10.4, 13, 10, 2, "vermelho", rotation=[-7,0,sx*5], origin=(sx*15, 94, -9))
         # faixa de chama diagonal no antebraço
         B.box(f"Faixa_Chama_Antebraco_{s}", f"Antebraço_{s}", sx*15, 60, -10.3, 3, 16, 1, "vermelho_esc", rotation=[0,0,14], origin=(sx*15, 60, -9.5))
         # faixa vermelha segmentada na borda externa da canela
@@ -1301,6 +1301,46 @@ def detail10_optimus(B, pm):
 
 _f10 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f10(B, pm), detail10_optimus(B, pm))
+
+def detail11_optimus(B, pm):
+    """v13 (critica do usuario): portas fechadas, carenagens cromadas grossas,
+    pelve/cintura fechadas, contornos escuros, garfos de roda reforçados."""
+    T = "Tronco"
+    for sx, s in ((1,"E"),(-1,"D")):
+        # contorno escuro atras da porta do ombro (halo de grafite)
+        B.box(f"Contorno_Porta_Ombro_{s}", f"Ombro_{s}", sx*15, 91.5, -9.8, 13.8, 10.8, 1.6, "escuro", rotation=[-7,0,sx*5], origin=(sx*15, 94, -9.2))
+        # coxas macicas: fundo grafite + carenagem cromada frontal + lateral cromada
+        B.box(f"Fundo_Coxa_{s}", f"Quadril_{s}", sx*9, 45, -10.2, 13.8, 20.8, 1.6, "escuro", rotation=[2,0,0], origin=(sx*9, 45, -9.5))
+        B.box(f"Carenagem_Coxa_{s}", f"Quadril_{s}", sx*9, 45, -10.6, 13, 20, 2, "cromado", rotation=[2,0,0], origin=(sx*9, 45, -9.5))
+        B.box(f"Carenagem_Coxa_Externa_{s}", f"Quadril_{s}", sx*16.8, 44, -1, 2.4, 22, 13, "cromado", rotation=[0,0,sx*4], origin=(sx*16, 44, -1))
+        # canelas grossas: fundo grafite + frente azul larga + laterais que envolvem
+        B.box(f"Fundo_Canela_{s}", f"Canela_{s}", sx*9, 21, -8.8, 13.2, 23.8, 1.6, "escuro", rotation=[-3,0,0], origin=(sx*9, 21, -8.5))
+        B.box(f"Frente_Canela_Larga_{s}", f"Canela_{s}", sx*9, 21, -9.3, 12.5, 23, 1.8, "azul", rotation=[-3,0,0], origin=(sx*9, 21, -8.5))
+        for j, off in enumerate((-5.4, 5.4)):
+            B.box(f"Envoltura_Canela_{s}_{j}", f"Canela_{s}", sx*9+off, 21, -5.5, 2.4, 23, 8, "azul", rotation=[-2,-off*1.4,0], origin=(sx*9+off, 21, -5))
+        B.box(f"Panturrilha_Larga_{s}", f"Canela_{s}", sx*9, 22, 8.6, 11, 20, 2, "azul_esc", rotation=[5,0,0], origin=(sx*9, 22, 7.5))
+        # anel de grafite atras do disco dourado do joelho
+        B.box(f"Anel_Joelho_Grafite_{s}", f"Canela_{s}", sx*9, 33, -6.6, 9.5, 9.5, 1, "escuro", rotation=[-6,0,0], origin=(sx*9, 33, -6))
+        # garfos das rodas da canela/antebraco reforçados + calotas (nao remover as rodas!)
+        B.box(f"Garfo_Roda_Canela_Frontal_{s}", f"Canela_{s}", sx*14.8, 23, -2.5, 2.4, 9, 2.4, "escuro", rotation=[6,0,0], origin=(sx*14.8, 20, -2))
+        B.box(f"Garfo_Roda_Canela_Traseiro_{s}", f"Canela_{s}", sx*14.8, 23, 8.5, 2.4, 9, 2.4, "escuro", rotation=[6,0,0], origin=(sx*14.8, 20, 8))
+        B.box(f"Calota_Roda_Canela_{s}", f"Canela_{s}", sx*16.8, 18, 3, 2, 5, 5, "cromado")
+        B.box(f"Garfo_Roda_Antebraco_Frontal_{s}", f"Antebraço_{s}", sx*21.5, 62, -1.5, 2.5, 7, 2, "escuro")
+        B.box(f"Garfo_Roda_Antebraco_Traseiro_{s}", f"Antebraço_{s}", sx*21.5, 62, 11.5, 2.5, 7, 2, "escuro")
+        B.box(f"Calota_Roda_Antebraco_{s}", f"Antebraço_{s}", sx*23.8, 62, 5, 1.8, 4.5, 4.5, "cromado")
+        # laterais do tornozelo reforçadas
+        for j, off in enumerate((-5.2, 5.2)):
+            B.box(f"Suporte_Tornozelo_{s}_{j}", f"Pé_{s}", sx*9+off, 8.5, -6, 2, 8, 6, "escuro", rotation=[6,0,0], origin=(sx*9+off, 10, -5))
+        # pelve fechada nas laterais + cintura larga
+        B.box(f"Fechamento_Quadril_{s}", "Pelve", sx*11, 57, 0, 7, 12, 13, "azul_esc", rotation=[0,0,sx*6], origin=(sx*11, 60, 0))
+        B.box(f"Lateral_Cintura_{s}", T, sx*13, 71, -2, 3, 12, 11, "azul_esc", rotation=[0,0,sx*8], origin=(sx*12.5, 71, -1))
+        # bloco azul lateral do peito (contraste de blocos grandes)
+        B.box(f"Bloco_Lateral_Peito_{s}", T, sx*17, 86, -4, 2.5, 18, 12, "azul", rotation=[0,sx*10,0], origin=(sx*15, 86, -3))
+    B.box("Frente_Pelve_Larga", "Pelve", 0, 58, -9.5, 20, 10, 2.5, "vermelho", rotation=[8,0,0], origin=(0, 62, -8.5))
+
+_f11 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f11(B, pm), detail11_optimus(B, pm))
+
 
 
 
