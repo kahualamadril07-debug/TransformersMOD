@@ -288,3 +288,29 @@ de modelo de terceiro; fica só a folha de prints e este relatório.)
 6. **Rodas mantidas** (canela/antebraço, estilo Sideswipe ROTF) com garfos
    reforçados (2 hastes + calota cromada por roda) e suportes laterais de tornozelo.
 Resultado: 802 cubos, validador 0 erros, reconvertido.
+
+## Rodada v14 — upgrade usando o Sideswipe como referência de qualidade (2026-12-26)
+Cópia de trabalho: original v13 preservado em `docs/backups/optimus-prime-v13.bbmodel`
+(e no commit `7facd3c`). Grupos/pivôs/hierarquia intactos (28 grupos); peças novas
+sempre no grupo da parte. Estágios com render antes/depois:
+1. **Pernas/pelve/pés**: removidas as barras diagonais pretas (Slash_Canela/Coxa);
+   pistões cromados frontais na canela e na coxa, mola zigzag na panturrilha,
+   eixo do quadril aparente (disco+calota), codpiece maior, placa traseira da
+   pelve, sola maior (12,5×23), plataforma dos dedos, bloco do calcanhar e eixo
+   do tornozelo com anel grafite.
+2. **Tronco**: removido o fragmento diagonal torto do peito; capô em V suave e
+   simétrico (−5°), capô segmentado alinhado; trilhos cromados superior/inferior
+   da grade + emblema losango; V suave sob a grade. Janelas mantidas simétricas.
+3. **Braços/mãos**: eixos aparentes de ombro, cotovelo e joelho (grafite+cromado),
+   porta do antebraço em 2ª camada, pistão traseiro do antebraço, placas nos nós
+   dos dedos e pistão do polegar. Dedos articulados mantidos.
+4. **Cabeça**: placa da testa angulada, máscara central cromada, 3 respiros no
+   queixo, bochechas maiores anguladas, olhos azuis sobrepostos maiores e calotas
+   de orelha. Crista/antenas do v10 mantidos.
+5. **Textura**: vermelho (164,44,36) e azul (38,78,162) mais vivos; parafusos
+   discretos (45%); prata/grafite separando placas; densidade padronizada (v13).
+Testes: validador 0 erros; conversor 28 bones/866 cubos/8 animações
+(01_Pose_Neutra, 02_Repouso, 03_Ataque, 04_Caminhada, 11_Conversao_Veiculo,
+12_Retorno_Robo, 13_Modo_Veiculo, 14_Rodagem); conversão confere escala
+Modo_Robo 1→0.0001 @1,45s e Modo_Veiculo 0.0001→1 @1,75s; folha robô+veículo
+renderizada sem peças soltas. Resultado: **866 cubos**.

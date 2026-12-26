@@ -120,7 +120,7 @@ def paint_cube(draw, img, rect, mat, seed):
             draw.rectangle([x+2, y+2, x+w-3, y+h-3], outline=shade(base, 0.7))
             draw.line([(x+1, y+1), (x+w-2, y+1)], fill=shade(base, 1.28))
             draw.line([(x+1, y+h-2), (x+w-2, y+h-2)], fill=shade(base, 0.62))
-        if w >= 16 and h >= 16 and rng.random() < 0.6:
+        if w >= 16 and h >= 16 and rng.random() < 0.45:
             for rx, ry in ((x+3,y+3),(x+w-4,y+3),(x+3,y+h-4),(x+w-4,y+h-4)):
                 draw.ellipse([rx-1, ry-1, rx+1, ry+1], fill=shade(base, 0.5))
     if pat == "grade":
@@ -1118,7 +1118,7 @@ def detail5_optimus(B, pm):
     for sx, s in ((1,"E"),(-1,"D")):
         for i, yy in enumerate((78.5, 84.5, 90.5)):
             B.box(f"Capo_Segmentado_{s}_{i}", T, sx*12.3, yy, -12.4, 6.5, 5.2, 1.5,
-                  "vermelho" if i % 2 == 0 else "vermelho_esc", rotation=[-6,0,-sx*4], origin=(sx*12.3, yy, -11.5))
+                  "vermelho" if i % 2 == 0 else "vermelho_esc", rotation=[-6,0,0], origin=(sx*12.3, yy, -11.5))
         B.box(f"Moldura_ParaBrisa_{s}", T, sx*7.5, 99.9, -12.2, 13.5, 1.2, 1.6, "cromado", rotation=[-8,0,0], origin=(sx*7.5, 99.5, -11))
     for i, xx in enumerate((-8,-4,0,4,8)):
         B.box(f"Barra_Grade_Vertical_{i}", T, xx, 83, -13.7, 1.7, 13, 0.9, "escuro")
@@ -1210,7 +1210,7 @@ def detail6_optimus(B, pm):
             B.box(f"Segmento_Aba_Ombreira_{s}_{j}", f"Ombro_{s}", sx*15+off, 95, -10.3, 5.5, 5.5, 1.1,
                   "vermelho" if j==0 else "vermelho_esc", rotation=[-18,0,off*1.2], origin=(sx*15+off, 98, -8.5))
         B.box(f"Faixa_Lateral_Peito_{s}", T, sx*16.9, 83, -8, 1.6, 14, 6, "escuro", rotation=[0,sx*16,0], origin=(sx*16.5, 83, -6))
-        B.box(f"Placa_Baixa_Peito_{s}", T, sx*12.3, 74.5, -12.2, 6.5, 4.5, 1.4, "vermelho_esc", rotation=[-8,0,-sx*4], origin=(sx*12.3, 76, -11.5))
+        B.box(f"Placa_Baixa_Peito_{s}", T, sx*12.3, 74.5, -12.2, 6.5, 4.5, 1.4, "vermelho_esc", rotation=[-8,0,-sx*2], origin=(sx*12.3, 76, -11.5))
         B.box(f"Placa_Dorso_Mao_{s}", f"Mão_{s}", sx*15, 50, -2, 8, 1.2, 8, pm["arm"], rotation=[-8,0,0], origin=(sx*15, 49, -1))
         for j, off in enumerate((-3.3, 0, 3.3)):
             B.box(f"Placa_Topo_Pe_{s}_{j}", f"Pé_{s}", sx*9+off, 6.4, -5.5, 3.1, 1.2, 7, "escuro", rotation=[-6,0,0], origin=(sx*9+off, 6, -4))
@@ -1255,7 +1255,7 @@ def detail8_optimus(B, pm):
         for j, off in enumerate((-4.2, 4.2)):
             B.box(f"Haste_Ouro_Joelho_{s}_{j}", f"Canela_{s}", sx*9+off, 33, -4.5, 1.6, 7, 1.6, "ouro", rotation=[8,0,0], origin=(sx*9+off, 33, -4))
         # capô em V: painéis vermelhos grandes envolvendo a grade por baixo
-        B.box(f"Capo_V_{s}", T, sx*9, 80, -12.7, 13, 9, 1.6, "vermelho", rotation=[-10,0,-sx*14], origin=(sx*9, 83, -11))
+        B.box(f"Capo_V_{s}", T, sx*9, 81, -12.7, 13, 9, 1.6, "vermelho", rotation=[-10,0,-sx*5], origin=(sx*9, 83, -11))
         # janela em losango no canto superior do peito
         B.box(f"Janela_Losango_{s}", T, sx*11, 97.5, -12.9, 5, 5, 1.2, "janela", rotation=[-14,0,sx*32], origin=(sx*11, 97, -12))
         # porta do caminhão maior na frente da ombreira
@@ -1279,7 +1279,7 @@ def detail9_optimus(B, pm):
     """v10 (feio -> limpo): pes escuros sob medida, vinco cromado na canela e no peito."""
     for sx, s in ((1,"E"),(-1,"D")):
         B.box(f"Cobertura_Pe_{s}", f"Pé_{s}", sx*9, 6.5, -4, 10.5, 1.2, 17, "azul_esc", rotation=[3,0,0], origin=(sx*9, 6, -4))
-        B.box(f"Sola_Pe_{s}", f"Pé_{s}", sx*9, 0.9, -4, 11, 1.8, 20, "preto")
+        B.box(f"Sola_Pe_{s}", f"Pé_{s}", sx*9, 1, -5, 12.5, 2, 23, "preto")
         B.box(f"Vinco_Canela_{s}", f"Canela_{s}", sx*9, 21, -10.7, 2, 20, 1.1, "cromado", rotation=[-3,0,0], origin=(sx*9, 21, -9.5))
     B.box("Vinco_Peito", "Tronco", 0, 72, -12.5, 3, 6, 1.2, "cromado", rotation=[-8,0,0], origin=(0, 74, -11.5))
 
@@ -1291,11 +1291,7 @@ def detail10_optimus(B, pm):
     T = "Tronco"
     for sx, s in ((1,"E"),(-1,"D")):
         # fragmentos diagonais varridos no peito (capô)
-        B.box(f"Fragmento_Peito_{s}", T, sx*11, 87, -13.1, 13, 4.5, 1.3, "vermelho_esc", rotation=[-8,0,-sx*26], origin=(sx*11, 89, -11.5))
         # slashes diagonais escuros sobre canela/coxa (quebram o xadrez)
-        for i, yy in enumerate((17.5, 24.5)):
-            B.box(f"Slash_Canela_{s}_{i}", f"Canela_{s}", sx*9, yy, -11.1, 9, 2.4, 1, "escuro", rotation=[-3,0,sx*22], origin=(sx*9, yy, -10))
-        B.box(f"Slash_Coxa_{s}", f"Quadril_{s}", sx*9, 45, -11.2, 10, 2.6, 1, "escuro", rotation=[3,0,sx*18], origin=(sx*9, 45, -10))
         # lateral externa do pe escura (some o bloco vermelho lateral)
         B.box(f"Cobertura_Pe_Lateral_{s}", f"Pé_{s}", sx*15.1, 3.5, -4, 1.2, 5, 17, "azul_esc", rotation=[2,0,0], origin=(sx*14.5, 3.5, -4))
 
@@ -1341,6 +1337,87 @@ def detail11_optimus(B, pm):
 _f11 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f11(B, pm), detail11_optimus(B, pm))
 
+def detail12_optimus(B, pm):
+    """v14 estagio 1 (pernas/pelve/pes): pistoes, molas, eixos aparentes, pes maiores."""
+    for sx, s in ((1,"E"),(-1,"D")):
+        # pistoes frontais da canela (par) sobre a carenagem
+        for j, off in enumerate((-3.5, 3.5)):
+            B.box(f"Pistao_Canela_Frontal_{s}_{j}", f"Canela_{s}", sx*9+off, 21, -11.4, 1.8, 18, 1.2, "cromado", rotation=[-3,0,0], origin=(sx*9+off, 21, -10.5))
+        # mola zigzag atras da panturrilha
+        for i, yy in enumerate((13,16,19,22,25)):
+            B.box(f"Mola_Panturrilha_{s}_{i}", f"Canela_{s}", sx*12.8, yy, 9.6, 3.2, 1.3, 1.3, "prata", rotation=[0,0,15 if i%2 else -15], origin=(sx*12.8, yy, 9.6))
+        # pistoes frontais da coxa
+        for j, off in enumerate((-4.8, 4.8)):
+            B.box(f"Pistao_Coxa_Frontal_{s}_{j}", f"Quadril_{s}", sx*9+off, 45, -11.8, 1.8, 16, 1.2, "cromado", rotation=[2,0,0], origin=(sx*9+off, 45, -10.8))
+        # eixo do quadril aparente (disco grafite + calota) no grupo da pelve
+        B.box(f"Eixo_Quadril_{s}", "Pelve", sx*17.2, 55, 0, 1.6, 9, 9, "escuro")
+        B.box(f"Calota_Eixo_Quadril_{s}", "Pelve", sx*18.1, 55, 0, 1.4, 5.5, 5.5, "cromado")
+        # pe maior: plataforma dos dedos + bloco do calcanhar + eixo do tornozelo
+        B.box(f"Plataforma_Dedos_{s}", f"Pé_{s}", sx*9, 2.2, -15.5, 12, 3, 6, "escuro", rotation=[5,0,0], origin=(sx*9, 3, -13))
+        B.box(f"Bloco_Calcanhar_{s}", f"Pé_{s}", sx*9, 3.5, 9.5, 11, 7, 5, "azul_esc", rotation=[-8,0,0], origin=(sx*9, 5, 7))
+        B.box(f"Anel_Tornozelo_{s}", f"Pé_{s}", sx*14.5, 9, -3, 1.6, 7.5, 7.5, "escuro")
+        B.box(f"Eixo_Tornozelo_{s}", f"Pé_{s}", sx*14.8, 9, -3, 1.8, 6.5, 6.5, "cromado")
+    # codpiece central maior + placa traseira da pelve (fecha os vaos)
+    B.box("Codpiece_Central", "Pelve", 0, 57, -11, 10, 8, 2, "cromado", rotation=[10,0,0], origin=(0, 61, -10))
+    B.box("Placa_Traseira_Pelve_Larga", "Pelve", 0, 58, 10, 20, 10, 2, "azul_esc", rotation=[-6,0,0], origin=(0, 62, 9))
+
+_f12 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f12(B, pm), detail12_optimus(B, pm))
+
+def detail13_optimus(B, pm):
+    """v14 estagio 2 (tronco): grade organizada com trilhos simetricos + V suave sob a grade."""
+    T = "Tronco"
+    B.box("Trilho_Grade_Superior", T, 0, 90.6, -13.4, 22, 1.6, 1, "cromado", rotation=[-4,0,0], origin=(0, 90, -12.5))
+    B.box("Trilho_Grade_Inferior", T, 0, 75.8, -13.2, 22, 1.6, 1, "cromado", rotation=[-4,0,0], origin=(0, 76, -12.5))
+    B.box("Emblema_Peito", T, 0, 90.6, -14.1, 3, 3, 1, "vermelho", rotation=[0,0,45], origin=(0, 90.6, -13.6))
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Vinco_Peito_Lateral_{s}", T, sx*7, 76.5, -13.1, 12, 3, 1.2, "vermelho", rotation=[-8,0,sx*10], origin=(sx*7, 78, -12))
+
+_f13 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f13(B, pm), detail13_optimus(B, pm))
+
+def detail14_optimus(B, pm):
+    """v14 estagio 3 (bracos/maos + eixos): discos de eixo ombro/cotovelo/joelho, antebraco em camadas, nos dos dedos."""
+    for sx, s in ((1,"E"),(-1,"D")):
+        # eixo do ombro aparente (disco grafite + calota cromada, face externa)
+        B.box(f"Eixo_Ombro_{s}", f"Ombro_{s}", sx*22.8, 90, 0, 1.8, 9, 9, "escuro")
+        B.box(f"Calota_Eixo_Ombro_{s}", f"Ombro_{s}", sx*23.5, 90, 0, 1.4, 5, 5, "cromado")
+        # eixo do cotovelo aparente
+        B.box(f"Eixo_Cotovelo_{s}", f"Ombro_{s}", sx*20.6, 70, 0, 1.6, 7.5, 7.5, "escuro")
+        B.box(f"Calota_Eixo_Cotovelo_{s}", f"Ombro_{s}", sx*21.4, 70, 0, 1.3, 4.5, 4.5, "cromado")
+        # eixo lateral do joelho
+        B.box(f"Eixo_Joelho_Lateral_{s}", f"Canela_{s}", sx*15.2, 33, 0, 1.8, 8, 8, "escuro")
+        B.box(f"Calota_Eixo_Joelho_{s}", f"Canela_{s}", sx*16, 33, 0, 1.4, 5, 5, "cromado")
+        # porta do antebraco em segunda camada + pistao traseiro
+        B.box(f"Porta_Antebraco_Camada2_{s}", f"Antebraço_{s}", sx*23.6, 60, -1, 1, 14, 7.5, "vermelho", rotation=[0,0,sx*3], origin=(sx*22.5, 60, -1))
+        B.box(f"Pistao_Antebraco_Traseiro_{s}", f"Antebraço_{s}", sx*15, 58, 7.5, 2, 14, 1.6, "cromado", rotation=[6,0,0], origin=(sx*15, 58, 6.5))
+        # placas dos nos dos dedos + pistao do polegar
+        for j, off in enumerate((-3.2, 0, 3.2)):
+            B.box(f"No_Dedo_{s}_{j}", f"Mão_{s}", sx*15+off, 40, -7, 2.2, 3.2, 1.1, "cromado", rotation=[38,0,0], origin=(sx*15+off, 41.5, -5.5))
+        B.box(f"Pistao_Polegar_{s}", f"Mão_{s}", sx*15-sx*6, 45, -6, 1.6, 5, 1.6, "cromado", rotation=[15,0,sx*25], origin=(sx*15-sx*5.5, 47, -3))
+
+_f14 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f14(B, pm), detail14_optimus(B, pm))
+
+def detail15_optimus(B, pm):
+    """v14 estagio 4 (cabeca): testa angulada, bochechas maiores, mascara com respiros, olhos maiores, calotas de orelha."""
+    H = "Cabeça"
+    B.box("Placa_Testa", H, 0, 109.2, -10.2, 10, 3, 1.4, "azul", rotation=[-18,0,0], origin=(0, 108, -8.5))
+    B.box("Mascara_Central", H, 0, 104, -10.8, 2, 7, 1, "cromado", rotation=[-6,0,0], origin=(0, 104, -10))
+    for i, xx in enumerate((-2.4, 0, 2.4)):
+        B.box(f"Respiro_Queixo_{i}", H, xx, 100.3, -10.4, 1.2, 2.6, 0.8, "escuro", rotation=[12,0,0], origin=(xx, 101.5, -9.8))
+    for sx, s in ((1,"E"),(-1,"D")):
+        B.box(f"Bochecha_Maior_{s}", H, sx*6.4, 102.5, -8, 3.6, 6, 1.4, "azul", rotation=[0,sx*-22,0], origin=(sx*6, 102, -7))
+        B.box(f"Olho_Bem_Definido_{s}", H, sx*3.4, 106.8, -11.3, 4.2, 2.4, 0.9, "olhoA", rotation=[-6,0,0], origin=(sx*3.4, 106, -10.5))
+        B.box(f"Calota_Orelha_{s}", H, sx*8.3, 104, 0, 1.2, 3.4, 3.4, "escuro", rotation=[0,0,sx*8], origin=(sx*7.8, 104, 0))
+
+_f15 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f15(B, pm), detail15_optimus(B, pm))
+
+
+
+
+
 
 
 
@@ -1348,8 +1425,8 @@ DETAILS["optimus-prime"] = lambda B, pm: (_f11(B, pm), detail11_optimus(B, pm))
 
 
 # ---------------- configuracoes e main ----------------
-OPT_MATS = {"vermelho": M((146,38,34)), "vermelho_esc": M((124,33,28)),
-            "azul": M((32,62,138)), "azul_esc": M((27,53,115)),
+OPT_MATS = {"vermelho": M((164,44,36)), "vermelho_esc": M((124,33,28)),
+            "azul": M((38,78,162)), "azul_esc": M((27,53,115)),
             "chamas": M((158,43,37), "chamas"), "ouro": M((196,158,52), "cromado")}
 BEE_MATS = {"amarelo": M((232,169,28)), "amarelo_esc": M((201,131,18)),
             "preto": M((29,31,34)), "listras": M((232,169,28), "listras")}
