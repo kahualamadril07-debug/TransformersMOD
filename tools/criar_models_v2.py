@@ -527,8 +527,8 @@ def custom_optimus(B, pm):
     # espada(s) Energon — ROTF usa duas laminas
     for sx, s in ((1,"E"),(-1,"D")):
         B.box(f"Cabo_Espada_{s}", f"Mão_{s}", sx*15,43,-3, 3,6,3, "escuro", rotation=[10,0,0], origin=(sx*15,45,-3))
-        B.box(f"Lamina_Energon_{s}", f"Mão_{s}", sx*15,37,-13, 1.8,20,7, "energon", rotation=[58,0,0], origin=(sx*15,44,-4))
-        B.box(f"Ponta_Lamina_{s}", f"Mão_{s}", sx*15,24,-13, 1.6,7,5, "energon", rotation=[58,0,0], origin=(sx*15,44,-4))
+        B.box(f"Lamina_Energon_{s}", f"Mão_{s}", sx*15,37,-13, 1.8,20,7, "energon", rotation=[58 if s=="D" else 170,0,0], origin=(sx*15,44,-4))
+        B.box(f"Ponta_Lamina_{s}", f"Mão_{s}", sx*15,24,-13, 1.6,7,5, "energon", rotation=[58 if s=="D" else 170,0,0], origin=(sx*15,44,-4))
 
 # ---------------- BUMBLEBEE ----------------
 def custom_bumblebee(B, pm):
@@ -954,9 +954,9 @@ def build_nemesis(B):
 
 # ---------------- posturas + detalhes extras (rodada v3) ----------------
 POSES = {
-    "optimus-prime": {"Ombro_E":[3,0,8],"Ombro_D":[3,0,-8],"Antebraço_E":[11,0,0],"Antebraço_D":[11,0,0],
-                      "Mão_E":[6,0,0],"Mão_D":[6,0,0],"Quadril_E":[0,0,3],"Quadril_D":[0,0,-3],
-                      "Canela_E":[0,0,-3],"Canela_D":[0,0,3],"Cabeça":[-3,0,0],"Tronco":[1,0,0]},
+    "optimus-prime": {"Ombro_E":[18,0,13],"Ombro_D":[10,0,-11],"Antebraço_E":[82,0,0],"Antebraço_D":[30,0,0],
+                      "Mão_E":[10,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,10],"Quadril_D":[0,0,-10],
+                      "Canela_E":[0,0,-10],"Canela_D":[0,0,10],"Cabeça":[-2,6,0],"Tronco":[2,-6,0],"Pelve":[0,4,0]},
     "bumblebee": {"Ombro_E":[4,0,11],"Ombro_D":[4,0,-11],"Antebraço_E":[16,0,0],"Antebraço_D":[16,0,0],
                   "Mão_E":[8,0,0],"Mão_D":[8,0,0],"Quadril_E":[0,0,4.5],"Quadril_D":[0,0,-4.5],
                   "Canela_E":[0,0,-4.5],"Canela_D":[0,0,4.5],"Cabeça":[-4,0,0],"Tronco":[2,0,0]},
@@ -1226,12 +1226,44 @@ def detail7_optimus(B, pm):
 _f7 = DETAILS["optimus-prime"]
 DETAILS["optimus-prime"] = lambda B, pm: (_f7(B, pm), detail7_optimus(B, pm))
 
+def detail8_optimus(B, pm):
+    """v9 (threezero DLX): dourado nas juntas, capô em V, janelas em losango,
+    faixa de chama na canela externa, dedos dos pés longos abertos."""
+    T, H = "Tronco", "Cabeça"
+    for sx, s in ((1,"E"),(-1,"D")):
+        # discos dourados de joelho/cotovelo (frente) + hastes douradas
+        B.box(f"Disco_Ouro_Joelho_{s}", f"Canela_{s}", sx*9, 33, -6.8, 8, 8, 1.4, "ouro", rotation=[-6,0,0], origin=(sx*9, 33, -5))
+        B.box(f"Disco_Ouro_Cotovelo_{s}", f"Ombro_{s}", sx*15, 70, -6.4, 7, 7, 1.3, "ouro", rotation=[-6,0,0], origin=(sx*15, 70, -5))
+        for j, off in enumerate((-4.2, 4.2)):
+            B.box(f"Haste_Ouro_Joelho_{s}_{j}", f"Canela_{s}", sx*9+off, 33, -4.5, 1.6, 7, 1.6, "ouro", rotation=[8,0,0], origin=(sx*9+off, 33, -4))
+        # capô em V: painéis vermelhos grandes envolvendo a grade por baixo
+        B.box(f"Capo_V_{s}", T, sx*9, 80, -12.7, 13, 9, 1.6, "vermelho", rotation=[-10,0,-sx*14], origin=(sx*9, 83, -11))
+        # janela em losango no canto superior do peito
+        B.box(f"Janela_Losango_{s}", T, sx*11, 97.5, -12.9, 5, 5, 1.2, "janela", rotation=[-14,0,sx*32], origin=(sx*11, 97, -12))
+        # porta do caminhão maior na frente da ombreira
+        B.box(f"Porta_Ombreira_Grande_{s}", f"Ombro_{s}", sx*15, 93, -11.2, 13, 10, 2, "vermelho", rotation=[-14,0,sx*5], origin=(sx*15, 96, -9))
+        # faixa de chama diagonal no antebraço
+        B.box(f"Faixa_Chama_Antebraco_{s}", f"Antebraço_{s}", sx*15, 60, -10.3, 3, 16, 1, "vermelho_esc", rotation=[0,0,14], origin=(sx*15, 60, -9.5))
+        # faixa vermelha segmentada na borda externa da canela
+        for i, yy in enumerate((14, 21, 28)):
+            B.box(f"Faixa_Canela_Externa_{s}_{i}", f"Canela_{s}", sx*13.9, yy, -6.5, 2.2, 6, 3, "vermelho", rotation=[4,0,sx*10], origin=(sx*13.5, yy, -6))
+        # dedos dos pés longos, achatados e abertos em leque
+        for j, off in enumerate((-3.6, 0, 3.6)):
+            B.box(f"Dedo_Longo_Pe_{s}_{j}", f"Pé_{s}", sx*9+off, 2.2, -17, 2.8, 2, 7, "escuro",
+                  rotation=[4, off*5, 0], origin=(sx*9+off, 3, -13.5))
+    # guarda de queixo prateada maior
+    B.box("Guarda_Queixo_Prasta", H, 0, 100.2, -9.2, 6.5, 3, 1.4, "prata", rotation=[14,0,0], origin=(0, 101.5, -8.5))
+
+_f8 = DETAILS["optimus-prime"]
+DETAILS["optimus-prime"] = lambda B, pm: (_f8(B, pm), detail8_optimus(B, pm))
+
+
 
 
 # ---------------- configuracoes e main ----------------
 OPT_MATS = {"vermelho": M((158,43,37)), "vermelho_esc": M((124,33,28)),
             "azul": M((39,75,159)), "azul_esc": M((27,53,115)),
-            "chamas": M((158,43,37), "chamas")}
+            "chamas": M((158,43,37), "chamas"), "ouro": M((196,158,52), "cromado")}
 BEE_MATS = {"amarelo": M((232,169,28)), "amarelo_esc": M((201,131,18)),
             "preto": M((29,31,34)), "listras": M((232,169,28), "listras")}
 MEGA_MATS = {"cinza": M((141,147,156)), "cinza_esc": M((91,96,103)),

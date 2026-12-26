@@ -193,3 +193,18 @@ pernas xadrez vermelho/azul regular demais, para-brisas chapados. Correções:
 - Para-brisas com moldura vermelha (faixa inferior + colunas) e reflexo diagonal.
 - Pernas: vermelho vira acento raro (1 em 4/3) sobre azul-escuro; centro da
   saia da pelve cromado. Optimus: **691 cubos**, validador 0 erros, reconvertido.
+
+## Rodada v9 — Optimus refeito olhando as figuras Threezero DLX (2026-12-26)
+Imagens do usuário salvas em `docs/referencias/optimus-threezero-dlx-1..4.png`.
+O que as figuras mostram e foi aplicado no Optimus (691 → **720 cubos**):
+- **Pose heroica**: stance aberto (coxas ±10°), antebraço E levantado em guarda
+  (punho vazio pra frente), braço D com a lâmina Energon projetada, tronco/pelve
+  torcidos em contraposto, cabeça virada de leve.
+- **Dourado nas juntas**: discos + hastes "ouro" nos joelhos e cotovelos.
+- Peito: painéis do capô em **V** envolvendo a grade por baixo; janelas em
+  **losango** nos cantos superiores; porta do caminhão maior na ombreira.
+- Faixa de chama diagonal no antebraço, faixa vermelha segmentada na borda
+  externa da canela, dedos dos pés longos/achatados/abertos em leque,
+  guarda de queixo prateada.
+- Espada do braço levantado **recolhida dentro do antebraço** (170°), como nas
+  figuras; a outra projetada pra frente (58°).
